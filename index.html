@@ -2,12 +2,14 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Chúc Mừng Sinh Nhật Chúc Ngọc</title>
-  <meta name="description" content="Chúc em sinh nhật vui vẻ, yêu emmmm" />
+  <meta name="description" content="Hi emm,
+Chúc em sinh nhật vui vẻ,
+Yêu emm," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -15,10 +17,12 @@
       padding: 0;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
       background: #F7EEF1;
       color: #0F172A;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
     #canvas-root {
@@ -31,8 +35,8 @@
     /* Single Floating Trigger Icon */
     .icon-dock {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
       z-index: 25;
       display: flex;
       align-items: center;
@@ -43,8 +47,8 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
     }
     .icon-btn {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
@@ -64,10 +68,11 @@
     /* Mic Level Floating Indicator */
     .mic-popover {
       position: fixed;
-      right: 18px;
-      bottom: 72px;
-      z-index: 24;
-      width: min(260px, calc(100vw - 36px));
+      left: 50%;
+      top: max(16px, env(safe-area-inset-top));
+      transform: translateX(-50%);
+      z-index: 27;
+      width: min(290px, calc(100vw - 32px));
       padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid rgba(24, 24, 27, 0.12);
@@ -101,10 +106,10 @@
     /* Show More Popover Drawer */
     .more-drawer {
       position: fixed;
-      right: 18px;
-      bottom: 72px;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: calc(74px + env(safe-area-inset-bottom));
       z-index: 26;
-      width: min(312px, calc(100vw - 36px));
+      width: min(336px, calc(100vw - 24px));
       background: rgba(255, 253, 250, 0.96);
       border: 1px solid rgba(24, 24, 27, 0.12);
       border-radius: 16px;
@@ -156,7 +161,7 @@
       color: #ffffff;
     }
 
-    /* Bi-Fold Artisan Keepsake Stationery Greeting Card Modal */
+    /* Clean Single-Piece Cotton Stationery Greeting Card Modal */
     .card-modal {
       position: fixed;
       inset: 0;
@@ -166,7 +171,7 @@
       justify-content: center;
       padding: 16px;
       overflow-y: auto;
-      background: rgba(8, 10, 16, 0.68);
+      background: rgba(0, 0, 0, 0.72);
     }
     .card-modal.open { display: flex; }
     @keyframes cardReveal {
@@ -175,260 +180,119 @@
     }
     .card-stage-wrap {
       position: relative;
-      width: min(780px, 95vw);
+      width: min(404px, 94vw);
       margin: auto;
-      padding-top: 16px;
       animation: cardReveal 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .card-env-pocket {
-      position: absolute;
-      left: 24px;
-      right: 24px;
-      top: 0;
-      bottom: 56px;
-      border-radius: 18px;
-      background: #F1D4DF;
-      border: 1px solid #BE4B6B38;
-      transform: rotate(-1.25deg);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24);
-      pointer-events: none;
-    }
-    .card-bifold {
+    .card-sheet {
       position: relative;
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      border-radius: 18px;
-      border: 1px solid #BE4B6B55;
+      border-radius: 20px;
+      border: 1px solid #BE4B6B44;
+      background: radial-gradient(circle at 50% 18%, #FFFFFF 0%, transparent 56%), radial-gradient(circle at 86% 88%, #BE4B6B14 0%, transparent 42%), linear-gradient(168deg, #FFFEFC 0%, #FCF7F0 58%, #F7EFE5 100%);
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.44);
+      padding: 96px 40px 80px;
+      color: #1E1B1E;
+      text-align: center;
       overflow: hidden;
-      color: #1E1B1E;
-      box-shadow: 0 30px 72px rgba(0, 0, 0, 0.45);
-    }
-    @media (max-width: 720px) {
-      .card-env-pocket { display: none; }
-      .card-bifold { grid-template-columns: 1fr; }
-      .card-spine-crease { display: none; }
-    }
-    .card-cover-panel {
-      position: relative;
-      background: linear-gradient(155deg, #FDF0F5 0%, #F7DEE8 55%, #EFCAD9 100%);
-      padding: 34px 28px;
+      min-height: 450px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      min-height: 440px;
-    }
-    @media (max-width: 720px) {
-      .card-cover-panel { min-height: 260px; padding: 26px 22px; }
-    }
-    .card-cover-frame {
-      position: absolute;
-      inset: 12px;
-      width: calc(100% - 24px);
-      height: calc(100% - 24px);
-      pointer-events: none;
-    }
-    .card-medallion {
-      position: relative;
-      width: 112px;
-      height: 112px;
-      margin: 14px auto;
-      display: flex;
-      align-items: center;
       justify-content: center;
-      z-index: 2;
     }
-    .card-medallion-num {
-      position: relative;
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 2.25rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-      color: #1E1B1E;
-    }
-    .card-kicker {
-      font-family: 'Fraunces', Georgia, serif;
-      font-style: italic;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      color: #BE4B6B;
-      font-variant-numeric: tabular-nums;
-    }
-    .card-edition-sub {
-      font-size: 12px;
-      font-weight: 500;
-      color: #475569;
-      margin-top: 3px;
-    }
-    .card-spine-crease {
+    .card-art {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 46%;
-      width: 24px;
-      transform: translateX(-50%);
-      z-index: 5;
+      inset: 0;
+      border-radius: 20px;
+      overflow: hidden;
       pointer-events: none;
-      background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(20,16,18,0.12) 46%, rgba(255,255,255,0.6) 52%, rgba(20,16,18,0.07) 60%, rgba(0,0,0,0) 100%);
     }
-    .card-letter-panel {
-      position: relative;
-      background: linear-gradient(160deg, #FFFDFB 0%, #FCF8F3 58%, #F8F0E8 100%);
-      background-image: radial-gradient(rgba(60,40,30,0.04) 1px, transparent 1px), linear-gradient(160deg, #FFFDFB 0%, #FCF8F3 58%, #F8F0E8 100%);
-      background-size: 14px 14px, 100% 100%;
-      padding: 36px 36px 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: center;
-    }
-    .card-inner-rule {
+    .card-rule-outer {
       position: absolute;
       inset: 12px;
-      border-radius: 12px;
-      border: 1px solid #BE4B6B33;
-      pointer-events: none;
+      border-radius: 14px;
+      border: 1px solid #BE4B6B4D;
     }
-    .corner-filigree {
+    .card-rule-inner {
       position: absolute;
-      width: 32px;
-      height: 32px;
-      pointer-events: none;
-      opacity: 0.78;
+      inset: 18px;
+      border-radius: 10px;
+      border: 0.75px solid #BE4B6B26;
     }
-    .cf-tl { top: 12px; left: 12px; }
-    .cf-tr { top: 12px; right: 12px; transform: scaleX(-1); }
-    .cf-bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
-    .cf-br { bottom: 12px; right: 12px; transform: scale(-1, -1); }
+    .card-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+    }
+    .card-corner-tl { top: 12px; left: 12px; }
+    .card-corner-tr { top: 12px; right: 12px; transform: scaleX(-1); }
+    .card-corner-bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+    .card-corner-br { bottom: 12px; right: 12px; transform: scale(-1); }
+    .card-crest {
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 184px;
+      height: 55px;
+    }
+    .card-flourish {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 112px;
+      height: 16px;
+    }
+    .card-seal {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+    }
     .card-close {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 16px;
+      right: 16px;
       z-index: 12;
       width: 32px;
       height: 32px;
       border-radius: 999px;
-      border: none;
-      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(0,0,0,0.1);
+      background: rgba(255,255,255,0.82);
       color: #475569;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
-    .card-close:hover { background: rgba(15,23,42,0.05); color: #1E1B1E; }
-    .card-salutation {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      color: #475569;
-    }
-    .card-name {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(1.75rem, 3.8vw, 2.28rem);
-      font-weight: 700;
-      margin: 4px 0 0;
-      line-height: 1.18;
-      text-wrap: balance;
-    }
-    .card-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 16px auto;
-      max-width: 160px;
-    }
-    .card-divider-line {
-      flex: 1;
-      height: 1px;
-      background: rgba(28,22,24,0.1);
-    }
-    .card-divider-diamond {
-      width: 6px;
-      height: 6px;
-      background: #BE4B6B;
-      transform: rotate(45deg);
-    }
-    .card-quote-mark {
-      display: block;
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 2.3rem;
-      line-height: 1;
-      margin-bottom: -10px;
-      opacity: 0.25;
-      color: #BE4B6B;
-    }
+    .card-close:hover { background: #FFFFFF; color: #1E1B1E; }
     .card-wish {
-      font-size: 15.5px;
-      line-height: 1.78;
-      color: #3F3A40;
-      margin: 0;
-      padding: 0 8px;
-    }
-    .card-footer-row {
-      margin-top: 24px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(28,22,24,0.1);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .card-sign-wrap {
-      text-align: left;
-      min-width: 0;
-    }
-    .card-sign-label {
-      font-size: 11px;
+      position: relative;
+      z-index: 1;
+      font-family: 'Dancing Script', Georgia, cursive;
+      font-size: 24px;
       font-weight: 500;
-      color: #475569;
+      line-height: 1.65;
+      color: #2D2226;
+      text-align: center;
+      margin: 0;
+      padding: 8px 0;
+      white-space: pre-line;
+      word-break: break-word;
     }
-    .card-sender {
-      font-family: 'Fraunces', Georgia, serif;
-      font-style: italic;
-      font-size: 18px;
-      font-weight: 600;
-      color: #BE4B6B;
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .wax-seal {
-      position: relative;
-      width: 60px;
-      height: 60px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .wax-seal-num {
-      position: relative;
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-    }
-    .card-actions {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .card-action-btn {
-      background: rgba(255,255,255,0.95);
-      color: #1E293B;
-      border-color: rgba(255,255,255,0.2);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    @media (max-width: 720px) {
+      .icon-btn { width: 44px; height: 44px; }
+      .btn, .sel { min-height: 44px; font-size: 12.5px; padding: 10px 10px; }
+      .sel { font-size: 16px; }
+      .card-modal {
+        align-items: flex-start;
+        padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+      }
+      .card-stage-wrap { width: 100%; max-width: 404px; }
+      .card-sheet { padding: 92px 32px 76px; min-height: 400px; }
+      .card-wish { font-size: 22px; }
+      .card-close { width: 34px; height: 34px; top: 14px; right: 14px; }
     }
     .fallback-msg {
       position: fixed;
@@ -458,8 +322,10 @@
   <div id="canvas-root"></div>
 
   <div class="fallback-msg" id="fallback-msg">
-    <h2 style="font-family: 'Fraunces', Georgia, serif; margin: 0 0 8px;">Chúc Mừng Sinh Nhật Chúc Ngọc (23)</h2>
-    <p style="font-size: 14px; color: #475569; line-height: 1.6; margin: 0;">Chúc em sinh nhật vui vẻ, yêu emmmm</p>
+    <h2 style="font-family: 'Playfair Display', Georgia, serif; margin: 0 0 8px;">Chúc Mừng Sinh Nhật Chúc Ngọc (23)</h2>
+    <p style="font-size: 14px; color: #475569; line-height: 1.6; margin: 0;">Hi emm,
+Chúc em sinh nhật vui vẻ,
+Yêu emm,</p>
   </div>
 
   <!-- Mic Intensity Meter Popover -->
@@ -538,101 +404,86 @@
     </div>
   </div>
 
-  <!-- Bi-Fold Artisan Keepsake Stationery Greeting Card Modal -->
+  <!-- Clean Single-Piece Cotton Stationery Card Modal (100% User Content) -->
   <div class="card-modal" id="card-modal" role="dialog" aria-modal="true" aria-label="Thiệp chúc mừng sinh nhật">
     <div class="card-stage-wrap" id="card-sheet">
-      <div class="card-env-pocket" aria-hidden="true"></div>
-
-      <div class="card-bifold">
+      <div class="card-sheet">
+        <div class="card-art" aria-hidden="true">
+    <div class="card-rule-outer"></div>
+    <div class="card-rule-inner"></div>
+    <svg class="card-corner card-corner-tl" aria-hidden="true" viewBox="0 0 28 28" fill="none">
+      <path d="M3 22V9C3 5.6 5.6 3 9 3H22" stroke="#BE4B6B" stroke-opacity="0.58" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="7.5" cy="7.5" r="1.4" fill="#BE4B6B" fill-opacity="0.65"/>
+    </svg>
+    <svg class="card-corner card-corner-tr" aria-hidden="true" viewBox="0 0 28 28" fill="none">
+      <path d="M3 22V9C3 5.6 5.6 3 9 3H22" stroke="#BE4B6B" stroke-opacity="0.58" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="7.5" cy="7.5" r="1.4" fill="#BE4B6B" fill-opacity="0.65"/>
+    </svg>
+    <svg class="card-corner card-corner-bl" aria-hidden="true" viewBox="0 0 28 28" fill="none">
+      <path d="M3 22V9C3 5.6 5.6 3 9 3H22" stroke="#BE4B6B" stroke-opacity="0.58" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="7.5" cy="7.5" r="1.4" fill="#BE4B6B" fill-opacity="0.65"/>
+    </svg>
+    <svg class="card-corner card-corner-br" aria-hidden="true" viewBox="0 0 28 28" fill="none">
+      <path d="M3 22V9C3 5.6 5.6 3 9 3H22" stroke="#BE4B6B" stroke-opacity="0.58" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="7.5" cy="7.5" r="1.4" fill="#BE4B6B" fill-opacity="0.65"/>
+    </svg>
+    <svg class="card-crest" viewBox="0 0 200 60" fill="none">
+      <defs>
+        <linearGradient id="exp-foil" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E7C887"/>
+          <stop offset="50%" stop-color="#BE4B6B"/>
+          <stop offset="100%" stop-color="#9B7137"/>
+        </linearGradient>
+        <linearGradient id="exp-petal" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FADBE4"/>
+          <stop offset="100%" stop-color="#BE4B6B"/>
+        </linearGradient>
+        <linearGradient id="exp-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#96B58B"/>
+          <stop offset="100%" stop-color="#5E7C5B"/>
+        </linearGradient>
+      </defs>
+      <g>
+          <path d="M22 30C44 36 62 32 78 24M178 30C156 36 138 32 122 24" stroke="url(#exp-foil)" stroke-width="1.1" stroke-opacity="0.55" stroke-linecap="round"/>
+          <g><circle cx="34" cy="32" r="2.8" fill="#FFFDFB" stroke="#BE4B6B" stroke-opacity="0.55" stroke-width="0.9"/><circle cx="33.2" cy="31.2" r="0.9799999999999999" fill="#FFFFFF"/></g><g><circle cx="54" cy="31" r="3.2" fill="#FFFDFB" stroke="#BE4B6B" stroke-opacity="0.55" stroke-width="0.9"/><circle cx="53.2" cy="30.2" r="1.1199999999999999" fill="#FFFFFF"/></g><g><circle cx="146" cy="31" r="3.2" fill="#FFFDFB" stroke="#BE4B6B" stroke-opacity="0.55" stroke-width="0.9"/><circle cx="145.2" cy="30.2" r="1.1199999999999999" fill="#FFFFFF"/></g><g><circle cx="166" cy="32" r="2.8" fill="#FFFDFB" stroke="#BE4B6B" stroke-opacity="0.55" stroke-width="0.9"/><circle cx="165.2" cy="31.2" r="0.9799999999999999" fill="#FFFFFF"/></g>
+          <g transform="translate(100, 24)">
+            <path d="M0 0C-15 -16 -38 -11 -34 4C-31 15 -11 10 0 2Z" fill="url(#exp-petal)" fill-opacity="0.86" stroke="#9B7137" stroke-opacity="0.35" stroke-width="0.8"/>
+            <path d="M0 0C15 -16 38 -11 34 4C31 15 11 10 0 2Z" fill="url(#exp-petal)" fill-opacity="0.86" stroke="#9B7137" stroke-opacity="0.35" stroke-width="0.8"/>
+            <path d="M-3 1C-12 -7 -24 -4 -22 3C-20 8 -9 5 -3 1Z" fill="#FFFFFF" fill-opacity="0.3"/>
+            <path d="M3 1C12 -7 24 -4 22 3C20 8 9 5 3 1Z" fill="#FFFFFF" fill-opacity="0.3"/>
+            <path d="M-3 3C-11 13 -19 22 -26 27L-19 29C-13 22 -6 14 -1 5Z" fill="url(#exp-petal)" fill-opacity="0.8"/>
+            <path d="M3 3C11 13 19 22 26 27L19 29C13 22 6 14 1 5Z" fill="url(#exp-petal)" fill-opacity="0.8"/>
+            <circle cx="0" cy="2" r="4.6" fill="#BE4B6B"/>
+            <circle cx="-1.2" cy="0.8" r="1.6" fill="#FFFFFF" fill-opacity="0.55"/>
+          </g>
+        </g>
+    </svg>
+    <svg class="card-flourish" viewBox="0 0 120 16" fill="none">
+      <path d="M10 8H48M72 8H110" stroke="#BE4B6B" stroke-opacity="0.38" stroke-width="1" stroke-linecap="round"/>
+      <path d="M60 3.5L64.5 8L60 12.5L55.5 8Z" stroke="#BE4B6B" stroke-opacity="0.65" stroke-width="1"/>
+      <circle cx="60" cy="8" r="1.4" fill="#BE4B6B" fill-opacity="0.8"/>
+    </svg>
+    <svg class="card-seal" viewBox="0 0 48 48" fill="none">
+      <defs>
+        <radialGradient id="exp-seal" cx="35%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#E7C887"/>
+          <stop offset="55%" stop-color="#BE4B6B"/>
+          <stop offset="100%" stop-color="#9B7137"/>
+        </radialGradient>
+      </defs>
+      <circle cx="25" cy="26" r="18" fill="#000000" fill-opacity="0.16"/>
+      <path d="M24 6C28 6 32 7.5 35 10.2C38.2 12.8 41.5 16.8 41.5 22C41.5 27.2 39.8 32.5 36.4 36.6C33 40 28 41.8 23.2 41.8C18 41.8 13.2 39.2 9.8 35C6.5 30.8 5.8 25.5 7.4 20.5C9 14.5 13.2 10.2 18.2 7.6C20 6.8 22 6 24 6Z" fill="url(#exp-seal)"/>
+      <circle cx="24" cy="24" r="12.5" stroke="#E7C887" stroke-opacity="0.65" stroke-width="1"/>
+      <path d="M24 29.8C19.3 26.8 17.2 23.9 17.2 21.2C17.2 19.3 18.8 17.8 20.7 17.8C22.1 17.8 23.4 18.7 24 19.8C24.6 18.7 25.9 17.8 27.3 17.8C29.2 17.8 30.8 19.3 30.8 21.2C30.8 23.9 28.7 26.8 24 29.8Z" fill="#FFFFFF" fill-opacity="0.88"/>
+    </svg>
+  </div>
         <button class="card-close" id="btn-close-x" type="button" aria-label="Đóng thiệp">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
 
-        <!-- Left Illustrated Cover Panel -->
-        <div class="card-cover-panel">
-          <svg class="card-cover-frame" viewBox="0 0 320 420" preserveAspectRatio="none" fill="none" aria-hidden="true">
-            <rect x="1.5" y="1.5" width="317" height="417" rx="10" stroke="#BE4B6B" stroke-width="0.9" stroke-opacity="0.45"/>
-            <path d="M14 406 V86 C14 28, 86 14, 160 14 C234 14, 306 28, 306 86 V406 Z" stroke="#BE4B6B" stroke-width="1.25" stroke-opacity="0.8"/>
-          </svg>
-
-          <div style="position:relative;z-index:2;"><svg width="164" height="104" viewBox="0 0 164 104" fill="none" aria-hidden="true"><path d="M20 26 C52 8, 112 8, 144 26" stroke="#BE4B6B" stroke-width="0.9" stroke-dasharray="2 4" opacity="0.65"/><circle cx="26" cy="23" r="2.3" fill="#FFFDFB" stroke="#BE4B6B" stroke-width="1"/><circle cx="46" cy="16" r="2.3" fill="#FFFDFB" stroke="#BE4B6B" stroke-width="1"/><circle cx="82" cy="12" r="3.2" fill="#FFFDFB" stroke="#BE4B6B" stroke-width="1"/><circle cx="118" cy="16" r="2.3" fill="#FFFDFB" stroke="#BE4B6B" stroke-width="1"/><circle cx="138" cy="23" r="2.3" fill="#FFFDFB" stroke="#BE4B6B" stroke-width="1"/><path d="M82 48 C62 20, 22 22, 26 48 C30 68, 60 64, 82 51 Z" fill="#BE4B6B22" stroke="#BE4B6B" stroke-width="1.5"/><path d="M82 48 C102 20, 142 22, 138 48 C134 68, 104 64, 82 51 Z" fill="#BE4B6B22" stroke="#BE4B6B" stroke-width="1.5"/><path d="M82 49 C68 34, 42 35, 43 48 C44 58, 65 57, 82 50 Z" stroke="#BE4B6B" stroke-width="1.1" opacity="0.7"/><path d="M82 49 C96 34, 122 35, 121 48 C120 58, 99 57, 82 50 Z" stroke="#BE4B6B" stroke-width="1.1" opacity="0.7"/><path d="M78 54 C68 74, 54 88, 38 96" stroke="#BE4B6B" stroke-width="1.6" stroke-linecap="round"/><path d="M86 54 C96 74, 110 88, 126 96" stroke="#BE4B6B" stroke-width="1.6" stroke-linecap="round"/><circle cx="82" cy="50" r="6" fill="#BE4B6B"/><circle cx="82" cy="50" r="2.2" fill="#FFFDFB"/></svg></div>
-
-          <div class="card-medallion">
-            <svg viewBox="0 0 120 120" width="112" height="112" style="position:absolute;inset:0;" fill="none" aria-hidden="true">
-              <circle cx="60" cy="60" r="52" stroke="#BE4B6B" stroke-width="1.4" fill="rgba(255,255,255,0.5)"/>
-              <circle cx="60" cy="60" r="44" stroke="#BE4B6B" stroke-width="1" stroke-dasharray="3.5 4.5" opacity="0.78"/>
-              <path d="M16 74 C9 60, 12 40, 24 28" stroke="#BE4B6B" stroke-width="1.25" stroke-linecap="round"/>
-              <path d="M104 74 C111 60, 108 40, 96 28" stroke="#BE4B6B" stroke-width="1.25" stroke-linecap="round"/>
-            </svg>
-            <span class="card-medallion-num">23</span>
-          </div>
-
-          <div style="position:relative;z-index:2;">
-            <div class="card-kicker">HAPPY BIRTHDAY · 18/12</div>
-            <div class="card-edition-sub">Ấn bản kỷ niệm tuổi 23</div>
-          </div>
-        </div>
-
-        <div class="card-spine-crease" aria-hidden="true"></div>
-
-        <!-- Right Cotton Letterpress Message Sheet -->
-        <div class="card-letter-panel">
-          <div class="card-inner-rule" aria-hidden="true"></div>
-          <svg class="corner-filigree cf-tl" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 30 V7 C2 4.2, 4.2 2, 7 2 H30" stroke="#BE4B6B" stroke-width="1.25"/><path d="M7 22 V10 C7 8.3, 8.3 7, 10 7 H22" stroke="#BE4B6B" stroke-width="0.9" opacity="0.7"/><circle cx="7" cy="7" r="1.8" fill="#BE4B6B"/></svg>
-          <svg class="corner-filigree cf-tr" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 30 V7 C2 4.2, 4.2 2, 7 2 H30" stroke="#BE4B6B" stroke-width="1.25"/><path d="M7 22 V10 C7 8.3, 8.3 7, 10 7 H22" stroke="#BE4B6B" stroke-width="0.9" opacity="0.7"/><circle cx="7" cy="7" r="1.8" fill="#BE4B6B"/></svg>
-          <svg class="corner-filigree cf-bl" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 30 V7 C2 4.2, 4.2 2, 7 2 H30" stroke="#BE4B6B" stroke-width="1.25"/><path d="M7 22 V10 C7 8.3, 8.3 7, 10 7 H22" stroke="#BE4B6B" stroke-width="0.9" opacity="0.7"/><circle cx="7" cy="7" r="1.8" fill="#BE4B6B"/></svg>
-          <svg class="corner-filigree cf-br" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 30 V7 C2 4.2, 4.2 2, 7 2 H30" stroke="#BE4B6B" stroke-width="1.25"/><path d="M7 22 V10 C7 8.3, 8.3 7, 10 7 H22" stroke="#BE4B6B" stroke-width="0.9" opacity="0.7"/><circle cx="7" cy="7" r="1.8" fill="#BE4B6B"/></svg>
-
-          <div style="position:relative;z-index:2;padding-top:6px;">
-            <div class="card-salutation">Thân gửi</div>
-            <h2 class="card-name">Chúc Ngọc</h2>
-            <div class="card-divider">
-              <span class="card-divider-line"></span>
-              <span class="card-divider-diamond"></span>
-              <span class="card-divider-line"></span>
-            </div>
-          </div>
-
-          <div style="position:relative;z-index:2;margin:auto 0;padding:6px 4px;">
-            <span class="card-quote-mark" aria-hidden="true">“</span>
-            <p class="card-wish">Chúc em sinh nhật vui vẻ, yêu emmmm</p>
-          </div>
-
-          <div class="card-footer-row" style="position:relative;z-index:2;">
-            <div class="card-sign-wrap">
-              <div class="card-sign-label">Trân trọng gửi tặng</div>
-              <div class="card-sender">Anh</div>
-              <svg width="112" height="8" viewBox="0 0 112 8" fill="none" style="margin-top:4px;opacity:0.65;" aria-hidden="true"><path d="M2 5 C34 1.5, 74 1.5, 110 4.5" stroke="#BE4B6B" stroke-width="1.2" stroke-linecap="round"/></svg>
-            </div>
-            <div class="wax-seal" title="Tuổi 23">
-              <svg viewBox="0 0 64 64" width="60" height="60" style="position:absolute;inset:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.22));" aria-hidden="true">
-                <defs>
-                  <radialGradient id="exp-wax-sheen" cx="34%" cy="30%" r="68%">
-                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
-                    <stop offset="42%" stop-color="#BE4B6B" stop-opacity="1"/>
-                    <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
-                  </radialGradient>
-                </defs>
-                <path d="M32 3 C36 3, 39 5.8, 43 6.5 C47 7.2, 51 5.6, 54 8.5 C57 11.4, 55.6 15.8, 56.8 19.6 C58 23.4, 61.4 26.2, 61.4 30.2 C61.4 34.2, 58.6 37.6, 57.8 41.6 C57 45.6, 58.6 49.8, 55.6 52.8 C52.6 55.8, 48.2 54.4, 44.4 55.6 C40.6 56.8, 37.8 60.6, 33.8 60.8 C29.8 61, 26.4 58.2, 22.4 57.6 C18.4 57, 14.2 58.6, 11.2 55.8 C8.2 53, 9.6 48.4, 8.4 44.6 C7.2 40.8, 3.6 38, 3.4 34 C3.2 30, 6 26.6, 6.6 22.6 C7.2 18.6, 5.6 14.4, 8.6 11.4 C11.6 8.4, 16 9.8, 19.8 8.6 C23.6 7.4, 28 3, 32 3 Z" fill="#BE4B6B"/>
-                <path d="M32 3 C36 3, 39 5.8, 43 6.5 C47 7.2, 51 5.6, 54 8.5 C57 11.4, 55.6 15.8, 56.8 19.6 C58 23.4, 61.4 26.2, 61.4 30.2 C61.4 34.2, 58.6 37.6, 57.8 41.6 C57 45.6, 58.6 49.8, 55.6 52.8 C52.6 55.8, 48.2 54.4, 44.4 55.6 C40.6 56.8, 37.8 60.6, 33.8 60.8 C29.8 61, 26.4 58.2, 22.4 57.6 C18.4 57, 14.2 58.6, 11.2 55.8 C8.2 53, 9.6 48.4, 8.4 44.6 C7.2 40.8, 3.6 38, 3.4 34 C3.2 30, 6 26.6, 6.6 22.6 C7.2 18.6, 5.6 14.4, 8.6 11.4 C11.6 8.4, 16 9.8, 19.8 8.6 C23.6 7.4, 28 3, 32 3 Z" fill="url(#exp-wax-sheen)"/>
-                <circle cx="32" cy="32" r="21" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="1.25"/>
-              </svg>
-              <span class="wax-seal-num">23</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card-actions">
-        <button class="btn card-action-btn" id="btn-card-relight" type="button" title="Thắp lại nến" aria-label="Thắp lại nến">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#BE4B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-          Thắp lại nến
-        </button>
-        <button class="btn card-action-btn" id="btn-card-confetti" type="button" title="Pháo giấy" aria-label="Pháo giấy">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#BE4B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/></svg>
-          Pháo giấy
-        </button>
-        <button class="btn btn-accent" id="btn-close-card" type="button">Đóng thiệp</button>
+        <p class="card-wish">Hi emm,
+Chúc em sinh nhật vui vẻ,
+Yêu emm,</p>
       </div>
     </div>
   </div>
@@ -642,7 +493,7 @@
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-    const CFG = {"trend":"coquette","themeName":"Coquette Ribbon","bgHex":"#F7EEF1","tableHex":"#EFE2E6","pedestalHex":"#FFFDF9","pedestalMetalness":0.05,"pedestalRoughness":0.22,"ribbonHex":"#D86C88","candleHex":"#FDE8EE","keyLightHex":"#FFF3E6","hemiSkyHex":"#FFF5F8","hemiGroundHex":"#DEC8D0","uiAccentHex":"#BE4B6B","isDarkScene":false,"confettiPalette":["#D86C88","#F6C2D0","#E8C58E","#FFF8F0","#C98FA1"],"frostingHex":"#FBE5EC","dripHex":"#D86C88","accentHex":"#F5EFE6","tiers":2,"candleCount":23,"recipientName":"Chúc Ngọc","ageText":"23","eventDate":"18/12","greetingTitle":"HAPPY BIRTHDAY","wishText":"Chúc em sinh nhật vui vẻ, yêu emmmm","senderName":"Anh","topperStyle":"digits","decorStyle":"theme","candleColorMode":"striped","flameOuterHex":"#FF9F2E","flameLightHex":"#FFAE52","showGifts":true,"showCard":true,"autoConfettiOnBlow":true,"autoRotate":true,"musicTrack":"music-box"};
+    const CFG = {"trend":"coquette","themeName":"Coquette Ribbon","bgHex":"#F7EEF1","tableHex":"#EFE2E6","pedestalHex":"#FFFDF9","pedestalMetalness":0.05,"pedestalRoughness":0.22,"ribbonHex":"#D86C88","candleHex":"#FDE8EE","keyLightHex":"#FFF3E6","hemiSkyHex":"#FFF5F8","hemiGroundHex":"#DEC8D0","uiAccentHex":"#BE4B6B","isDarkScene":false,"confettiPalette":["#D86C88","#F6C2D0","#E8C58E","#FFF8F0","#C98FA1"],"frostingHex":"#FBE5EC","dripHex":"#D86C88","accentHex":"#F5EFE6","tiers":2,"candleCount":5,"recipientName":"Chúc Ngọc","ageText":"23","eventDate":"18/12","greetingTitle":"HAPPY BIRTHDAY","wishText":"Hi emm,\nChúc em sinh nhật vui vẻ,\nYêu emm,","senderName":"Từ những người thương yêu","topperStyle":"digits","decorStyle":"theme","candleColorMode":"striped","cardMotif":"ribbon","cardCanvasFont":"600 37px \"Dancing Script\", Georgia, cursive","cardLineHeight":52,"flameOuterHex":"#FF9F2E","flameLightHex":"#FFAE52","showGifts":true,"showCard":true,"autoConfettiOnBlow":true,"autoRotate":true,"musicTrack":"music-box"};
     const rootEl = document.getElementById('canvas-root');
     const btnMore = document.getElementById('btn-more');
     const moreDrawer = document.getElementById('more-drawer');
@@ -655,10 +506,7 @@
     const iconBlowSvg = document.getElementById('icon-blow-svg');
     const btnConfetti = document.getElementById('btn-confetti');
     const btnCard = document.getElementById('btn-card');
-    const btnCloseCard = document.getElementById('btn-close-card');
     const btnCloseX = document.getElementById('btn-close-x');
-    const btnCardRelight = document.getElementById('btn-card-relight');
-    const btnCardConfetti = document.getElementById('btn-card-confetti');
     const cardModal = document.getElementById('card-modal');
     const micBar = document.getElementById('mic-bar');
     const micLabel = document.getElementById('mic-label');
@@ -679,7 +527,6 @@
       btnMore.setAttribute('aria-expanded', 'false');
       cardModal.classList.add('open');
     });
-    btnCloseCard.addEventListener('click', () => cardModal.classList.remove('open'));
     btnCloseX.addEventListener('click', () => cardModal.classList.remove('open'));
     cardModal.addEventListener('click', (e) => {
       if (e.target === cardModal) cardModal.classList.remove('open');
@@ -861,15 +708,44 @@
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     pmrem.dispose();
 
-    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 80);
-    camera.position.set(0, 2.55, 5.4);
+    function getResponsiveFov(aspect) {
+      if (aspect >= 0.9) return 42;
+      return THREE.MathUtils.clamp(42 + (0.9 - aspect) * 32, 42, 58);
+    }
+    function getHorizontalTan(aspect) {
+      return Math.tan(THREE.MathUtils.degToRad(getResponsiveFov(aspect) * 0.5)) * Math.max(aspect, 0.35);
+    }
+    let activeCamMode = 'hero';
+    function syncControlBounds(aspect) {
+      const hTan = getHorizontalTan(aspect);
+      if (aspect < 0.85) {
+        if (activeCamMode === 'card') {
+          controls.minDistance = 1.65;
+        } else if (activeCamMode === 'close') {
+          controls.minDistance = THREE.MathUtils.clamp(0.88 / hTan, 2.8, 3.9);
+        } else {
+          controls.minDistance = THREE.MathUtils.clamp(1.32 / hTan, 4.0, 5.6);
+        }
+        controls.maxDistance = 12.5;
+      } else {
+        controls.minDistance = activeCamMode === 'card' ? 1.6 : 2.4;
+        controls.maxDistance = 11.0;
+      }
+    }
+
+    const initAspect = window.innerWidth / Math.max(window.innerHeight, 1);
+    const initPortrait = initAspect < 0.85;
+    const initHTan = getHorizontalTan(initAspect);
+    const initHeroZ = initPortrait ? THREE.MathUtils.clamp(1.92 / initHTan + 1.38, 7.0, 9.8) : 5.55;
+
+    const camera = new THREE.PerspectiveCamera(getResponsiveFov(initAspect), initAspect, 0.1, 80);
+    camera.position.set(0, initPortrait ? 3.05 : 2.6, initHeroZ);
 
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.set(0, 1.35, 0);
+    controls.target.set(0, initPortrait ? 0.82 : 1.25, initPortrait ? 0.28 : 0.08);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.06;
-    controls.minDistance = 2.4;
-    controls.maxDistance = 10.5;
+    syncControlBounds(initAspect);
     controls.minPolarAngle = 0.15;
     controls.maxPolarAngle = Math.PI * 0.485;
     controls.enablePan = false;
@@ -877,9 +753,10 @@
     controls.autoRotateSpeed = 0.75;
 
     let camAnim = false;
-    const desiredCamPos = new THREE.Vector3(0, 2.55, 5.4);
-    const desiredLookAt = new THREE.Vector3(0, 1.35, 0);
-    controls.addEventListener('start', () => { camAnim = false; });
+    let userOrbited = false;
+    const desiredCamPos = camera.position.clone();
+    const desiredLookAt = controls.target.clone();
+    controls.addEventListener('start', () => { camAnim = false; userOrbited = true; });
 
     const floorColor = new THREE.Color(CFG.bgHex).lerp(new THREE.Color(CFG.isDarkScene ? '#000000' : '#ffffff'), 0.1);
     const floor = new THREE.Mesh(
@@ -916,7 +793,7 @@
     shadowTex.colorSpace = THREE.SRGBColorSpace;
 
     const pedShadow = new THREE.Mesh(
-      new THREE.PlaneGeometry(3.5, 3.5),
+      new THREE.PlaneGeometry(3.3, 3.3),
       new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: CFG.isDarkScene ? 0.6 : 0.42 })
     );
     pedShadow.rotation.x = -Math.PI / 2; pedShadow.position.y = 0.004;
@@ -975,8 +852,8 @@
 
     const plateTopY = 0.62;
     const pedProfile = [
-      [0,0],[0.86,0],[0.88,0.04],[0.76,0.09],[0.42,0.16],[0.24,0.25],[0.21,0.36],
-      [0.28,0.44],[0.25,0.50],[1.42,0.56],[1.48,0.59],[1.47,0.64],[1.40,0.64],[1.36,plateTopY],[0,plateTopY]
+      [0,0],[0.84,0],[0.86,0.04],[0.74,0.09],[0.4,0.16],[0.24,0.25],[0.21,0.36],
+      [0.27,0.44],[0.24,0.50],[1.33,0.56],[1.38,0.59],[1.375,0.64],[1.32,0.64],[1.29,plateTopY],[0,plateTopY]
     ].map(([x,y]) => new THREE.Vector2(x, y));
     const pedMesh = new THREE.Mesh(
       new THREE.LatheGeometry(pedProfile, 64),
@@ -986,7 +863,7 @@
     scene.add(pedMesh);
 
     const rim = new THREE.Mesh(
-      new THREE.TorusGeometry(1.475, 0.018, 12, 72),
+      new THREE.TorusGeometry(1.375, 0.017, 12, 72),
       new THREE.MeshStandardMaterial({ color: CFG.ribbonHex, metalness: 0.65, roughness: 0.22 })
     );
     rim.rotation.x = Math.PI / 2; rim.position.y = 0.61;
@@ -1187,11 +1064,12 @@
     const dGap = chars.length === 3 ? 0.06 : 0.08;
     const totW = chars.length * dWidth + (chars.length - 1) * dGap;
     const startX = -totW / 2 + dWidth / 2;
-    const zDigit = -topR * 0.12;
+    const zDigit = -topR * 0.14;
+    const stemH = 0.3;
     chars.forEach((ch, idx) => {
       const cx = startX + idx * (dWidth + dGap);
-      const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.30, 10), stemMat);
-      pin.position.set(cx, topCakeY + 0.14, zDigit);
+      const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, stemH + 0.06, 10), stemMat);
+      pin.position.set(cx, (stemH + 0.04) / 2 + topCakeY, zDigit);
       scene.add(pin);
       const geo = new THREE.ExtrudeGeometry(digitShape(ch), { depth: 0.16, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.032, bevelSegments: 3 });
       geo.computeBoundingBox();
@@ -1199,10 +1077,12 @@
       geo.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2);
       geo.scale(dScale, dScale, dScale);
       const m = new THREE.Mesh(geo, digitMat);
-      m.position.set(cx, topCakeY + 0.24, zDigit);
+      m.position.set(cx, topCakeY + stemH, zDigit);
       m.castShadow = true;
       scene.add(m);
     });
+
+    const sideOff = Math.min(0.14, topR * 0.18);
 
     if (CFG.topperStyle === 'digits') {
       if (CFG.trend === 'coquette') {
@@ -1220,7 +1100,7 @@
         scene.add(bs);
       }
     } else if (CFG.topperStyle === 'heart') {
-      const hs = 0.14;
+      const hs = 0.13;
       const heart = new THREE.Shape();
       heart.moveTo(0, -0.85 * hs);
       heart.bezierCurveTo(0.15 * hs, -0.7 * hs, 1.15 * hs, -0.1 * hs, 1.1 * hs, 0.55 * hs);
@@ -1229,17 +1109,17 @@
       heart.bezierCurveTo(-1.15 * hs, -0.1 * hs, -0.15 * hs, -0.7 * hs, 0, -0.85 * hs);
       const hGeo = new THREE.ExtrudeGeometry(heart, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.02, bevelSegments: 3 });
       hGeo.center();
-      const hp = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.42, 8), stemMat);
-      hp.position.set(totW / 2 + 0.16, topCakeY + 0.21, zDigit - 0.06); scene.add(hp);
+      const hp = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.48, 8), stemMat);
+      hp.position.set(totW / 2 + sideOff, topCakeY + 0.24, zDigit - 0.04); scene.add(hp);
       const hm = new THREE.Mesh(hGeo, digitMat);
-      hm.position.set(totW / 2 + 0.16, topCakeY + 0.46, zDigit - 0.06); hm.rotation.z = -0.18; scene.add(hm);
+      hm.position.set(totW / 2 + sideOff, topCakeY + 0.52, zDigit - 0.04); hm.rotation.z = -0.18; scene.add(hm);
     } else if (CFG.topperStyle === 'star') {
-      const sGeo = new THREE.ExtrudeGeometry(starShape(0.15, 0.065), { depth: 0.045, bevelEnabled: true, bevelThickness: 0.016, bevelSize: 0.015, bevelSegments: 2 });
+      const sGeo = new THREE.ExtrudeGeometry(starShape(0.14, 0.06), { depth: 0.045, bevelEnabled: true, bevelThickness: 0.016, bevelSize: 0.015, bevelSegments: 2 });
       sGeo.center();
-      const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.44, 8), stemMat);
-      sp.position.set(-totW / 2 - 0.15, topCakeY + 0.22, zDigit - 0.06); scene.add(sp);
+      const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.5, 8), stemMat);
+      sp.position.set(-totW / 2 - sideOff, topCakeY + 0.25, zDigit - 0.04); scene.add(sp);
       const sm = new THREE.Mesh(sGeo, digitMat);
-      sm.position.set(-totW / 2 - 0.15, topCakeY + 0.48, zDigit - 0.06); sm.rotation.z = 0.22; scene.add(sm);
+      sm.position.set(-totW / 2 - sideOff, topCakeY + 0.54, zDigit - 0.04); sm.rotation.z = 0.22; scene.add(sm);
     } else if (CFG.topperStyle === 'crown') {
       const cMat = new THREE.MeshPhysicalMaterial({ color: '#E2BD6B', metalness: 0.92, roughness: 0.16, side: THREE.DoubleSide });
       const cg = new THREE.Group();
@@ -1250,34 +1130,40 @@
         const sp = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.11, 6), cMat);
         sp.position.set(Math.cos(a) * 0.155, 0.13, Math.sin(a) * 0.155); cg.add(sp);
       }
-      cg.position.set(totW / 2 + 0.03, topCakeY + 0.6, zDigit + 0.02);
-      cg.rotation.z = -0.26; cg.scale.setScalar(0.75);
+      cg.position.set(totW / 2 - 0.02, topCakeY + stemH + 0.43, zDigit + 0.02);
+      cg.rotation.z = -0.24; cg.scale.setScalar(0.72);
       scene.add(cg);
     }
 
-    // Optional 3D Open Bi-Fold Keepsake Greeting Card + V-Flap Wax-Sealed Envelope
+    // Optional 3D Single-Sided Standing Greeting Card
     let cardHit = null;
     if (CFG.showCard) {
       const cardGroup = new THREE.Group();
-      cardGroup.position.set(1.94, 0, 0.86);
-      cardGroup.rotation.y = -0.42;
+      cardGroup.position.set(1.44, 0, 1.24);
+      cardGroup.rotation.y = -0.38;
       const cShadow = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.15, 1.48),
-        new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.4 })
+        new THREE.PlaneGeometry(1.34, 1.02),
+        new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.38 })
       );
-      cShadow.rotation.x = -Math.PI / 2; cShadow.position.set(0, 0.004, 0.14);
+      cShadow.rotation.x = -Math.PI / 2; cShadow.position.set(0, 0.004, 0.04);
       cardGroup.add(cShadow);
 
       const plinth = new THREE.Mesh(
-        new THREE.BoxGeometry(1.38, 0.028, 0.44),
-        new THREE.MeshPhysicalMaterial({ color: CFG.pedestalHex, metalness: Math.max(0.42, CFG.pedestalMetalness), roughness: 0.25, clearcoat: 0.45 })
+        new THREE.BoxGeometry(0.78, 0.032, 0.2),
+        new THREE.MeshPhysicalMaterial({ color: CFG.pedestalHex, metalness: Math.max(0.45, CFG.pedestalMetalness), roughness: 0.24, clearcoat: 0.45 })
       );
-      plinth.position.set(0, 0.014, 0.04); plinth.castShadow = true; plinth.receiveShadow = true;
+      plinth.position.set(0, 0.016, 0); plinth.castShadow = true; plinth.receiveShadow = true;
       cardGroup.add(plinth);
+      const plinthTrim = new THREE.Mesh(
+        new THREE.BoxGeometry(0.74, 0.01, 0.014),
+        new THREE.MeshStandardMaterial({ color: CFG.ribbonHex, metalness: 0.78, roughness: 0.22 })
+      );
+      plinthTrim.position.set(0, 0.022, 0.102);
+      cardGroup.add(plinthTrim);
 
-      function drawCornerExp(ctx, x, y, sx, sy, colHex) {
+      function drawCornerExp(ctx, x, y, sx, sy, color) {
         ctx.save(); ctx.translate(x, y); ctx.scale(sx, sy);
-        ctx.strokeStyle = colHex; ctx.fillStyle = colHex; ctx.lineWidth = 2;
+        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(0, 42); ctx.lineTo(0, 0); ctx.lineTo(42, 0); ctx.stroke();
         ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.moveTo(10, 28); ctx.quadraticCurveTo(10, 10, 28, 10); ctx.stroke();
@@ -1285,204 +1171,265 @@
         ctx.restore();
       }
 
-      // 1. Left Cover Canvas (768x1024)
-      const covCanvas = document.createElement('canvas');
-      covCanvas.width = 768; covCanvas.height = 1024;
-      const cvCtx = covCanvas.getContext('2d');
-      const cvGrad = cvCtx.createLinearGradient(0, 0, 768, 1024);
-      if (CFG.trend === 'matcha') {
-        cvGrad.addColorStop(0, '#EEF4E8'); cvGrad.addColorStop(0.55, '#DFE9D6'); cvGrad.addColorStop(1, '#CEDDC1');
-      } else if (CFG.trend === 'y2k') {
-        cvGrad.addColorStop(0, '#1A163A'); cvGrad.addColorStop(0.55, '#251D4F'); cvGrad.addColorStop(1, '#161332');
-      } else if (CFG.trend === 'midnight') {
-        cvGrad.addColorStop(0, '#0D1222'); cvGrad.addColorStop(0.55, '#151D33'); cvGrad.addColorStop(1, '#0A0E1A');
-      } else {
-        cvGrad.addColorStop(0, '#FBE9F0'); cvGrad.addColorStop(0.55, '#F5D6E2'); cvGrad.addColorStop(1, '#EAC0D1');
+      function drawCanvasBlossomExp(ctx, x, y, radius, petalColor, centerColor, petals) {
+        ctx.save(); ctx.translate(x, y);
+        for (let i = 0; i < petals; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI * 2) / petals);
+          ctx.beginPath();
+          ctx.ellipse(0, -radius * 0.65, radius * 0.44, radius * 0.66, 0, 0, Math.PI * 2);
+          ctx.fillStyle = petalColor; ctx.fill();
+          ctx.restore();
+        }
+        ctx.beginPath(); ctx.arc(0, 0, radius * 0.28, 0, Math.PI * 2);
+        ctx.fillStyle = centerColor; ctx.fill();
+        ctx.restore();
       }
-      cvCtx.fillStyle = cvGrad; cvCtx.fillRect(0, 0, 768, 1024);
-      for (let i = 0; i < 1800; i++) {
-        cvCtx.fillStyle = CFG.isDarkScene ? 'rgba(255,255,255,0.025)' : 'rgba(80,50,60,0.022)';
-        cvCtx.fillRect(Math.random() * 768, Math.random() * 1024, 1.3, 1.3);
+
+      function drawCanvasLeafExp(ctx, x, y, rx, ry, angleDeg, color) {
+        ctx.save(); ctx.translate(x, y); ctx.rotate((angleDeg * Math.PI) / 180);
+        ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fillStyle = color; ctx.fill();
+        ctx.restore();
       }
-      cvCtx.strokeStyle = CFG.ribbonHex; cvCtx.lineWidth = 1.8; cvCtx.strokeRect(36, 36, 696, 952);
-      cvCtx.lineWidth = 2.6;
-      cvCtx.beginPath(); cvCtx.moveTo(54, 970); cvCtx.lineTo(54, 180);
-      cvCtx.bezierCurveTo(54, 72, 260, 54, 384, 54); cvCtx.bezierCurveTo(508, 54, 714, 72, 714, 180);
-      cvCtx.lineTo(714, 970); cvCtx.closePath(); cvCtx.stroke();
-      drawCornerExp(cvCtx, 50, 974, 1, -1, CFG.ribbonHex);
-      drawCornerExp(cvCtx, 718, 974, -1, -1, CFG.ribbonHex);
 
-      // Centerpiece artwork on Left Cover
-      cvCtx.save(); cvCtx.translate(384, 278); cvCtx.strokeStyle = CFG.ribbonHex; cvCtx.fillStyle = CFG.ribbonHex; cvCtx.lineWidth = 2.8;
-      if (CFG.trend === 'coquette') {
-        [-1, 1].forEach((dir) => {
-          cvCtx.beginPath(); cvCtx.moveTo(0, 0); cvCtx.bezierCurveTo(dir * 52, -56, dir * 135, -34, dir * 116, 18);
-          cvCtx.bezierCurveTo(dir * 96, 52, dir * 32, 24, 0, 4); cvCtx.stroke();
-          cvCtx.beginPath(); cvCtx.moveTo(dir * 8, 8); cvCtx.quadraticCurveTo(dir * 48, 62, dir * 82, 108); cvCtx.stroke();
-        });
-        cvCtx.beginPath(); cvCtx.arc(0, 2, 13, 0, Math.PI * 2); cvCtx.fill();
-      } else if (CFG.trend === 'matcha') {
-        cvCtx.beginPath(); cvCtx.moveTo(-120, 46); cvCtx.bezierCurveTo(-40, 16, 40, -18, 120, -40); cvCtx.stroke();
-        [[-74, 24, -0.5], [-20, 0, 0.4], [42, -16, -0.45], [92, -32, 0.3]].forEach(([lx, ly, rot]) => {
-          cvCtx.save(); cvCtx.translate(lx, ly); cvCtx.rotate(rot);
-          cvCtx.beginPath(); cvCtx.ellipse(0, -18, 12, 24, 0, 0, Math.PI * 2); cvCtx.stroke(); cvCtx.restore();
-        });
-        cvCtx.beginPath(); cvCtx.arc(0, -28, 10, 0, Math.PI * 2); cvCtx.fill();
-      } else {
-        cvCtx.beginPath(); cvCtx.arc(0, 0, 68, 0, Math.PI * 2); cvCtx.stroke();
-        cvCtx.beginPath(); cvCtx.moveTo(0, -52); cvCtx.lineTo(14, -14); cvCtx.lineTo(52, 0); cvCtx.lineTo(14, 14);
-        cvCtx.lineTo(0, 52); cvCtx.lineTo(-14, 14); cvCtx.lineTo(-52, 0); cvCtx.lineTo(-14, -14); cvCtx.closePath(); cvCtx.fill();
-      }
-      cvCtx.restore();
-
-      cvCtx.save(); cvCtx.translate(384, 568);
-      cvCtx.strokeStyle = CFG.ribbonHex; cvCtx.lineWidth = 2.4;
-      cvCtx.beginPath(); cvCtx.arc(0, 0, 96, 0, Math.PI * 2);
-      cvCtx.fillStyle = CFG.isDarkScene ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.45)';
-      cvCtx.fill(); cvCtx.stroke();
-      cvCtx.lineWidth = 1.2; cvCtx.setLineDash([5, 6]);
-      cvCtx.beginPath(); cvCtx.arc(0, 0, 82, 0, Math.PI * 2); cvCtx.stroke(); cvCtx.setLineDash([]);
-      cvCtx.textAlign = 'center'; cvCtx.textBaseline = 'middle';
-      cvCtx.fillStyle = CFG.isDarkScene ? '#F8FAFC' : '#231C20';
-      cvCtx.font = '700 84px "Fraunces", Georgia, serif';
-      cvCtx.fillText(CFG.ageText, 0, 4); cvCtx.restore(); cvCtx.textBaseline = 'alphabetic';
-
-      cvCtx.textAlign = 'center'; cvCtx.fillStyle = CFG.ribbonHex;
-      cvCtx.font = 'italic 600 26px "Fraunces", Georgia, serif';
-      cvCtx.fillText(CFG.greetingTitle + '  ·  ' + CFG.eventDate, 384, 744, 608);
-      cvCtx.fillStyle = CFG.isDarkScene ? 'rgba(248,250,252,0.85)' : 'rgba(35,28,32,0.78)';
-      cvCtx.font = '600 32px "Fraunces", Georgia, serif';
-      cvCtx.fillText('Dành tặng ' + CFG.recipientName, 384, 804, 608);
-
-      // 2. Right Wish Sheet Canvas (768x1024)
       const cardCanvas = document.createElement('canvas');
       cardCanvas.width = 768; cardCanvas.height = 1024;
       const cctx = cardCanvas.getContext('2d');
-      const paperGrad = cctx.createLinearGradient(0, 0, 768, 1024);
-      if (CFG.isDarkScene) {
-        paperGrad.addColorStop(0, '#121522'); paperGrad.addColorStop(1, '#1A1F30');
-      } else if (CFG.trend === 'matcha') {
-        paperGrad.addColorStop(0, '#FCFBF8'); paperGrad.addColorStop(1, '#F0F5EC');
-      } else {
-        paperGrad.addColorStop(0, '#FFFDFC'); paperGrad.addColorStop(1, '#F9EDF2');
+      const cw = 768, ch = 1024;
+
+      function paintExportCardCanvas() {
+        cctx.clearRect(0, 0, cw, ch);
+
+        // Clean single-piece cotton stationery paper
+        const sheetGrad = cctx.createLinearGradient(0, 0, cw, ch);
+        if (CFG.isDarkScene) {
+          sheetGrad.addColorStop(0, '#161A28'); sheetGrad.addColorStop(0.58, '#1B2032'); sheetGrad.addColorStop(1, '#131724');
+        } else {
+          sheetGrad.addColorStop(0, '#FFFEFC'); sheetGrad.addColorStop(0.58, '#FCF7F0'); sheetGrad.addColorStop(1, '#F7EFE5');
+        }
+        cctx.fillStyle = sheetGrad; cctx.fillRect(0, 0, cw, ch);
+
+        // Soft center ambient spotlight + subtle corner wash
+        const centerGlow = cctx.createRadialGradient(cw / 2, ch * 0.2, 24, cw / 2, ch * 0.28, 420);
+        centerGlow.addColorStop(0, CFG.isDarkScene ? CFG.ribbonHex + '1E' : 'rgba(255,255,255,0.65)');
+        centerGlow.addColorStop(1, 'rgba(255,255,255,0)');
+        cctx.fillStyle = centerGlow; cctx.fillRect(0, 0, cw, ch);
+
+        const washBR = cctx.createRadialGradient(cw - 110, ch - 110, 12, cw - 110, ch - 110, 260);
+        washBR.addColorStop(0, CFG.ribbonHex + '18'); washBR.addColorStop(1, 'rgba(255,255,255,0)');
+        cctx.fillStyle = washBR; cctx.fillRect(0, 0, cw, ch);
+
+        // Fine cotton paper grain
+        for (let i = 0; i < 2000; i++) {
+          cctx.fillStyle = CFG.isDarkScene ? 'rgba(255,255,255,0.022)' : 'rgba(60,40,30,0.018)';
+          cctx.fillRect(Math.random() * cw, Math.random() * ch, 1.3, 1.3);
+        }
+
+        // Metallic Foil Gradient
+        const foilLight = CFG.isDarkScene ? '#FFF2CC' : '#E7C887';
+        const foilDark = CFG.isDarkScene ? '#C59A45' : '#9B7137';
+        const foilGrad = cctx.createLinearGradient(0, 0, cw, ch);
+        foilGrad.addColorStop(0, foilLight); foilGrad.addColorStop(0.5, CFG.ribbonHex); foilGrad.addColorStop(1, foilDark);
+
+        // Delicate Double Hairline Rounded Frame + Corner Brackets
+        cctx.strokeStyle = foilGrad;
+        cctx.globalAlpha = CFG.isDarkScene ? 0.48 : 0.42;
+        cctx.lineWidth = 2.2;
+        cctx.beginPath(); cctx.roundRect(38, 38, cw - 76, ch - 76, 28); cctx.stroke();
+
+        cctx.globalAlpha = CFG.isDarkScene ? 0.26 : 0.22;
+        cctx.lineWidth = 1.2;
+        cctx.beginPath(); cctx.roundRect(52, 52, cw - 104, ch - 104, 20); cctx.stroke();
+        cctx.globalAlpha = 1;
+
+        drawCornerExp(cctx, 48, 48, 1, 1, CFG.ribbonHex);
+        drawCornerExp(cctx, cw - 48, 48, -1, 1, CFG.ribbonHex);
+        drawCornerExp(cctx, 48, ch - 48, 1, -1, CFG.ribbonHex);
+        drawCornerExp(cctx, cw - 48, ch - 48, -1, -1, CFG.ribbonHex);
+
+        // Symmetrical Top Center Motif Crest
+        const leafDark = CFG.isDarkScene ? 'rgba(102,139,112,0.88)' : 'rgba(94,124,91,0.86)';
+        const leafLight = CFG.isDarkScene ? 'rgba(152,190,158,0.86)' : 'rgba(150,181,139,0.86)';
+        const petalSoft = CFG.isDarkScene ? 'rgba(245,196,210,0.9)' : 'rgba(250,219,228,0.92)';
+
+        cctx.save();
+        cctx.translate(cw / 2, 134);
+
+        if (CFG.cardMotif === 'ribbon') {
+          cctx.strokeStyle = foilGrad; cctx.lineWidth = 2; cctx.globalAlpha = 0.55;
+          cctx.beginPath();
+          cctx.moveTo(-210, 12); cctx.quadraticCurveTo(-136, 26, -68, 4);
+          cctx.moveTo(210, 12); cctx.quadraticCurveTo(136, 26, 68, 4);
+          cctx.stroke(); cctx.globalAlpha = 1;
+
+          [[-172, 16, 6], [-118, 13, 7], [118, 13, 7], [172, 16, 6]].forEach(([px, py, pr]) => {
+            cctx.beginPath(); cctx.arc(px, py, pr, 0, Math.PI * 2);
+            cctx.fillStyle = CFG.isDarkScene ? '#F8FAFC' : '#FFFDFB'; cctx.fill();
+            cctx.strokeStyle = CFG.ribbonHex; cctx.lineWidth = 1.5; cctx.stroke();
+          });
+
+          [-1, 1].forEach((dir) => {
+            cctx.beginPath(); cctx.moveTo(0, 0);
+            cctx.bezierCurveTo(dir * 32, -34, dir * 80, -22, dir * 72, 10);
+            cctx.bezierCurveTo(dir * 62, 32, dir * 22, 20, 0, 4);
+            cctx.fillStyle = CFG.ribbonHex + 'CC'; cctx.fill();
+            cctx.strokeStyle = foilDark; cctx.lineWidth = 1.4; cctx.stroke();
+            cctx.beginPath(); cctx.moveTo(dir * 6, 8);
+            cctx.quadraticCurveTo(dir * 28, 32, dir * 48, 54); cctx.lineTo(dir * 34, 58);
+            cctx.quadraticCurveTo(dir * 16, 36, dir * 3, 10); cctx.closePath();
+            cctx.fillStyle = CFG.ribbonHex + 'BA'; cctx.fill();
+          });
+          cctx.beginPath(); cctx.arc(0, 3, 9.5, 0, Math.PI * 2); cctx.fillStyle = CFG.ribbonHex; cctx.fill();
+        } else if (CFG.cardMotif === 'floral') {
+          cctx.strokeStyle = leafDark; cctx.lineWidth = 2.6;
+          cctx.beginPath();
+          cctx.moveTo(-205, 22);
+          cctx.bezierCurveTo(-110, 22, -62, 6, 0, 2);
+          cctx.bezierCurveTo(62, 6, 110, 22, 205, 22);
+          cctx.stroke();
+
+          drawCanvasLeafExp(cctx, -132, 12, 22, 9, -32, leafLight);
+          drawCanvasLeafExp(cctx, -78, 2, 24, 10, -40, leafDark);
+          drawCanvasLeafExp(cctx, -96, 26, 19, 8, 22, leafLight);
+          drawCanvasLeafExp(cctx, 132, 12, 22, 9, 32, leafLight);
+          drawCanvasLeafExp(cctx, 78, 2, 24, 10, 40, leafDark);
+          drawCanvasLeafExp(cctx, 96, 26, 19, 8, -22, leafLight);
+
+          drawCanvasBlossomExp(cctx, 0, -4, 27, petalSoft, '#F6C967', 5);
+          drawCanvasBlossomExp(cctx, -162, 16, 16, '#FFF9F3', '#F6C967', 5);
+          drawCanvasBlossomExp(cctx, 162, 16, 16, '#FFF9F3', '#F6C967', 5);
+        } else if (CFG.cardMotif === 'celestial') {
+          cctx.strokeStyle = foilGrad; cctx.lineWidth = 1.8; cctx.globalAlpha = 0.52;
+          cctx.beginPath();
+          cctx.moveTo(-205, 0); cctx.lineTo(-68, 0);
+          cctx.moveTo(68, 0); cctx.lineTo(205, 0);
+          cctx.stroke(); cctx.globalAlpha = 1;
+
+          cctx.beginPath(); cctx.arc(0, 0, 36, 0, Math.PI * 2);
+          cctx.fillStyle = CFG.isDarkScene ? '#171C2F' : '#FFFDF9'; cctx.fill();
+          cctx.strokeStyle = foilGrad; cctx.lineWidth = 2.4; cctx.stroke();
+
+          cctx.beginPath();
+          cctx.arc(6, 0, 17, 0.45 * Math.PI, 1.55 * Math.PI, false);
+          cctx.arc(-4, 0, 13, 1.55 * Math.PI, 0.45 * Math.PI, true);
+          cctx.closePath(); cctx.fillStyle = foilGrad; cctx.fill();
+
+          [[-120, 0, 11], [120, 0, 11], [-74, -20, 7], [74, -20, 7]].forEach(([sx, sy, sr]) => {
+            cctx.beginPath();
+            cctx.moveTo(sx, sy - sr); cctx.lineTo(sx + sr * 0.28, sy - sr * 0.28);
+            cctx.lineTo(sx + sr, sy); cctx.lineTo(sx + sr * 0.28, sy + sr * 0.28);
+            cctx.lineTo(sx, sy + sr); cctx.lineTo(sx - sr * 0.28, sy + sr * 0.28);
+            cctx.lineTo(sx - sr, sy); cctx.lineTo(sx - sr * 0.28, sy - sr * 0.28);
+            cctx.closePath(); cctx.fillStyle = foilGrad; cctx.fill();
+          });
+        } else {
+          cctx.strokeStyle = foilGrad; cctx.lineWidth = 1.8; cctx.globalAlpha = 0.55;
+          cctx.beginPath();
+          cctx.moveTo(-185, 0); cctx.lineTo(-42, 0);
+          cctx.moveTo(42, 0); cctx.lineTo(185, 0);
+          cctx.stroke(); cctx.globalAlpha = 1;
+
+          cctx.beginPath(); cctx.roundRect(-28, -16, 56, 32, 16);
+          cctx.fillStyle = CFG.isDarkScene ? '#171B2C' : '#FFFDF9'; cctx.fill();
+          cctx.strokeStyle = foilGrad; cctx.lineWidth = 2.2; cctx.stroke();
+          cctx.beginPath(); cctx.moveTo(0, -9); cctx.lineTo(9, 0); cctx.lineTo(0, 9); cctx.lineTo(-9, 0);
+          cctx.closePath(); cctx.fillStyle = foilGrad; cctx.fill();
+        }
+        cctx.restore();
+
+        // Bottom Centered Hairline Flourish
+        cctx.save(); cctx.translate(cw / 2, 906);
+        cctx.strokeStyle = CFG.ribbonHex; cctx.globalAlpha = 0.42; cctx.lineWidth = 1.8;
+        cctx.beginPath();
+        cctx.moveTo(-110, 0); cctx.lineTo(-22, 0);
+        cctx.moveTo(22, 0); cctx.lineTo(110, 0);
+        cctx.stroke();
+        cctx.globalAlpha = 0.72;
+        cctx.beginPath(); cctx.moveTo(0, -8); cctx.lineTo(8, 0); cctx.lineTo(0, 8); cctx.lineTo(-8, 0); cctx.closePath(); cctx.stroke();
+        cctx.beginPath(); cctx.arc(0, 0, 2.5, 0, Math.PI * 2); cctx.fillStyle = CFG.ribbonHex; cctx.fill();
+        cctx.restore();
+
+        // Petite Lower-Right Wax Seal Medallion
+        cctx.save(); cctx.translate(652, 906);
+        cctx.beginPath(); cctx.arc(2, 4, 34, 0, Math.PI * 2); cctx.fillStyle = 'rgba(0,0,0,0.16)'; cctx.fill();
+        const sealGrad = cctx.createRadialGradient(-10, -10, 4, 0, 0, 36);
+        sealGrad.addColorStop(0, foilLight); sealGrad.addColorStop(0.55, CFG.ribbonHex); sealGrad.addColorStop(1, foilDark);
+        cctx.beginPath(); cctx.arc(0, 0, 34, 0, Math.PI * 2); cctx.fillStyle = sealGrad; cctx.fill();
+        cctx.beginPath(); cctx.arc(0, 0, 23, 0, Math.PI * 2); cctx.strokeStyle = 'rgba(255,255,255,0.58)'; cctx.lineWidth = 1.6; cctx.stroke();
+        cctx.fillStyle = 'rgba(255,255,255,0.9)';
+        cctx.beginPath();
+        cctx.moveTo(0, 9.5);
+        cctx.bezierCurveTo(-12, 1.5, -12, -10, -4.5, -10);
+        cctx.bezierCurveTo(-1, -10, 0, -6.5, 0, -5);
+        cctx.bezierCurveTo(0, -6.5, 1, -10, 4.5, -10);
+        cctx.bezierCurveTo(12, -10, 12, 1.5, 0, 9.5);
+        cctx.fill();
+        cctx.restore();
+
+        cctx.fillStyle = CFG.isDarkScene ? '#F4EFE6' : '#2D2226';
+        cctx.font = CFG.cardCanvasFont || '400 28px "Lora", Georgia, serif';
+        const paras = (CFG.wishText || '').split(/\r?\n/);
+        const lines = [];
+        for (const para of paras) {
+          const t = para.trim();
+          if (!t) { lines.push(''); continue; }
+          let line = '';
+          for (const w of t.split(/\s+/)) {
+            const test = line ? line + ' ' + w : w;
+            if (cctx.measureText(test).width > cw - 208 && line) { lines.push(line); line = w; }
+            else line = test;
+          }
+          if (line) lines.push(line);
+        }
+        const lh = CFG.cardLineHeight || 48;
+        const maxVis = Math.max(10, Math.floor(600 / lh));
+        const visLines = lines.slice(0, maxVis);
+        const isCompactProse = visLines.length <= 6 && (CFG.wishText || '').trim().length <= 220;
+        cctx.textAlign = isCompactProse ? 'center' : 'left';
+        const textX = isCompactProse ? cw / 2 : 104;
+        const startY =
+          visLines.length <= 7
+            ? Math.max(264, 518 - ((visLines.length - 1) * lh) / 2)
+            : 262;
+        visLines.forEach((ln, idx) => {
+          if (ln) cctx.fillText(ln, textX, startY + idx * lh);
+        });
       }
-      cctx.fillStyle = paperGrad; cctx.fillRect(0, 0, 768, 1024);
-      for (let i = 0; i < 2000; i++) {
-        cctx.fillStyle = CFG.isDarkScene ? 'rgba(255,255,255,0.025)' : 'rgba(60,40,30,0.024)';
-        cctx.fillRect(Math.random() * 768, Math.random() * 1024, 1.4, 1.4);
-      }
-      cctx.strokeStyle = CFG.isDarkScene ? 'rgba(255,255,255,0.16)' : 'rgba(20,16,18,0.09)';
-      cctx.lineWidth = 1.5; cctx.strokeRect(32, 32, 704, 960);
-      cctx.strokeStyle = CFG.ribbonHex; cctx.lineWidth = 2; cctx.strokeRect(48, 48, 672, 928);
-      drawCornerExp(cctx, 56, 56, 1, 1, CFG.ribbonHex);
-      drawCornerExp(cctx, 712, 56, -1, 1, CFG.ribbonHex);
-      drawCornerExp(cctx, 56, 968, 1, -1, CFG.ribbonHex);
-      drawCornerExp(cctx, 712, 968, -1, -1, CFG.ribbonHex);
 
-      cctx.textAlign = 'center'; cctx.fillStyle = CFG.ribbonHex;
-      cctx.font = 'italic 600 22px "Fraunces", Georgia, serif';
-      cctx.fillText(CFG.greetingTitle + '  ·  ' + CFG.eventDate, 384, 146, 600);
-      cctx.fillStyle = CFG.isDarkScene ? 'rgba(248,250,252,0.58)' : 'rgba(40,34,38,0.56)';
-      cctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
-      cctx.fillText('Thân gửi', 384, 206);
-      cctx.fillStyle = CFG.isDarkScene ? '#F8FAFC' : '#1E1B1E';
-      cctx.font = '700 66px "Fraunces", Georgia, serif';
-      cctx.fillText(CFG.recipientName, 384, 282, 620);
-
-      cctx.strokeStyle = CFG.isDarkScene ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.12)';
-      cctx.lineWidth = 1.5;
-      cctx.beginPath(); cctx.moveTo(234, 330); cctx.lineTo(364, 330); cctx.moveTo(404, 330); cctx.lineTo(534, 330); cctx.stroke();
-      cctx.fillStyle = CFG.ribbonHex;
-      cctx.beginPath(); cctx.moveTo(384, 324); cctx.lineTo(390, 330); cctx.lineTo(384, 336); cctx.lineTo(378, 330); cctx.closePath(); cctx.fill();
-
-      cctx.fillStyle = CFG.isDarkScene ? '#CBD5E1' : '#3F3A40';
-      cctx.font = '500 27px "Plus Jakarta Sans", sans-serif';
-      const words = CFG.wishText.split(/\s+/).filter(Boolean);
-      let line = '', lines = [];
-      for (const w of words) {
-        const test = line ? line + ' ' + w : w;
-        if (cctx.measureText(test).width > 598 && line) { lines.push(line); line = w; }
-        else line = test;
-      }
-      if (line) lines.push(line);
-      lines.slice(0, 6).forEach((ln, idx) => cctx.fillText(ln, 384, 468 + idx * 46));
-
-      // 3D-shaded Wax Seal on bottom right
-      cctx.save(); cctx.translate(620, 866);
-      const sGrad = cctx.createRadialGradient(-12, -14, 6, 0, 0, 52);
-      sGrad.addColorStop(0, '#ffffff44'); sGrad.addColorStop(0.28, CFG.ribbonHex); sGrad.addColorStop(1, CFG.ribbonHex);
-      cctx.fillStyle = CFG.ribbonHex;
-      cctx.beginPath();
-      for (let i = 0; i <= 56; i++) {
-        const a = (i / 56) * Math.PI * 2;
-        const rr = 50 + Math.sin(a * 14) * 3.4;
-        if (i === 0) cctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
-        else cctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
-      }
-      cctx.closePath(); cctx.fill(); cctx.fillStyle = sGrad; cctx.fill();
-      cctx.strokeStyle = 'rgba(255,255,255,0.65)'; cctx.lineWidth = 2;
-      cctx.beginPath(); cctx.arc(0, 0, 38, 0, Math.PI * 2); cctx.stroke();
-      cctx.fillStyle = '#FFFFFF'; cctx.font = '700 32px "Fraunces", Georgia, serif';
-      cctx.textBaseline = 'middle'; cctx.fillText(CFG.ageText, 0, 2);
-      cctx.restore(); cctx.textBaseline = 'alphabetic';
-
-      cctx.textAlign = 'left';
-      cctx.fillStyle = CFG.isDarkScene ? 'rgba(255,255,255,0.48)' : 'rgba(0,0,0,0.45)';
-      cctx.font = '500 18px "Plus Jakarta Sans", sans-serif';
-      cctx.fillText('Trân trọng gửi tặng', 92, 828);
-      cctx.fillStyle = CFG.ribbonHex;
-      cctx.font = 'italic 600 30px "Fraunces", Georgia, serif';
-      cctx.fillText(CFG.senderName || 'Người thương mến', 92, 868, 458);
-      cctx.fillStyle = CFG.isDarkScene ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.42)';
-      cctx.font = '500 17px "Plus Jakarta Sans", sans-serif';
-      cctx.fillText('Nhấp vào thiệp để mở', 92, 926);
-
-      const covTex = new THREE.CanvasTexture(covCanvas); covTex.colorSpace = THREE.SRGBColorSpace;
+      paintExportCardCanvas();
       const cardTex = new THREE.CanvasTexture(cardCanvas); cardTex.colorSpace = THREE.SRGBColorSpace;
-
-      const wingW = 0.62, wingH = 0.84, openAng = 0.28;
-      const bifold = new THREE.Group();
-      bifold.position.set(0, 0.028, -0.02);
+      if (document.fonts && document.fonts.ready) {
+        Promise.all([
+          document.fonts.ready,
+          document.fonts.load(CFG.cardCanvasFont || '400 28px "Lora"')
+        ]).then(() => {
+          paintExportCardCanvas();
+          cardTex.needsUpdate = true;
+        });
+      }
+      const cardW = 0.7, cardH = 0.92;
+      const cardPivot = new THREE.Group();
+      cardPivot.position.set(0, 0.032, -0.01);
+      cardPivot.rotation.x = -0.15;
       const paperMat = new THREE.MeshStandardMaterial({ color: CFG.isDarkScene ? '#161822' : '#FCF7F0', roughness: 0.72, metalness: 0.04 });
-      const spine = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, wingH + 0.01, 10), new THREE.MeshStandardMaterial({ color: CFG.ribbonHex, metalness: 0.78, roughness: 0.24 }));
-      spine.position.set(0, wingH / 2, 0); bifold.add(spine);
+      const cardBody = new THREE.Mesh(new THREE.BoxGeometry(cardW, cardH, 0.016), paperMat);
+      cardBody.position.set(0, cardH / 2, 0); cardBody.castShadow = true; cardPivot.add(cardBody);
+      const cardFace = new THREE.Mesh(new THREE.PlaneGeometry(cardW - 0.014, cardH - 0.014), new THREE.MeshStandardMaterial({ map: cardTex, roughness: 0.44 }));
+      cardFace.position.set(0, cardH / 2, 0.009); cardPivot.add(cardFace);
 
-      const lPiv = new THREE.Group(); lPiv.rotation.y = openAng;
-      const lLeaf = new THREE.Mesh(new THREE.BoxGeometry(wingW, wingH, 0.012), paperMat);
-      lLeaf.position.set(-wingW / 2, wingH / 2, 0); lLeaf.castShadow = true; lPiv.add(lLeaf);
-      const lFace = new THREE.Mesh(new THREE.PlaneGeometry(wingW - 0.012, wingH - 0.012), new THREE.MeshStandardMaterial({ map: covTex, roughness: 0.44 }));
-      lFace.position.set(-wingW / 2, wingH / 2, 0.0072); lPiv.add(lFace); bifold.add(lPiv);
-
-      const rPiv = new THREE.Group(); rPiv.rotation.y = -openAng;
-      const rLeaf = new THREE.Mesh(new THREE.BoxGeometry(wingW, wingH, 0.012), paperMat);
-      rLeaf.position.set(wingW / 2, wingH / 2, 0); rLeaf.castShadow = true; rPiv.add(rLeaf);
-      const rFace = new THREE.Mesh(new THREE.PlaneGeometry(wingW - 0.012, wingH - 0.012), new THREE.MeshStandardMaterial({ map: cardTex, roughness: 0.44 }));
-      rFace.position.set(wingW / 2, wingH / 2, 0.0072); rPiv.add(rFace); bifold.add(rPiv);
-
-      cardHit = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.92, 0.34), new THREE.MeshBasicMaterial({ visible: false }));
-      cardHit.position.set(0, wingH / 2, 0.06); cardHit.layers.set(1); cardHit.userData.isCard = true;
-      bifold.add(cardHit);
-      cardGroup.add(bifold);
-
-      const envGroup = new THREE.Group();
-      envGroup.position.set(-0.06, 0.012, 0.38); envGroup.rotation.y = 0.14;
-      const envBody = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.018, 0.48), new THREE.MeshStandardMaterial({ color: CFG.isDarkScene ? '#1D2133' : '#F4EAE1', roughness: 0.68 }));
-      envBody.castShadow = true; envGroup.add(envBody);
-      const flShape = new THREE.Shape(); flShape.moveTo(-0.4, 0.22); flShape.lineTo(0.4, 0.22); flShape.lineTo(0, -0.04); flShape.closePath();
-      const flGeo = new THREE.ExtrudeGeometry(flShape, { depth: 0.005, bevelEnabled: false }); flGeo.rotateX(-Math.PI / 2);
-      const flMesh = new THREE.Mesh(flGeo, new THREE.MeshStandardMaterial({ color: CFG.isDarkScene ? '#252A40' : '#EFE1D6', roughness: 0.64 }));
-      flMesh.position.set(0, 0.009, 0); envGroup.add(flMesh);
-      const wSeal = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.058, 0.016, 18), new THREE.MeshPhysicalMaterial({ color: CFG.ribbonHex, roughness: 0.26, metalness: 0.3, clearcoat: 0.68 }));
-      wSeal.position.set(0, 0.016, 0.02); wSeal.castShadow = true; envGroup.add(wSeal);
-      cardGroup.add(envGroup);
+      cardHit = new THREE.Mesh(new THREE.BoxGeometry(cardW + 0.14, cardH + 0.14, 0.28), new THREE.MeshBasicMaterial({ visible: false }));
+      cardHit.position.set(0, cardH / 2, 0.04); cardHit.layers.set(1); cardHit.userData.isCard = true;
+      cardPivot.add(cardHit);
+      cardGroup.add(cardPivot);
       scene.add(cardGroup);
     }
 
-    // Optional Gift Boxes with Contact Shadows + Ribbon Bows
+    // Optional Gift Boxes with Contact Shadows + Ribbon Bows (outside pedestal rim)
     if (CFG.showGifts) {
       const specs = [
-        { x: -1.95, z: 0.72, w: 0.66, h: 0.52, d: 0.66, ry: 0.38, bc: CFG.dripHex, rc: CFG.accentHex },
-        { x: -1.48, z: 1.32, w: 0.46, h: 0.36, d: 0.46, ry: -0.24, bc: CFG.pedestalHex, rc: CFG.ribbonHex },
+        { x: -1.32, z: 1.3, w: 0.56, h: 0.44, d: 0.56, ry: 0.34, bc: CFG.dripHex, rc: CFG.accentHex },
+        { x: -0.66, z: 1.64, w: 0.4, h: 0.32, d: 0.4, ry: -0.24, bc: CFG.pedestalHex, rc: CFG.ribbonHex },
       ];
       specs.forEach((sp) => {
         const bg = new THREE.Group();
@@ -1539,10 +1486,10 @@
     function candlePositions(count, rTop) {
       const out = [];
       if (count <= 8) {
-        const arcR = Math.min(rTop * 0.64, 0.56);
+        const arcR = Math.min(rTop * 0.66, 0.56);
         for (let i = 0; i < count; i++) {
-          const a = count === 1 ? Math.PI / 2 : THREE.MathUtils.lerp(Math.PI * 0.12, Math.PI * 0.88, i / (count - 1));
-          out.push({ x: Math.cos(a) * arcR, z: Math.sin(a) * arcR * 0.9 + 0.08, scale: 1 });
+          const a = count === 1 ? Math.PI / 2 : THREE.MathUtils.lerp(Math.PI * 0.14, Math.PI * 0.86, i / (count - 1));
+          out.push({ x: Math.cos(a) * arcR, z: Math.sin(a) * arcR * 0.85 + 0.12, scale: 1 });
         }
         return out;
       }
@@ -1551,7 +1498,7 @@
       let rem = count;
       for (let ri = 0; ri < rings; ri++) {
         const t = rings === 1 ? 0.5 : ri / (rings - 1);
-        const r = THREE.MathUtils.lerp(rTop * 0.78, rTop * 0.42, t);
+        const r = THREE.MathUtils.lerp(rTop * 0.8, rTop * 0.46, t);
         const share = ri === rings - 1 ? rem : Math.max(4, Math.round((rem / (rings - ri)) * 1.15));
         const n = Math.min(rem, share); rem -= n;
         for (let i = 0; i < n; i++) {
@@ -1674,18 +1621,43 @@
       }
     }
 
-    function setCamera(mode) {
+    function applyCameraMode(mode, aspect) {
+      const isPortrait = aspect < 0.85;
+      const hTan = getHorizontalTan(aspect);
       if (mode === 'hero') {
-        desiredCamPos.set(0, 2.55, 5.4);
-        desiredLookAt.set(0, 1.35, 0);
-        controls.autoRotate = !isSoftwareGl && CFG.autoRotate !== false;
+        if (isPortrait) {
+          const camZ = THREE.MathUtils.clamp(1.92 / hTan + 1.38, 7.0, 9.8);
+          desiredCamPos.set(0, 3.05, camZ);
+          desiredLookAt.set(0, 0.82, 0.28);
+        } else {
+          desiredCamPos.set(0, 2.6, 5.55);
+          desiredLookAt.set(0, 1.25, 0.08);
+        }
       } else if (mode === 'close') {
-        desiredCamPos.set(0, topCakeY + 0.58, 2.85);
-        desiredLookAt.set(0, topCakeY - 0.12, 0);
-        controls.autoRotate = false;
+        if (isPortrait) {
+          const camZ = THREE.MathUtils.clamp(1.16 / hTan, 3.5, 5.0);
+          desiredCamPos.set(0, topCakeY + 0.64, camZ);
+          desiredLookAt.set(0, topCakeY - 0.22, 0);
+        } else {
+          desiredCamPos.set(0, topCakeY + 0.58, 2.85);
+          desiredLookAt.set(0, topCakeY - 0.14, 0);
+        }
       } else if (mode === 'card') {
-        desiredCamPos.set(1.25, 1.15, 3.05);
-        desiredLookAt.set(1.88, 0.52, 0.88);
+        const d = isPortrait ? THREE.MathUtils.clamp(0.46 / hTan, 1.85, 2.55) : 2.05;
+        desiredCamPos.set(1.44 - 0.371 * d, 0.56 + 0.24 * d, 1.24 + 0.929 * d);
+        desiredLookAt.set(1.44, 0.48, 1.24);
+      }
+    }
+
+    function setCamera(mode) {
+      activeCamMode = mode;
+      userOrbited = false;
+      const aspect = camera.aspect || 1;
+      syncControlBounds(aspect);
+      applyCameraMode(mode, aspect);
+      if (mode === 'hero') {
+        controls.autoRotate = !isSoftwareGl && CFG.autoRotate !== false;
+      } else {
         controls.autoRotate = false;
       }
       camAnim = true;
@@ -1750,11 +1722,6 @@
       }
     });
     btnConfetti.addEventListener('click', () => { playPop(); burstConfetti(); });
-    btnCardConfetti.addEventListener('click', () => { playPop(); burstConfetti(); });
-    btnCardRelight.addEventListener('click', () => {
-      cardModal.classList.remove('open');
-      relightAll();
-    });
     document.getElementById('cam-hero').addEventListener('click', () => setCamera('hero'));
     document.getElementById('cam-close').addEventListener('click', () => setCamera('close'));
     document.getElementById('cam-card').addEventListener('click', () => setCamera('card'));
@@ -1851,9 +1818,16 @@
     });
 
     window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
+      const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
+      camera.fov = getResponsiveFov(aspect);
+      camera.aspect = aspect;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      syncControlBounds(aspect);
+      if (!userOrbited) {
+        applyCameraMode(activeCamMode, aspect);
+        camAnim = true;
+      }
     });
 
     const clock = new THREE.Clock();

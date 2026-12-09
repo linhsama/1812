@@ -1,0 +1,1962 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc Mừng Sinh Nhật Chúc Ngọc</title>
+  <meta name="description" content="Chúc em sinh nhật vui vẻ, yêu emmmm" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #F7EEF1;
+      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+    #canvas-root {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Single Floating Trigger Icon */
+    .icon-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid rgba(24, 24, 27, 0.12);
+      background: rgba(255, 253, 250, 0.96);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #0F172A;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+    .icon-btn:hover { background: rgba(15,23,42,0.05); transform: translateY(-1px); }
+    .icon-btn.active {
+      background: #BE4B6B;
+      color: #ffffff;
+    }
+
+    /* Mic Level Floating Indicator */
+    .mic-popover {
+      position: fixed;
+      right: 18px;
+      bottom: 72px;
+      z-index: 24;
+      width: min(260px, calc(100vw - 36px));
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(24, 24, 27, 0.12);
+      background: rgba(255, 253, 250, 0.96);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #475569;
+      text-align: center;
+    }
+    .mic-popover.visible { display: flex; }
+    .meter-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.05);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 100%;
+      background: #BE4B6B;
+      transform-origin: left center;
+      transform: scaleX(0.02);
+      transition: transform 0.06s linear;
+    }
+
+    /* Show More Popover Drawer */
+    .more-drawer {
+      position: fixed;
+      right: 18px;
+      bottom: 72px;
+      z-index: 26;
+      width: min(312px, calc(100vw - 36px));
+      background: rgba(255, 253, 250, 0.96);
+      border: 1px solid rgba(24, 24, 27, 0.12);
+      border-radius: 16px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.24);
+      padding: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .more-drawer.open { display: flex; }
+    .drawer-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .drawer-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .btn, .sel {
+      appearance: none;
+      border: 1px solid rgba(24, 24, 27, 0.12);
+      background: rgba(15,23,42,0.05);
+      color: #0F172A;
+      border-radius: 10px;
+      padding: 8px 8px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .sel {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 8px 22px 8px 10px;
+    }
+    .btn:hover { opacity: 0.86; }
+    .btn.active,
+    .btn-accent {
+      background: #BE4B6B;
+      border-color: #BE4B6B;
+      color: #ffffff;
+    }
+
+    /* Bi-Fold Artisan Keepsake Stationery Greeting Card Modal */
+    .card-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+      background: rgba(8, 10, 16, 0.68);
+    }
+    .card-modal.open { display: flex; }
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card-stage-wrap {
+      position: relative;
+      width: min(780px, 95vw);
+      margin: auto;
+      padding-top: 16px;
+      animation: cardReveal 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .card-env-pocket {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 0;
+      bottom: 56px;
+      border-radius: 18px;
+      background: #F1D4DF;
+      border: 1px solid #BE4B6B38;
+      transform: rotate(-1.25deg);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24);
+      pointer-events: none;
+    }
+    .card-bifold {
+      position: relative;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      border-radius: 18px;
+      border: 1px solid #BE4B6B55;
+      overflow: hidden;
+      color: #1E1B1E;
+      box-shadow: 0 30px 72px rgba(0, 0, 0, 0.45);
+    }
+    @media (max-width: 720px) {
+      .card-env-pocket { display: none; }
+      .card-bifold { grid-template-columns: 1fr; }
+      .card-spine-crease { display: none; }
+    }
+    .card-cover-panel {
+      position: relative;
+      background: linear-gradient(155deg, #FDF0F5 0%, #F7DEE8 55%, #EFCAD9 100%);
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      min-height: 440px;
+    }
+    @media (max-width: 720px) {
+      .card-cover-panel { min-height: 260px; padding: 26px 22px; }
+    }
+    .card-cover-frame {
+      position: absolute;
+      inset: 12px;
+      width: calc(100% - 24px);
+      height: calc(100% - 24px);
+      pointer-events: none;
+    }
+    .card-medallion {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: 14px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+    .card-medallion-num {
+      position: relative;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      color: #1E1B1E;
+    }
+    .card-kicker {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #BE4B6B;
+      font-variant-numeric: tabular-nums;
+    }
+    .card-edition-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: #475569;
+      margin-top: 3px;
+    }
+    .card-spine-crease {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 46%;
+      width: 24px;
+      transform: translateX(-50%);
+      z-index: 5;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(20,16,18,0.12) 46%, rgba(255,255,255,0.6) 52%, rgba(20,16,18,0.07) 60%, rgba(0,0,0,0) 100%);
+    }
+    .card-letter-panel {
+      position: relative;
+      background: linear-gradient(160deg, #FFFDFB 0%, #FCF8F3 58%, #F8F0E8 100%);
+      background-image: radial-gradient(rgba(60,40,30,0.04) 1px, transparent 1px), linear-gradient(160deg, #FFFDFB 0%, #FCF8F3 58%, #F8F0E8 100%);
+      background-size: 14px 14px, 100% 100%;
+      padding: 36px 36px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .card-inner-rule {
+      position: absolute;
+      inset: 12px;
+      border-radius: 12px;
+      border: 1px solid #BE4B6B33;
+      pointer-events: none;
+    }
+    .corner-filigree {
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      pointer-events: none;
+      opacity: 0.78;
+    }
+    .cf-tl { top: 12px; left: 12px; }
+    .cf-tr { top: 12px; right: 12px; transform: scaleX(-1); }
+    .cf-bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+    .cf-br { bottom: 12px; right: 12px; transform: scale(-1, -1); }
+    .card-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 12;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255,255,255,0.78);
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .card-close:hover { background: rgba(15,23,42,0.05); color: #1E1B1E; }
+    .card-salutation {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: #475569;
+    }
+    .card-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.75rem, 3.8vw, 2.28rem);
+      font-weight: 700;
+      margin: 4px 0 0;
+      line-height: 1.18;
+      text-wrap: balance;
+    }
+    .card-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px auto;
+      max-width: 160px;
+    }
+    .card-divider-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(28,22,24,0.1);
+    }
+    .card-divider-diamond {
+      width: 6px;
+      height: 6px;
+      background: #BE4B6B;
+      transform: rotate(45deg);
+    }
+    .card-quote-mark {
+      display: block;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 2.3rem;
+      line-height: 1;
+      margin-bottom: -10px;
+      opacity: 0.25;
+      color: #BE4B6B;
+    }
+    .card-wish {
+      font-size: 15.5px;
+      line-height: 1.78;
+      color: #3F3A40;
+      margin: 0;
+      padding: 0 8px;
+    }
+    .card-footer-row {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(28,22,24,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .card-sign-wrap {
+      text-align: left;
+      min-width: 0;
+    }
+    .card-sign-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #475569;
+    }
+    .card-sender {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      font-weight: 600;
+      color: #BE4B6B;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wax-seal {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wax-seal-num {
+      position: relative;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .card-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .card-action-btn {
+      background: rgba(255,255,255,0.95);
+      color: #1E293B;
+      border-color: rgba(255,255,255,0.2);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+    .fallback-msg {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      max-width: 380px;
+      padding: 24px;
+      border-radius: 16px;
+      background: rgba(255, 253, 250, 0.96);
+      border: 1px solid rgba(24, 24, 27, 0.12);
+      display: none;
+      z-index: 30;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-root"></div>
+
+  <div class="fallback-msg" id="fallback-msg">
+    <h2 style="font-family: 'Fraunces', Georgia, serif; margin: 0 0 8px;">Chúc Mừng Sinh Nhật Chúc Ngọc (23)</h2>
+    <p style="font-size: 14px; color: #475569; line-height: 1.6; margin: 0;">Chúc em sinh nhật vui vẻ, yêu emmmm</p>
+  </div>
+
+  <!-- Mic Intensity Meter Popover -->
+  <div class="mic-popover" id="mic-bar">
+    <span id="mic-label">Thổi nhẹ vào micro để tắt nến</span>
+    <div class="meter-track"><div class="meter-fill" id="mic-fill"></div></div>
+  </div>
+
+  <!-- Single Floating Options Trigger Icon -->
+  <div class="icon-dock" role="toolbar" aria-label="Tùy chọn">
+    <button class="icon-btn" id="btn-more" type="button" aria-label="Mở bảng điều khiển" aria-expanded="false" title="Tùy chọn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="1"></circle>
+        <circle cx="19" cy="12" r="1"></circle>
+        <circle cx="5" cy="12" r="1"></circle>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Show More Popover (All Controls Hidden Inside Until Opened) -->
+  <div class="more-drawer" id="more-drawer" role="region" aria-label="Điều khiển nhanh">
+    <div class="drawer-row">
+      <button class="btn btn-accent" id="btn-blow" type="button" title="Thổi nến" aria-label="Thổi nến">
+        <svg id="icon-blow-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+          <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+          <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+        </svg>
+        <span id="blow-label">Thổi nến</span>
+      </button>
+      <button class="btn" id="btn-mic" type="button" title="Micro thổi nến" aria-label="Micro thổi nến">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" x2="12" y1="19" y2="22"/>
+        </svg>
+        <span>Micro</span>
+      </button>
+      <button class="btn" id="btn-music" type="button" title="Phát nhạc" aria-label="Phát nhạc">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+        <span id="music-label">Nhạc</span>
+      </button>
+    </div>
+    <select class="sel" id="sel-track" aria-label="Chọn bản nhạc">
+      <option value="music-box">Hộp nhạc ấm áp</option>
+      <option value="piano-ballad">Piano Ballad</option>
+      <option value="birthday-pop">Birthday Pop</option>
+    </select>
+    <div class="drawer-row">
+      <button class="btn" id="cam-hero" type="button" title="Toàn cảnh">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>
+        Toàn cảnh
+      </button>
+      <button class="btn" id="cam-close" type="button" title="Cận cảnh nến">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+        Cận cảnh
+      </button>
+      <button class="btn" id="cam-card" type="button" title="Góc thiệp">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Góc thiệp
+      </button>
+    </div>
+    <div class="drawer-actions">
+      <button class="btn" id="btn-confetti" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11-.11.7-.72 1.22-1.43 1.22H17"/></svg>
+        Pháo giấy
+      </button>
+      <button class="btn btn-accent" id="btn-card" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Mở thiệp
+      </button>
+    </div>
+  </div>
+
+  <!-- Bi-Fold Artisan Keepsake Stationery Greeting Card Modal -->
+  <div class="card-modal" id="card-modal" role="dialog" aria-modal="true" aria-label="Thiệp chúc mừng sinh nhật">
+    <div class="card-stage-wrap" id="card-sheet">
+      <div class="card-env-pocket" aria-hidden="true"></div>
+
+      <div class="card-bifold">
+        <button class="card-close" id="btn-close-x" type="button" aria-label="Đóng thiệp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+
+        <!-- Left Illustrated Cover Panel -->
+        <div class="card-cover-panel">
+          <svg class="card-cover-frame" viewBox="0 0 320 420" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="317" height="417" rx="10" stroke="#BE4B6B" stroke-width="0.9" stroke-opacity="0.45"/>
+            <path d="M14 406 V86 C14 28, 86 14, 160 14 C234 14, 306 28, 306 86 V406 Z" stroke="#BE4B6B" stroke-width="1.25" stroke-opacity="0.8"/>
+          </svg>
+
+          <div style="position:relative;z-index:2;"><svg width="164" height="104" viewBox="0 0 164 104" fill="none" aria-hidden="true"><path d="M20 26 C52 8, 112 8, 144 26" stroke="#BE4B6B" stroke-width="0.9" stroke-dasharray="2 4" opacity="0.65"/><circle cx="26" cy="23" r="2.3" fill="#FFFDFB" stroke="#BE4B6B" stroke-width="1"/><circle cx="46" cy="16" r="2.3" fill="#FFFDFB" stroke="#BE4B6B" stroke-width="1"/><circle cx="82" cy="12" r="3.2" fill="#FFFDFB" stroke="#BE4B6B" stroke-width="1"/><circle cx="118" cy="16" r="2.3" fill="#FFFDFB" stroke="#BE4B6B" stroke-width="1"/><circle cx="138" cy="23" r="2.3" fill="#FFFDFB" stroke="#BE4B6B" stroke-width="1"/><path d="M82 48 C62 20, 22 22, 26 48 C30 68, 60 64, 82 51 Z" fill="#BE4B6B22" stroke="#BE4B6B" stroke-width="1.5"/><path d="M82 48 C102 20, 142 22, 138 48 C134 68, 104 64, 82 51 Z" fill="#BE4B6B22" stroke="#BE4B6B" stroke-width="1.5"/><path d="M82 49 C68 34, 42 35, 43 48 C44 58, 65 57, 82 50 Z" stroke="#BE4B6B" stroke-width="1.1" opacity="0.7"/><path d="M82 49 C96 34, 122 35, 121 48 C120 58, 99 57, 82 50 Z" stroke="#BE4B6B" stroke-width="1.1" opacity="0.7"/><path d="M78 54 C68 74, 54 88, 38 96" stroke="#BE4B6B" stroke-width="1.6" stroke-linecap="round"/><path d="M86 54 C96 74, 110 88, 126 96" stroke="#BE4B6B" stroke-width="1.6" stroke-linecap="round"/><circle cx="82" cy="50" r="6" fill="#BE4B6B"/><circle cx="82" cy="50" r="2.2" fill="#FFFDFB"/></svg></div>
+
+          <div class="card-medallion">
+            <svg viewBox="0 0 120 120" width="112" height="112" style="position:absolute;inset:0;" fill="none" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" stroke="#BE4B6B" stroke-width="1.4" fill="rgba(255,255,255,0.5)"/>
+              <circle cx="60" cy="60" r="44" stroke="#BE4B6B" stroke-width="1" stroke-dasharray="3.5 4.5" opacity="0.78"/>
+              <path d="M16 74 C9 60, 12 40, 24 28" stroke="#BE4B6B" stroke-width="1.25" stroke-linecap="round"/>
+              <path d="M104 74 C111 60, 108 40, 96 28" stroke="#BE4B6B" stroke-width="1.25" stroke-linecap="round"/>
+            </svg>
+            <span class="card-medallion-num">23</span>
+          </div>
+
+          <div style="position:relative;z-index:2;">
+            <div class="card-kicker">HAPPY BIRTHDAY · 18/12</div>
+            <div class="card-edition-sub">Ấn bản kỷ niệm tuổi 23</div>
+          </div>
+        </div>
+
+        <div class="card-spine-crease" aria-hidden="true"></div>
+
+        <!-- Right Cotton Letterpress Message Sheet -->
+        <div class="card-letter-panel">
+          <div class="card-inner-rule" aria-hidden="true"></div>
+          <svg class="corner-filigree cf-tl" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 30 V7 C2 4.2, 4.2 2, 7 2 H30" stroke="#BE4B6B" stroke-width="1.25"/><path d="M7 22 V10 C7 8.3, 8.3 7, 10 7 H22" stroke="#BE4B6B" stroke-width="0.9" opacity="0.7"/><circle cx="7" cy="7" r="1.8" fill="#BE4B6B"/></svg>
+          <svg class="corner-filigree cf-tr" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 30 V7 C2 4.2, 4.2 2, 7 2 H30" stroke="#BE4B6B" stroke-width="1.25"/><path d="M7 22 V10 C7 8.3, 8.3 7, 10 7 H22" stroke="#BE4B6B" stroke-width="0.9" opacity="0.7"/><circle cx="7" cy="7" r="1.8" fill="#BE4B6B"/></svg>
+          <svg class="corner-filigree cf-bl" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 30 V7 C2 4.2, 4.2 2, 7 2 H30" stroke="#BE4B6B" stroke-width="1.25"/><path d="M7 22 V10 C7 8.3, 8.3 7, 10 7 H22" stroke="#BE4B6B" stroke-width="0.9" opacity="0.7"/><circle cx="7" cy="7" r="1.8" fill="#BE4B6B"/></svg>
+          <svg class="corner-filigree cf-br" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 30 V7 C2 4.2, 4.2 2, 7 2 H30" stroke="#BE4B6B" stroke-width="1.25"/><path d="M7 22 V10 C7 8.3, 8.3 7, 10 7 H22" stroke="#BE4B6B" stroke-width="0.9" opacity="0.7"/><circle cx="7" cy="7" r="1.8" fill="#BE4B6B"/></svg>
+
+          <div style="position:relative;z-index:2;padding-top:6px;">
+            <div class="card-salutation">Thân gửi</div>
+            <h2 class="card-name">Chúc Ngọc</h2>
+            <div class="card-divider">
+              <span class="card-divider-line"></span>
+              <span class="card-divider-diamond"></span>
+              <span class="card-divider-line"></span>
+            </div>
+          </div>
+
+          <div style="position:relative;z-index:2;margin:auto 0;padding:6px 4px;">
+            <span class="card-quote-mark" aria-hidden="true">“</span>
+            <p class="card-wish">Chúc em sinh nhật vui vẻ, yêu emmmm</p>
+          </div>
+
+          <div class="card-footer-row" style="position:relative;z-index:2;">
+            <div class="card-sign-wrap">
+              <div class="card-sign-label">Trân trọng gửi tặng</div>
+              <div class="card-sender">Anh</div>
+              <svg width="112" height="8" viewBox="0 0 112 8" fill="none" style="margin-top:4px;opacity:0.65;" aria-hidden="true"><path d="M2 5 C34 1.5, 74 1.5, 110 4.5" stroke="#BE4B6B" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </div>
+            <div class="wax-seal" title="Tuổi 23">
+              <svg viewBox="0 0 64 64" width="60" height="60" style="position:absolute;inset:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.22));" aria-hidden="true">
+                <defs>
+                  <radialGradient id="exp-wax-sheen" cx="34%" cy="30%" r="68%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+                    <stop offset="42%" stop-color="#BE4B6B" stop-opacity="1"/>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+                  </radialGradient>
+                </defs>
+                <path d="M32 3 C36 3, 39 5.8, 43 6.5 C47 7.2, 51 5.6, 54 8.5 C57 11.4, 55.6 15.8, 56.8 19.6 C58 23.4, 61.4 26.2, 61.4 30.2 C61.4 34.2, 58.6 37.6, 57.8 41.6 C57 45.6, 58.6 49.8, 55.6 52.8 C52.6 55.8, 48.2 54.4, 44.4 55.6 C40.6 56.8, 37.8 60.6, 33.8 60.8 C29.8 61, 26.4 58.2, 22.4 57.6 C18.4 57, 14.2 58.6, 11.2 55.8 C8.2 53, 9.6 48.4, 8.4 44.6 C7.2 40.8, 3.6 38, 3.4 34 C3.2 30, 6 26.6, 6.6 22.6 C7.2 18.6, 5.6 14.4, 8.6 11.4 C11.6 8.4, 16 9.8, 19.8 8.6 C23.6 7.4, 28 3, 32 3 Z" fill="#BE4B6B"/>
+                <path d="M32 3 C36 3, 39 5.8, 43 6.5 C47 7.2, 51 5.6, 54 8.5 C57 11.4, 55.6 15.8, 56.8 19.6 C58 23.4, 61.4 26.2, 61.4 30.2 C61.4 34.2, 58.6 37.6, 57.8 41.6 C57 45.6, 58.6 49.8, 55.6 52.8 C52.6 55.8, 48.2 54.4, 44.4 55.6 C40.6 56.8, 37.8 60.6, 33.8 60.8 C29.8 61, 26.4 58.2, 22.4 57.6 C18.4 57, 14.2 58.6, 11.2 55.8 C8.2 53, 9.6 48.4, 8.4 44.6 C7.2 40.8, 3.6 38, 3.4 34 C3.2 30, 6 26.6, 6.6 22.6 C7.2 18.6, 5.6 14.4, 8.6 11.4 C11.6 8.4, 16 9.8, 19.8 8.6 C23.6 7.4, 28 3, 32 3 Z" fill="url(#exp-wax-sheen)"/>
+                <circle cx="32" cy="32" r="21" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="1.25"/>
+              </svg>
+              <span class="wax-seal-num">23</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn card-action-btn" id="btn-card-relight" type="button" title="Thắp lại nến" aria-label="Thắp lại nến">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#BE4B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          Thắp lại nến
+        </button>
+        <button class="btn card-action-btn" id="btn-card-confetti" type="button" title="Pháo giấy" aria-label="Pháo giấy">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#BE4B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/></svg>
+          Pháo giấy
+        </button>
+        <button class="btn btn-accent" id="btn-close-card" type="button">Đóng thiệp</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const CFG = {"trend":"coquette","themeName":"Coquette Ribbon","bgHex":"#F7EEF1","tableHex":"#EFE2E6","pedestalHex":"#FFFDF9","pedestalMetalness":0.05,"pedestalRoughness":0.22,"ribbonHex":"#D86C88","candleHex":"#FDE8EE","keyLightHex":"#FFF3E6","hemiSkyHex":"#FFF5F8","hemiGroundHex":"#DEC8D0","uiAccentHex":"#BE4B6B","isDarkScene":false,"confettiPalette":["#D86C88","#F6C2D0","#E8C58E","#FFF8F0","#C98FA1"],"frostingHex":"#FBE5EC","dripHex":"#D86C88","accentHex":"#F5EFE6","tiers":2,"candleCount":23,"recipientName":"Chúc Ngọc","ageText":"23","eventDate":"18/12","greetingTitle":"HAPPY BIRTHDAY","wishText":"Chúc em sinh nhật vui vẻ, yêu emmmm","senderName":"Anh","topperStyle":"digits","decorStyle":"theme","candleColorMode":"striped","flameOuterHex":"#FF9F2E","flameLightHex":"#FFAE52","showGifts":true,"showCard":true,"autoConfettiOnBlow":true,"autoRotate":true,"musicTrack":"music-box"};
+    const rootEl = document.getElementById('canvas-root');
+    const btnMore = document.getElementById('btn-more');
+    const moreDrawer = document.getElementById('more-drawer');
+    const selTrack = document.getElementById('sel-track');
+    const btnMusic = document.getElementById('btn-music');
+    const musicLabel = document.getElementById('music-label');
+    const btnMic = document.getElementById('btn-mic');
+    const btnBlow = document.getElementById('btn-blow');
+    const blowLabel = document.getElementById('blow-label');
+    const iconBlowSvg = document.getElementById('icon-blow-svg');
+    const btnConfetti = document.getElementById('btn-confetti');
+    const btnCard = document.getElementById('btn-card');
+    const btnCloseCard = document.getElementById('btn-close-card');
+    const btnCloseX = document.getElementById('btn-close-x');
+    const btnCardRelight = document.getElementById('btn-card-relight');
+    const btnCardConfetti = document.getElementById('btn-card-confetti');
+    const cardModal = document.getElementById('card-modal');
+    const micBar = document.getElementById('mic-bar');
+    const micLabel = document.getElementById('mic-label');
+    const micFill = document.getElementById('mic-fill');
+
+    selTrack.value = CFG.musicTrack || 'music-box';
+
+    btnMore.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = moreDrawer.classList.toggle('open');
+      btnMore.classList.toggle('active', open);
+      btnMore.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    btnCard.addEventListener('click', () => {
+      moreDrawer.classList.remove('open');
+      btnMore.classList.remove('active');
+      btnMore.setAttribute('aria-expanded', 'false');
+      cardModal.classList.add('open');
+    });
+    btnCloseCard.addEventListener('click', () => cardModal.classList.remove('open'));
+    btnCloseX.addEventListener('click', () => cardModal.classList.remove('open'));
+    cardModal.addEventListener('click', (e) => {
+      if (e.target === cardModal) cardModal.classList.remove('open');
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        cardModal.classList.remove('open');
+        moreDrawer.classList.remove('open');
+        btnMore.classList.remove('active');
+        btnMore.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Web Audio Happy Birthday engine
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicTimer = null;
+    let activeOscs = [];
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playNote(freq, start, dur, vol = 0.14, wave = 'sine', withHarmonic = true) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.linearRampToValueAtTime(vol, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + dur + 0.05);
+      activeOscs.push(osc);
+      if (withHarmonic) {
+        const sub = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        sub.type = 'triangle';
+        sub.frequency.setValueAtTime(freq * 2, start);
+        subGain.gain.setValueAtTime(0.16, start);
+        sub.connect(subGain);
+        subGain.connect(gain);
+        sub.start(start);
+        sub.stop(start + dur + 0.05);
+        activeOscs.push(sub);
+      }
+    }
+
+    function stopMusic() {
+      if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; }
+      activeOscs.forEach((o) => { try { o.stop(); } catch {} });
+      activeOscs = [];
+      musicPlaying = false;
+      btnMusic.classList.remove('active');
+      btnMusic.title = 'Phát nhạc';
+      if (musicLabel) musicLabel.textContent = 'Nhạc';
+    }
+
+    function toggleMusic() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      if (musicPlaying) { stopMusic(); return; }
+      const track = selTrack.value;
+      musicPlaying = true;
+      btnMusic.classList.add('active');
+      btnMusic.title = 'Dừng nhạc';
+      if (musicLabel) musicLabel.textContent = 'Dừng';
+      const now = ctx.currentTime + 0.05;
+      const beat = track === 'piano-ballad' ? 0.44 : track === 'birthday-pop' ? 0.30 : 0.37;
+      const melody = [
+        [261.63,0,0.72],[261.63,0.75,0.25],[293.66,1,1],[261.63,2,1],[349.23,3,1],[329.63,4,2],
+        [261.63,6,0.72],[261.63,6.75,0.25],[293.66,7,1],[261.63,8,1],[392,9,1],[349.23,10,2],
+        [261.63,12,0.72],[261.63,12.75,0.25],[523.25,13,1],[440,14,1],[349.23,15,1],[329.63,16,1],[293.66,17,2],
+        [466.16,19,0.72],[466.16,19.75,0.25],[440,20,1],[349.23,21,1],[392,22,1],[349.23,23,2.6]
+      ];
+      const chords = [
+        [[174.61,220,261.63],1,2.8],[[130.81,196,261.63],4,2],
+        [[130.81,196,233.08],7,2.8],[[174.61,220,261.63],10,2],
+        [[174.61,220,261.63],13,2.8],[[116.54,174.61,233.08],16,2.8],
+        [[130.81,196,261.63],20,2.8],[[174.61,220,261.63],23,2.8]
+      ];
+      melody.forEach(([f,s,d]) => playNote(
+        f,
+        now + s * beat,
+        d * beat * (track === 'piano-ballad' ? 1.45 : 1.15),
+        track === 'birthday-pop' ? 0.14 : 0.16,
+        track === 'birthday-pop' ? 'triangle' : 'sine',
+        track !== 'piano-ballad'
+      ));
+      chords.forEach(([ns,s,d]) => {
+        if (track === 'birthday-pop') {
+          for (let b = 0; b < d; b += 0.5) {
+            playNote(ns[Math.floor(b * 2) % ns.length], now + (s + b) * beat, 0.35 * beat, 0.055, 'triangle', false);
+          }
+        } else {
+          ns.forEach((f,i) => playNote(f, now + s*beat + i*(track === 'piano-ballad' ? 0.07 : 0.03), d*beat, 0.048, 'sine', false));
+        }
+      });
+      musicTimer = setTimeout(stopMusic, 26.2 * beat * 1000);
+    }
+
+    function playPop() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => playNote(n, now + i * 0.055, 0.45, 0.11));
+    }
+
+    function playWhoosh() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const len = Math.floor(ctx.sampleRate * 0.45);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(620, now);
+      filter.frequency.exponentialRampToValueAtTime(260, now + 0.42);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.44);
+      src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+      src.start(now); src.stop(now + 0.45);
+    }
+
+    btnMusic.addEventListener('click', toggleMusic);
+    selTrack.addEventListener('change', () => {
+      if (musicPlaying) { stopMusic(); toggleMusic(); }
+    });
+
+    // Three.js 3D Stage
+    const isSoftwareGl = (() => {
+      try {
+        const probe = document.createElement('canvas').getContext('webgl2');
+        if (!probe) return true;
+        const ext = probe.getExtension('WEBGL_debug_renderer_info');
+        const gpu = String(probe.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : probe.RENDERER));
+        probe.getExtension('WEBGL_lose_context')?.loseContext();
+        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+      } catch { return true; }
+    })();
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl, powerPreference: 'high-performance' });
+    } catch {
+      document.getElementById('fallback-msg').style.display = 'block';
+      throw new Error('WebGL unavailable');
+    }
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = CFG.isDarkScene ? 1.15 : 1.05;
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = !isSoftwareGl;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    rootEl.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(CFG.bgHex);
+    scene.fog = new THREE.FogExp2(CFG.bgHex, 0.042);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 80);
+    camera.position.set(0, 2.55, 5.4);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 1.35, 0);
+    controls.enableDamping = !isSoftwareGl;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 2.4;
+    controls.maxDistance = 10.5;
+    controls.minPolarAngle = 0.15;
+    controls.maxPolarAngle = Math.PI * 0.485;
+    controls.enablePan = false;
+    controls.autoRotate = !isSoftwareGl && CFG.autoRotate !== false;
+    controls.autoRotateSpeed = 0.75;
+
+    let camAnim = false;
+    const desiredCamPos = new THREE.Vector3(0, 2.55, 5.4);
+    const desiredLookAt = new THREE.Vector3(0, 1.35, 0);
+    controls.addEventListener('start', () => { camAnim = false; });
+
+    const floorColor = new THREE.Color(CFG.bgHex).lerp(new THREE.Color(CFG.isDarkScene ? '#000000' : '#ffffff'), 0.1);
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(28, 64),
+      new THREE.MeshStandardMaterial({ color: floorColor, roughness: 0.78, metalness: 0.04 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    scene.add(new THREE.HemisphereLight(CFG.hemiSkyHex, CFG.hemiGroundHex, CFG.isDarkScene ? 0.68 : 0.95));
+    const keyLight = new THREE.DirectionalLight(CFG.keyLightHex, CFG.isDarkScene ? 2.1 : 1.75);
+    keyLight.position.set(4.5, 7.2, 5.2);
+    keyLight.castShadow = !isSoftwareGl;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.left = -4.2; keyLight.shadow.camera.right = 4.2;
+    keyLight.shadow.camera.top = 4.2; keyLight.shadow.camera.bottom = -4.2;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight('#dceeff', 0.9);
+    rimLight.position.set(-4.8, 4.5, -4.6);
+    scene.add(rimLight);
+
+    const shadowCanvas = document.createElement('canvas');
+    shadowCanvas.width = 256; shadowCanvas.height = 256;
+    const sctx = shadowCanvas.getContext('2d');
+    const sg = sctx.createRadialGradient(128, 128, 20, 128, 128, 122);
+    sg.addColorStop(0, 'rgba(12,10,16,0.52)');
+    sg.addColorStop(0.55, 'rgba(12,10,16,0.2)');
+    sg.addColorStop(1, 'rgba(12,10,16,0)');
+    sctx.fillStyle = sg; sctx.fillRect(0, 0, 256, 256);
+    const shadowTex = new THREE.CanvasTexture(shadowCanvas);
+    shadowTex.colorSpace = THREE.SRGBColorSpace;
+
+    const pedShadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.5, 3.5),
+      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: CFG.isDarkScene ? 0.6 : 0.42 })
+    );
+    pedShadow.rotation.x = -Math.PI / 2; pedShadow.position.y = 0.004;
+    scene.add(pedShadow);
+
+    function createBow(colorHex, sc = 1, metal = 0.08, rough = 0.28) {
+      const g = new THREE.Group();
+      const mat = new THREE.MeshPhysicalMaterial({
+        color: colorHex, roughness: rough, metalness: metal,
+        sheen: 0.9, sheenRoughness: 0.35, sheenColor: new THREE.Color('#ffffff'), clearcoat: 0.25
+      });
+      [-1, 1].forEach((dir) => {
+        const lc = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0, 0, 0),
+          new THREE.Vector3(dir * 0.14 * sc, 0.11 * sc, 0.05 * sc),
+          new THREE.Vector3(dir * 0.24 * sc, 0.02 * sc, 0),
+          new THREE.Vector3(dir * 0.13 * sc, -0.07 * sc, -0.04 * sc),
+          new THREE.Vector3(0, 0, 0)
+        ], true);
+        const lGeo = new THREE.TubeGeometry(lc, 24, 0.032 * sc, 10, true);
+        lGeo.scale(1, 0.85, 0.55);
+        const lMesh = new THREE.Mesh(lGeo, mat);
+        lMesh.castShadow = true;
+        g.add(lMesh);
+
+        const tc = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(dir * 0.02 * sc, -0.01 * sc, 0.02 * sc),
+          new THREE.Vector3(dir * 0.1 * sc, -0.14 * sc, 0.05 * sc),
+          new THREE.Vector3(dir * 0.17 * sc, -0.28 * sc, 0.02 * sc)
+        ]);
+        const tGeo = new THREE.TubeGeometry(tc, 14, 0.022 * sc, 8, false);
+        tGeo.scale(1.15, 1, 0.45);
+        const tMesh = new THREE.Mesh(tGeo, mat);
+        tMesh.castShadow = true;
+        g.add(tMesh);
+      });
+      const knotGeo = new THREE.SphereGeometry(0.044 * sc, 14, 10);
+      knotGeo.scale(1.1, 0.9, 0.85);
+      const knot = new THREE.Mesh(knotGeo, mat);
+      knot.castShadow = true;
+      g.add(knot);
+      return g;
+    }
+
+    function starShape(outerR, innerR) {
+      const s = new THREE.Shape();
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const a = i * (Math.PI / 5) - Math.PI / 2;
+        if (i === 0) s.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        else s.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      s.closePath();
+      return s;
+    }
+
+    const plateTopY = 0.62;
+    const pedProfile = [
+      [0,0],[0.86,0],[0.88,0.04],[0.76,0.09],[0.42,0.16],[0.24,0.25],[0.21,0.36],
+      [0.28,0.44],[0.25,0.50],[1.42,0.56],[1.48,0.59],[1.47,0.64],[1.40,0.64],[1.36,plateTopY],[0,plateTopY]
+    ].map(([x,y]) => new THREE.Vector2(x, y));
+    const pedMesh = new THREE.Mesh(
+      new THREE.LatheGeometry(pedProfile, 64),
+      new THREE.MeshPhysicalMaterial({ color: CFG.pedestalHex, metalness: CFG.pedestalMetalness, roughness: CFG.pedestalRoughness, clearcoat: 0.45 })
+    );
+    pedMesh.castShadow = true; pedMesh.receiveShadow = true;
+    scene.add(pedMesh);
+
+    const rim = new THREE.Mesh(
+      new THREE.TorusGeometry(1.475, 0.018, 12, 72),
+      new THREE.MeshStandardMaterial({ color: CFG.ribbonHex, metalness: 0.65, roughness: 0.22 })
+    );
+    rim.rotation.x = Math.PI / 2; rim.position.y = 0.61;
+    scene.add(rim);
+
+    const tierDims = CFG.tiers === 1
+      ? [{ r: 1.08, h: 0.72 }]
+      : CFG.tiers === 2
+        ? [{ r: 1.16, h: 0.66 }, { r: 0.78, h: 0.58 }]
+        : [{ r: 1.24, h: 0.60 }, { r: 0.90, h: 0.54 }, { r: 0.58, h: 0.48 }];
+
+    const frostingMat = new THREE.MeshPhysicalMaterial({
+      color: CFG.frostingHex,
+      roughness: CFG.trend === 'y2k' ? 0.14 : CFG.trend === 'midnight' ? 0.62 : 0.48,
+      metalness: CFG.trend === 'y2k' ? 0.85 : 0.03,
+      iridescence: CFG.trend === 'y2k' ? 0.92 : 0,
+      clearcoat: CFG.trend === 'y2k' ? 0.95 : 0.12
+    });
+    const pipingMat = new THREE.MeshPhysicalMaterial({ color: CFG.dripHex, roughness: 0.35, metalness: CFG.trend === 'y2k' || CFG.trend === 'midnight' ? 0.65 : 0.05 });
+    const pearlMat = new THREE.MeshPhysicalMaterial({ color: CFG.accentHex, roughness: 0.14, metalness: CFG.trend === 'midnight' ? 0.88 : 0.22, clearcoat: 0.9 });
+
+    let curY = plateTopY;
+    const dummy = new THREE.Object3D();
+    const col = new THREE.Color();
+    tierDims.forEach((dim, tierIdx) => {
+      const bevel = Math.min(0.055, dim.h * 0.14);
+      const pts = [
+        [0,0],[dim.r*0.97,0],[dim.r,bevel],[dim.r,dim.h-bevel*1.15],[dim.r*1.012,dim.h-bevel*0.45],[dim.r*0.96,dim.h],[0,dim.h]
+      ].map(([x,y]) => new THREE.Vector2(x, y));
+      const mesh = new THREE.Mesh(new THREE.LatheGeometry(pts, 56), frostingMat);
+      mesh.position.y = curY; mesh.castShadow = true; mesh.receiveShadow = true;
+      scene.add(mesh);
+
+      if (CFG.decorStyle !== 'minimal') {
+        const beadCount = Math.max(18, Math.round(dim.r * 28));
+        const beadGeo = new THREE.SphereGeometry(0.05, 10, 8);
+        beadGeo.scale(1, 0.82, 1);
+        const topBeads = new THREE.InstancedMesh(beadGeo, pipingMat, beadCount);
+        const botBeads = new THREE.InstancedMesh(beadGeo, pearlMat, beadCount);
+        for (let i = 0; i < beadCount; i++) {
+          const a = (i / beadCount) * Math.PI * 2;
+          dummy.position.set(Math.cos(a) * dim.r * 0.93, curY + dim.h + 0.025, Math.sin(a) * dim.r * 0.93);
+          dummy.scale.setScalar(0.95); dummy.updateMatrix();
+          topBeads.setMatrixAt(i, dummy.matrix);
+          dummy.position.set(Math.cos(a) * (dim.r + 0.025), curY + 0.036, Math.sin(a) * (dim.r + 0.025));
+          dummy.scale.setScalar(0.76); dummy.updateMatrix();
+          botBeads.setMatrixAt(i, dummy.matrix);
+        }
+        topBeads.instanceMatrix.needsUpdate = true; botBeads.instanceMatrix.needsUpdate = true;
+        scene.add(topBeads); scene.add(botBeads);
+      }
+
+      if (CFG.decorStyle === 'pearls') {
+        const swagCount = 6, perSwag = 7;
+        const garland = new THREE.InstancedMesh(new THREE.SphereGeometry(0.028, 10, 8), pearlMat, swagCount * perSwag);
+        let pIdx = 0;
+        for (let s = 0; s < swagCount; s++) {
+          const a0 = (s / swagCount) * Math.PI * 2, a1 = ((s + 1) / swagCount) * Math.PI * 2;
+          for (let k = 0; k < perSwag; k++) {
+            const t = k / (perSwag - 1), a = THREE.MathUtils.lerp(a0, a1, t);
+            const sag = Math.sin(t * Math.PI) * (dim.h * 0.34);
+            dummy.position.set(Math.cos(a) * (dim.r + 0.015), curY + dim.h * 0.72 - sag, Math.sin(a) * (dim.r + 0.015));
+            dummy.scale.setScalar(0.85 + Math.sin(t * Math.PI) * 0.35); dummy.updateMatrix();
+            garland.setMatrixAt(pIdx++, dummy.matrix);
+          }
+        }
+        garland.instanceMatrix.needsUpdate = true;
+        scene.add(garland);
+      } else if (CFG.decorStyle === 'sprinkles') {
+        const spCount = Math.round(dim.r * 70);
+        const sprinkles = new THREE.InstancedMesh(
+          new THREE.CapsuleGeometry(0.012, 0.042, 4, 6),
+          new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.25 }),
+          spCount
+        );
+        for (let i = 0; i < spCount; i++) {
+          const seed = (i * 1.6180339 + tierIdx * 0.37) % 1;
+          const a = (i * 2.39996) % (Math.PI * 2);
+          dummy.position.set(Math.cos(a) * (dim.r + 0.008), curY + 0.08 + seed * (dim.h - 0.16), Math.sin(a) * (dim.r + 0.008));
+          dummy.rotation.set(seed * 3.1, a, (i % 7) * 0.45);
+          dummy.scale.setScalar(0.9); dummy.updateMatrix();
+          sprinkles.setMatrixAt(i, dummy.matrix);
+          sprinkles.setColorAt(i, col.set(CFG.confettiPalette[i % CFG.confettiPalette.length]));
+        }
+        sprinkles.instanceMatrix.needsUpdate = true;
+        if (sprinkles.instanceColor) sprinkles.instanceColor.needsUpdate = true;
+        scene.add(sprinkles);
+      } else if (CFG.decorStyle === 'theme') {
+        if (CFG.trend === 'coquette') {
+          const bc = tierIdx === 0 ? 4 : 3;
+          for (let b = 0; b < bc; b++) {
+            const a = (b / bc) * Math.PI * 2 + tierIdx * 0.5;
+            const bow = createBow(CFG.ribbonHex, 0.62, 0.12, 0.25);
+            bow.position.set(Math.cos(a) * (dim.r + 0.03), curY + dim.h * 0.56, Math.sin(a) * (dim.r + 0.03));
+            bow.rotation.y = -a + Math.PI / 2;
+            scene.add(bow);
+          }
+        } else if (CFG.trend === 'y2k') {
+          const rMat = new THREE.MeshStandardMaterial({ color: CFG.accentHex, metalness: 0.92, roughness: 0.12 });
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(dim.r + 0.06, 0.016, 10, 64), rMat);
+          ring.rotation.x = Math.PI / 2 + (tierIdx % 2 === 0 ? 0.08 : -0.08);
+          ring.position.y = curY + dim.h * 0.5;
+          scene.add(ring);
+          const sGeo = new THREE.ExtrudeGeometry(starShape(0.11, 0.048), { depth: 0.03, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2 });
+          sGeo.center();
+          for (let s = 0; s < 4; s++) {
+            const a = (s / 4) * Math.PI * 2 + tierIdx * 0.4;
+            const sm = new THREE.Mesh(sGeo, rMat);
+            sm.position.set(Math.cos(a) * (dim.r + 0.04), curY + dim.h * 0.55, Math.sin(a) * (dim.r + 0.04));
+            sm.rotation.y = -a + Math.PI / 2;
+            scene.add(sm);
+          }
+        } else if (CFG.trend === 'matcha') {
+          const wPts = [];
+          for (let i = 0; i <= 48; i++) {
+            const t = (i / 48) * Math.PI * 2;
+            const rr = dim.r + 0.018;
+            wPts.push(new THREE.Vector3(Math.cos(t) * rr, curY + dim.h * 0.48 + Math.sin(t * 6) * 0.065, Math.sin(t) * rr));
+          }
+          const wMesh = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(wPts, true), 64, 0.018, 8, true), pipingMat);
+          scene.add(wMesh);
+          const chGeo = new THREE.SphereGeometry(0.056, 14, 12);
+          const chMat = new THREE.MeshPhysicalMaterial({ color: '#9F2B34', roughness: 0.14, clearcoat: 1.0 });
+          const chCount = 4 + (tierDims.length - tierIdx);
+          for (let c = 0; c < chCount; c++) {
+            const a = (c / chCount) * Math.PI * 2 + 0.35;
+            const ch = new THREE.Mesh(chGeo, chMat);
+            ch.position.set(Math.cos(a) * (dim.r * 0.72), curY + dim.h + 0.048, Math.sin(a) * (dim.r * 0.72));
+            ch.castShadow = true;
+            scene.add(ch);
+          }
+        } else if (CFG.trend === 'midnight') {
+          const gMat = new THREE.MeshPhysicalMaterial({ color: CFG.accentHex || '#D4AF37', metalness: 0.94, roughness: 0.2, side: THREE.DoubleSide });
+          const gb = new THREE.Mesh(new THREE.CylinderGeometry(dim.r + 0.008, dim.r + 0.008, dim.h * 0.18, 56, 1, true), gMat);
+          gb.position.y = curY + dim.h * 0.22;
+          scene.add(gb);
+          const gemGeo = new THREE.OctahedronGeometry(0.065, 0);
+          const gemMat = new THREE.MeshPhysicalMaterial({ color: '#FFF8E7', metalness: 0.15, roughness: 0.05, clearcoat: 1 });
+          for (let g = 0; g < 6; g++) {
+            const a = (g / 6) * Math.PI * 2 + tierIdx * 0.3;
+            const gm = new THREE.Mesh(gemGeo, gemMat);
+            gm.position.set(Math.cos(a) * (dim.r * 0.78), curY + dim.h + 0.06, Math.sin(a) * (dim.r * 0.78));
+            gm.rotation.set(0.4, a, 0.2);
+            scene.add(gm);
+          }
+        }
+      }
+      curY += dim.h;
+    });
+
+    const topCakeY = curY;
+    const topR = tierDims[tierDims.length - 1].r;
+    const botR = tierDims[0].r;
+    const cakeH = Math.max(0.5, topCakeY - plateTopY);
+    const cakeHit = new THREE.Mesh(
+      new THREE.CylinderGeometry(botR * 0.96, botR * 1.04, cakeH, 16),
+      new THREE.MeshBasicMaterial({ visible: false })
+    );
+    cakeHit.position.y = plateTopY + cakeH / 2;
+    cakeHit.layers.set(1);
+    cakeHit.userData.isCake = true;
+    scene.add(cakeHit);
+
+    // 3D Sculpted Digit Toppers + Personalized Ornament
+    function ptsShape(outer, holes = []) {
+      const s = new THREE.Shape();
+      outer.forEach(([x,y], i) => i === 0 ? s.moveTo(x,y) : s.lineTo(x,y));
+      s.closePath();
+      holes.forEach((h) => {
+        const p = new THREE.Path();
+        h.forEach(([x,y], i) => i === 0 ? p.moveTo(x,y) : p.lineTo(x,y));
+        p.closePath();
+        s.holes.push(p);
+      });
+      return s;
+    }
+    function digitShape(ch) {
+      const map = {
+        '0': () => ptsShape([[0.18,0],[0.82,0],[1,0.2],[1,1.3],[0.82,1.5],[0.18,1.5],[0,1.3],[0,0.2]], [[[0.26,0.25],[0.74,0.25],[0.74,1.25],[0.26,1.25]]]),
+        '1': () => ptsShape([[0.18,0],[0.84,0],[0.84,0.23],[0.64,0.23],[0.64,1.5],[0.4,1.5],[0.14,1.24],[0.28,1.07],[0.4,1.19],[0.4,0.23],[0.18,0.23]]),
+        '2': () => ptsShape([[0,0],[1,0],[1,0.24],[0.36,0.24],[0.95,0.82],[1,0.98],[1,1.32],[0.82,1.5],[0.18,1.5],[0,1.32],[0,1.05],[0.25,1.05],[0.25,1.26],[0.75,1.26],[0.75,0.96],[0,0.24]]),
+        '3': () => ptsShape([[0.04,0.18],[0.22,0],[0.82,0],[1,0.18],[1,0.58],[0.84,0.75],[1,0.92],[1,1.32],[0.82,1.5],[0.22,1.5],[0.04,1.32],[0.22,1.16],[0.28,1.26],[0.74,1.26],[0.74,0.88],[0.42,0.88],[0.42,0.63],[0.74,0.63],[0.74,0.24],[0.28,0.24],[0.2,0.34]]),
+        '4': () => ptsShape([[0.62,0],[0.86,0],[0.86,0.34],[1,0.34],[1,0.58],[0.86,0.58],[0.86,1.5],[0.56,1.5],[0,0.58],[0,0.34],[0.62,0.34]], [[[0.26,0.58],[0.62,0.58],[0.62,1.15]]]),
+        '5': () => ptsShape([[0.04,0.18],[0.22,0],[0.82,0],[1,0.18],[1,0.74],[0.82,0.92],[0.25,0.92],[0.25,1.26],[0.94,1.26],[0.94,1.5],[0.02,1.5],[0.02,0.68],[0.74,0.68],[0.74,0.24],[0.26,0.24],[0.18,0.34]]),
+        '6': () => ptsShape([[0.18,0],[0.82,0],[1,0.18],[1,0.72],[0.82,0.9],[0.25,0.9],[0.25,1.26],[0.88,1.26],[0.88,1.5],[0.18,1.5],[0,1.32],[0,0.18]], [[[0.25,0.24],[0.75,0.24],[0.75,0.66],[0.25,0.66]]]),
+        '7': () => ptsShape([[0.28,0],[0.54,0],[1,1.26],[1,1.5],[0.02,1.5],[0.02,1.26],[0.72,1.26]]),
+        '8': () => ptsShape([[0.18,0],[0.82,0],[1,0.18],[1,0.62],[0.86,0.75],[1,0.88],[1,1.32],[0.82,1.5],[0.18,1.5],[0,1.32],[0,0.88],[0.14,0.75],[0,0.62],[0,0.18]], [[[0.25,0.22],[0.75,0.22],[0.75,0.62],[0.25,0.62]], [[0.25,0.88],[0.75,0.88],[0.75,1.28],[0.25,1.28]]]),
+        '9': () => ptsShape([[0.12,0],[0.82,0],[1,0.18],[1,1.32],[0.82,1.5],[0.18,1.5],[0,1.32],[0,0.78],[0.18,0.6],[0.75,0.6],[0.75,0.24],[0.12,0.24]], [[[0.25,0.84],[0.75,0.84],[0.75,1.26],[0.25,1.26]]]),
+      };
+      return (map[ch] || map['0'])();
+    }
+
+    const stemMat = new THREE.MeshStandardMaterial({ color: CFG.pedestalHex, metalness: 0.85, roughness: 0.2 });
+    const digitMat = new THREE.MeshPhysicalMaterial({ color: CFG.ribbonHex, metalness: 0.82, roughness: 0.16, clearcoat: 0.85, iridescence: CFG.trend === 'y2k' ? 0.95 : 0 });
+    const chars = (CFG.ageText.replace(/\D/g, '') || '23').slice(0, 3).split('');
+    const dScale = chars.length === 1 ? 0.34 : chars.length === 2 ? 0.30 : 0.24;
+    const dWidth = 1.0 * dScale;
+    const dGap = chars.length === 3 ? 0.06 : 0.08;
+    const totW = chars.length * dWidth + (chars.length - 1) * dGap;
+    const startX = -totW / 2 + dWidth / 2;
+    const zDigit = -topR * 0.12;
+    chars.forEach((ch, idx) => {
+      const cx = startX + idx * (dWidth + dGap);
+      const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.30, 10), stemMat);
+      pin.position.set(cx, topCakeY + 0.14, zDigit);
+      scene.add(pin);
+      const geo = new THREE.ExtrudeGeometry(digitShape(ch), { depth: 0.16, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.032, bevelSegments: 3 });
+      geo.computeBoundingBox();
+      const b = geo.boundingBox;
+      geo.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2);
+      geo.scale(dScale, dScale, dScale);
+      const m = new THREE.Mesh(geo, digitMat);
+      m.position.set(cx, topCakeY + 0.24, zDigit);
+      m.castShadow = true;
+      scene.add(m);
+    });
+
+    if (CFG.topperStyle === 'digits') {
+      if (CFG.trend === 'coquette') {
+        const cb = createBow(CFG.ribbonHex, 0.72, 0.15, 0.25);
+        cb.position.set(0, topCakeY + 0.12, -topR * 0.42);
+        scene.add(cb);
+      } else if (CFG.trend === 'y2k') {
+        const bs = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(starShape(0.14, 0.06), { depth: 0.035, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2 }),
+          new THREE.MeshPhysicalMaterial({ color: CFG.accentHex, metalness: 0.92, roughness: 0.1, iridescence: 1 })
+        );
+        bs.geometry.center();
+        bs.position.set(topR * 0.46, topCakeY + 0.36, -topR * 0.28);
+        bs.rotation.z = -0.22;
+        scene.add(bs);
+      }
+    } else if (CFG.topperStyle === 'heart') {
+      const hs = 0.14;
+      const heart = new THREE.Shape();
+      heart.moveTo(0, -0.85 * hs);
+      heart.bezierCurveTo(0.15 * hs, -0.7 * hs, 1.15 * hs, -0.1 * hs, 1.1 * hs, 0.55 * hs);
+      heart.bezierCurveTo(1.05 * hs, 1.15 * hs, 0.25 * hs, 1.2 * hs, 0, 0.7 * hs);
+      heart.bezierCurveTo(-0.25 * hs, 1.2 * hs, -1.05 * hs, 1.15 * hs, -1.1 * hs, 0.55 * hs);
+      heart.bezierCurveTo(-1.15 * hs, -0.1 * hs, -0.15 * hs, -0.7 * hs, 0, -0.85 * hs);
+      const hGeo = new THREE.ExtrudeGeometry(heart, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.02, bevelSegments: 3 });
+      hGeo.center();
+      const hp = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.42, 8), stemMat);
+      hp.position.set(totW / 2 + 0.16, topCakeY + 0.21, zDigit - 0.06); scene.add(hp);
+      const hm = new THREE.Mesh(hGeo, digitMat);
+      hm.position.set(totW / 2 + 0.16, topCakeY + 0.46, zDigit - 0.06); hm.rotation.z = -0.18; scene.add(hm);
+    } else if (CFG.topperStyle === 'star') {
+      const sGeo = new THREE.ExtrudeGeometry(starShape(0.15, 0.065), { depth: 0.045, bevelEnabled: true, bevelThickness: 0.016, bevelSize: 0.015, bevelSegments: 2 });
+      sGeo.center();
+      const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.44, 8), stemMat);
+      sp.position.set(-totW / 2 - 0.15, topCakeY + 0.22, zDigit - 0.06); scene.add(sp);
+      const sm = new THREE.Mesh(sGeo, digitMat);
+      sm.position.set(-totW / 2 - 0.15, topCakeY + 0.48, zDigit - 0.06); sm.rotation.z = 0.22; scene.add(sm);
+    } else if (CFG.topperStyle === 'crown') {
+      const cMat = new THREE.MeshPhysicalMaterial({ color: '#E2BD6B', metalness: 0.92, roughness: 0.16, side: THREE.DoubleSide });
+      const cg = new THREE.Group();
+      const cr = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.13, 0.09, 16, 1, true), cMat);
+      cr.position.y = 0.045; cg.add(cr);
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const sp = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.11, 6), cMat);
+        sp.position.set(Math.cos(a) * 0.155, 0.13, Math.sin(a) * 0.155); cg.add(sp);
+      }
+      cg.position.set(totW / 2 + 0.03, topCakeY + 0.6, zDigit + 0.02);
+      cg.rotation.z = -0.26; cg.scale.setScalar(0.75);
+      scene.add(cg);
+    }
+
+    // Optional 3D Open Bi-Fold Keepsake Greeting Card + V-Flap Wax-Sealed Envelope
+    let cardHit = null;
+    if (CFG.showCard) {
+      const cardGroup = new THREE.Group();
+      cardGroup.position.set(1.94, 0, 0.86);
+      cardGroup.rotation.y = -0.42;
+      const cShadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.15, 1.48),
+        new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.4 })
+      );
+      cShadow.rotation.x = -Math.PI / 2; cShadow.position.set(0, 0.004, 0.14);
+      cardGroup.add(cShadow);
+
+      const plinth = new THREE.Mesh(
+        new THREE.BoxGeometry(1.38, 0.028, 0.44),
+        new THREE.MeshPhysicalMaterial({ color: CFG.pedestalHex, metalness: Math.max(0.42, CFG.pedestalMetalness), roughness: 0.25, clearcoat: 0.45 })
+      );
+      plinth.position.set(0, 0.014, 0.04); plinth.castShadow = true; plinth.receiveShadow = true;
+      cardGroup.add(plinth);
+
+      function drawCornerExp(ctx, x, y, sx, sy, colHex) {
+        ctx.save(); ctx.translate(x, y); ctx.scale(sx, sy);
+        ctx.strokeStyle = colHex; ctx.fillStyle = colHex; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(0, 42); ctx.lineTo(0, 0); ctx.lineTo(42, 0); ctx.stroke();
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(10, 28); ctx.quadraticCurveTo(10, 10, 28, 10); ctx.stroke();
+        ctx.beginPath(); ctx.arc(8, 8, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      // 1. Left Cover Canvas (768x1024)
+      const covCanvas = document.createElement('canvas');
+      covCanvas.width = 768; covCanvas.height = 1024;
+      const cvCtx = covCanvas.getContext('2d');
+      const cvGrad = cvCtx.createLinearGradient(0, 0, 768, 1024);
+      if (CFG.trend === 'matcha') {
+        cvGrad.addColorStop(0, '#EEF4E8'); cvGrad.addColorStop(0.55, '#DFE9D6'); cvGrad.addColorStop(1, '#CEDDC1');
+      } else if (CFG.trend === 'y2k') {
+        cvGrad.addColorStop(0, '#1A163A'); cvGrad.addColorStop(0.55, '#251D4F'); cvGrad.addColorStop(1, '#161332');
+      } else if (CFG.trend === 'midnight') {
+        cvGrad.addColorStop(0, '#0D1222'); cvGrad.addColorStop(0.55, '#151D33'); cvGrad.addColorStop(1, '#0A0E1A');
+      } else {
+        cvGrad.addColorStop(0, '#FBE9F0'); cvGrad.addColorStop(0.55, '#F5D6E2'); cvGrad.addColorStop(1, '#EAC0D1');
+      }
+      cvCtx.fillStyle = cvGrad; cvCtx.fillRect(0, 0, 768, 1024);
+      for (let i = 0; i < 1800; i++) {
+        cvCtx.fillStyle = CFG.isDarkScene ? 'rgba(255,255,255,0.025)' : 'rgba(80,50,60,0.022)';
+        cvCtx.fillRect(Math.random() * 768, Math.random() * 1024, 1.3, 1.3);
+      }
+      cvCtx.strokeStyle = CFG.ribbonHex; cvCtx.lineWidth = 1.8; cvCtx.strokeRect(36, 36, 696, 952);
+      cvCtx.lineWidth = 2.6;
+      cvCtx.beginPath(); cvCtx.moveTo(54, 970); cvCtx.lineTo(54, 180);
+      cvCtx.bezierCurveTo(54, 72, 260, 54, 384, 54); cvCtx.bezierCurveTo(508, 54, 714, 72, 714, 180);
+      cvCtx.lineTo(714, 970); cvCtx.closePath(); cvCtx.stroke();
+      drawCornerExp(cvCtx, 50, 974, 1, -1, CFG.ribbonHex);
+      drawCornerExp(cvCtx, 718, 974, -1, -1, CFG.ribbonHex);
+
+      // Centerpiece artwork on Left Cover
+      cvCtx.save(); cvCtx.translate(384, 278); cvCtx.strokeStyle = CFG.ribbonHex; cvCtx.fillStyle = CFG.ribbonHex; cvCtx.lineWidth = 2.8;
+      if (CFG.trend === 'coquette') {
+        [-1, 1].forEach((dir) => {
+          cvCtx.beginPath(); cvCtx.moveTo(0, 0); cvCtx.bezierCurveTo(dir * 52, -56, dir * 135, -34, dir * 116, 18);
+          cvCtx.bezierCurveTo(dir * 96, 52, dir * 32, 24, 0, 4); cvCtx.stroke();
+          cvCtx.beginPath(); cvCtx.moveTo(dir * 8, 8); cvCtx.quadraticCurveTo(dir * 48, 62, dir * 82, 108); cvCtx.stroke();
+        });
+        cvCtx.beginPath(); cvCtx.arc(0, 2, 13, 0, Math.PI * 2); cvCtx.fill();
+      } else if (CFG.trend === 'matcha') {
+        cvCtx.beginPath(); cvCtx.moveTo(-120, 46); cvCtx.bezierCurveTo(-40, 16, 40, -18, 120, -40); cvCtx.stroke();
+        [[-74, 24, -0.5], [-20, 0, 0.4], [42, -16, -0.45], [92, -32, 0.3]].forEach(([lx, ly, rot]) => {
+          cvCtx.save(); cvCtx.translate(lx, ly); cvCtx.rotate(rot);
+          cvCtx.beginPath(); cvCtx.ellipse(0, -18, 12, 24, 0, 0, Math.PI * 2); cvCtx.stroke(); cvCtx.restore();
+        });
+        cvCtx.beginPath(); cvCtx.arc(0, -28, 10, 0, Math.PI * 2); cvCtx.fill();
+      } else {
+        cvCtx.beginPath(); cvCtx.arc(0, 0, 68, 0, Math.PI * 2); cvCtx.stroke();
+        cvCtx.beginPath(); cvCtx.moveTo(0, -52); cvCtx.lineTo(14, -14); cvCtx.lineTo(52, 0); cvCtx.lineTo(14, 14);
+        cvCtx.lineTo(0, 52); cvCtx.lineTo(-14, 14); cvCtx.lineTo(-52, 0); cvCtx.lineTo(-14, -14); cvCtx.closePath(); cvCtx.fill();
+      }
+      cvCtx.restore();
+
+      cvCtx.save(); cvCtx.translate(384, 568);
+      cvCtx.strokeStyle = CFG.ribbonHex; cvCtx.lineWidth = 2.4;
+      cvCtx.beginPath(); cvCtx.arc(0, 0, 96, 0, Math.PI * 2);
+      cvCtx.fillStyle = CFG.isDarkScene ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.45)';
+      cvCtx.fill(); cvCtx.stroke();
+      cvCtx.lineWidth = 1.2; cvCtx.setLineDash([5, 6]);
+      cvCtx.beginPath(); cvCtx.arc(0, 0, 82, 0, Math.PI * 2); cvCtx.stroke(); cvCtx.setLineDash([]);
+      cvCtx.textAlign = 'center'; cvCtx.textBaseline = 'middle';
+      cvCtx.fillStyle = CFG.isDarkScene ? '#F8FAFC' : '#231C20';
+      cvCtx.font = '700 84px "Fraunces", Georgia, serif';
+      cvCtx.fillText(CFG.ageText, 0, 4); cvCtx.restore(); cvCtx.textBaseline = 'alphabetic';
+
+      cvCtx.textAlign = 'center'; cvCtx.fillStyle = CFG.ribbonHex;
+      cvCtx.font = 'italic 600 26px "Fraunces", Georgia, serif';
+      cvCtx.fillText(CFG.greetingTitle + '  ·  ' + CFG.eventDate, 384, 744, 608);
+      cvCtx.fillStyle = CFG.isDarkScene ? 'rgba(248,250,252,0.85)' : 'rgba(35,28,32,0.78)';
+      cvCtx.font = '600 32px "Fraunces", Georgia, serif';
+      cvCtx.fillText('Dành tặng ' + CFG.recipientName, 384, 804, 608);
+
+      // 2. Right Wish Sheet Canvas (768x1024)
+      const cardCanvas = document.createElement('canvas');
+      cardCanvas.width = 768; cardCanvas.height = 1024;
+      const cctx = cardCanvas.getContext('2d');
+      const paperGrad = cctx.createLinearGradient(0, 0, 768, 1024);
+      if (CFG.isDarkScene) {
+        paperGrad.addColorStop(0, '#121522'); paperGrad.addColorStop(1, '#1A1F30');
+      } else if (CFG.trend === 'matcha') {
+        paperGrad.addColorStop(0, '#FCFBF8'); paperGrad.addColorStop(1, '#F0F5EC');
+      } else {
+        paperGrad.addColorStop(0, '#FFFDFC'); paperGrad.addColorStop(1, '#F9EDF2');
+      }
+      cctx.fillStyle = paperGrad; cctx.fillRect(0, 0, 768, 1024);
+      for (let i = 0; i < 2000; i++) {
+        cctx.fillStyle = CFG.isDarkScene ? 'rgba(255,255,255,0.025)' : 'rgba(60,40,30,0.024)';
+        cctx.fillRect(Math.random() * 768, Math.random() * 1024, 1.4, 1.4);
+      }
+      cctx.strokeStyle = CFG.isDarkScene ? 'rgba(255,255,255,0.16)' : 'rgba(20,16,18,0.09)';
+      cctx.lineWidth = 1.5; cctx.strokeRect(32, 32, 704, 960);
+      cctx.strokeStyle = CFG.ribbonHex; cctx.lineWidth = 2; cctx.strokeRect(48, 48, 672, 928);
+      drawCornerExp(cctx, 56, 56, 1, 1, CFG.ribbonHex);
+      drawCornerExp(cctx, 712, 56, -1, 1, CFG.ribbonHex);
+      drawCornerExp(cctx, 56, 968, 1, -1, CFG.ribbonHex);
+      drawCornerExp(cctx, 712, 968, -1, -1, CFG.ribbonHex);
+
+      cctx.textAlign = 'center'; cctx.fillStyle = CFG.ribbonHex;
+      cctx.font = 'italic 600 22px "Fraunces", Georgia, serif';
+      cctx.fillText(CFG.greetingTitle + '  ·  ' + CFG.eventDate, 384, 146, 600);
+      cctx.fillStyle = CFG.isDarkScene ? 'rgba(248,250,252,0.58)' : 'rgba(40,34,38,0.56)';
+      cctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+      cctx.fillText('Thân gửi', 384, 206);
+      cctx.fillStyle = CFG.isDarkScene ? '#F8FAFC' : '#1E1B1E';
+      cctx.font = '700 66px "Fraunces", Georgia, serif';
+      cctx.fillText(CFG.recipientName, 384, 282, 620);
+
+      cctx.strokeStyle = CFG.isDarkScene ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.12)';
+      cctx.lineWidth = 1.5;
+      cctx.beginPath(); cctx.moveTo(234, 330); cctx.lineTo(364, 330); cctx.moveTo(404, 330); cctx.lineTo(534, 330); cctx.stroke();
+      cctx.fillStyle = CFG.ribbonHex;
+      cctx.beginPath(); cctx.moveTo(384, 324); cctx.lineTo(390, 330); cctx.lineTo(384, 336); cctx.lineTo(378, 330); cctx.closePath(); cctx.fill();
+
+      cctx.fillStyle = CFG.isDarkScene ? '#CBD5E1' : '#3F3A40';
+      cctx.font = '500 27px "Plus Jakarta Sans", sans-serif';
+      const words = CFG.wishText.split(/\s+/).filter(Boolean);
+      let line = '', lines = [];
+      for (const w of words) {
+        const test = line ? line + ' ' + w : w;
+        if (cctx.measureText(test).width > 598 && line) { lines.push(line); line = w; }
+        else line = test;
+      }
+      if (line) lines.push(line);
+      lines.slice(0, 6).forEach((ln, idx) => cctx.fillText(ln, 384, 468 + idx * 46));
+
+      // 3D-shaded Wax Seal on bottom right
+      cctx.save(); cctx.translate(620, 866);
+      const sGrad = cctx.createRadialGradient(-12, -14, 6, 0, 0, 52);
+      sGrad.addColorStop(0, '#ffffff44'); sGrad.addColorStop(0.28, CFG.ribbonHex); sGrad.addColorStop(1, CFG.ribbonHex);
+      cctx.fillStyle = CFG.ribbonHex;
+      cctx.beginPath();
+      for (let i = 0; i <= 56; i++) {
+        const a = (i / 56) * Math.PI * 2;
+        const rr = 50 + Math.sin(a * 14) * 3.4;
+        if (i === 0) cctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+        else cctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+      }
+      cctx.closePath(); cctx.fill(); cctx.fillStyle = sGrad; cctx.fill();
+      cctx.strokeStyle = 'rgba(255,255,255,0.65)'; cctx.lineWidth = 2;
+      cctx.beginPath(); cctx.arc(0, 0, 38, 0, Math.PI * 2); cctx.stroke();
+      cctx.fillStyle = '#FFFFFF'; cctx.font = '700 32px "Fraunces", Georgia, serif';
+      cctx.textBaseline = 'middle'; cctx.fillText(CFG.ageText, 0, 2);
+      cctx.restore(); cctx.textBaseline = 'alphabetic';
+
+      cctx.textAlign = 'left';
+      cctx.fillStyle = CFG.isDarkScene ? 'rgba(255,255,255,0.48)' : 'rgba(0,0,0,0.45)';
+      cctx.font = '500 18px "Plus Jakarta Sans", sans-serif';
+      cctx.fillText('Trân trọng gửi tặng', 92, 828);
+      cctx.fillStyle = CFG.ribbonHex;
+      cctx.font = 'italic 600 30px "Fraunces", Georgia, serif';
+      cctx.fillText(CFG.senderName || 'Người thương mến', 92, 868, 458);
+      cctx.fillStyle = CFG.isDarkScene ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.42)';
+      cctx.font = '500 17px "Plus Jakarta Sans", sans-serif';
+      cctx.fillText('Nhấp vào thiệp để mở', 92, 926);
+
+      const covTex = new THREE.CanvasTexture(covCanvas); covTex.colorSpace = THREE.SRGBColorSpace;
+      const cardTex = new THREE.CanvasTexture(cardCanvas); cardTex.colorSpace = THREE.SRGBColorSpace;
+
+      const wingW = 0.62, wingH = 0.84, openAng = 0.28;
+      const bifold = new THREE.Group();
+      bifold.position.set(0, 0.028, -0.02);
+      const paperMat = new THREE.MeshStandardMaterial({ color: CFG.isDarkScene ? '#161822' : '#FCF7F0', roughness: 0.72, metalness: 0.04 });
+      const spine = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, wingH + 0.01, 10), new THREE.MeshStandardMaterial({ color: CFG.ribbonHex, metalness: 0.78, roughness: 0.24 }));
+      spine.position.set(0, wingH / 2, 0); bifold.add(spine);
+
+      const lPiv = new THREE.Group(); lPiv.rotation.y = openAng;
+      const lLeaf = new THREE.Mesh(new THREE.BoxGeometry(wingW, wingH, 0.012), paperMat);
+      lLeaf.position.set(-wingW / 2, wingH / 2, 0); lLeaf.castShadow = true; lPiv.add(lLeaf);
+      const lFace = new THREE.Mesh(new THREE.PlaneGeometry(wingW - 0.012, wingH - 0.012), new THREE.MeshStandardMaterial({ map: covTex, roughness: 0.44 }));
+      lFace.position.set(-wingW / 2, wingH / 2, 0.0072); lPiv.add(lFace); bifold.add(lPiv);
+
+      const rPiv = new THREE.Group(); rPiv.rotation.y = -openAng;
+      const rLeaf = new THREE.Mesh(new THREE.BoxGeometry(wingW, wingH, 0.012), paperMat);
+      rLeaf.position.set(wingW / 2, wingH / 2, 0); rLeaf.castShadow = true; rPiv.add(rLeaf);
+      const rFace = new THREE.Mesh(new THREE.PlaneGeometry(wingW - 0.012, wingH - 0.012), new THREE.MeshStandardMaterial({ map: cardTex, roughness: 0.44 }));
+      rFace.position.set(wingW / 2, wingH / 2, 0.0072); rPiv.add(rFace); bifold.add(rPiv);
+
+      cardHit = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.92, 0.34), new THREE.MeshBasicMaterial({ visible: false }));
+      cardHit.position.set(0, wingH / 2, 0.06); cardHit.layers.set(1); cardHit.userData.isCard = true;
+      bifold.add(cardHit);
+      cardGroup.add(bifold);
+
+      const envGroup = new THREE.Group();
+      envGroup.position.set(-0.06, 0.012, 0.38); envGroup.rotation.y = 0.14;
+      const envBody = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.018, 0.48), new THREE.MeshStandardMaterial({ color: CFG.isDarkScene ? '#1D2133' : '#F4EAE1', roughness: 0.68 }));
+      envBody.castShadow = true; envGroup.add(envBody);
+      const flShape = new THREE.Shape(); flShape.moveTo(-0.4, 0.22); flShape.lineTo(0.4, 0.22); flShape.lineTo(0, -0.04); flShape.closePath();
+      const flGeo = new THREE.ExtrudeGeometry(flShape, { depth: 0.005, bevelEnabled: false }); flGeo.rotateX(-Math.PI / 2);
+      const flMesh = new THREE.Mesh(flGeo, new THREE.MeshStandardMaterial({ color: CFG.isDarkScene ? '#252A40' : '#EFE1D6', roughness: 0.64 }));
+      flMesh.position.set(0, 0.009, 0); envGroup.add(flMesh);
+      const wSeal = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.058, 0.016, 18), new THREE.MeshPhysicalMaterial({ color: CFG.ribbonHex, roughness: 0.26, metalness: 0.3, clearcoat: 0.68 }));
+      wSeal.position.set(0, 0.016, 0.02); wSeal.castShadow = true; envGroup.add(wSeal);
+      cardGroup.add(envGroup);
+      scene.add(cardGroup);
+    }
+
+    // Optional Gift Boxes with Contact Shadows + Ribbon Bows
+    if (CFG.showGifts) {
+      const specs = [
+        { x: -1.95, z: 0.72, w: 0.66, h: 0.52, d: 0.66, ry: 0.38, bc: CFG.dripHex, rc: CFG.accentHex },
+        { x: -1.48, z: 1.32, w: 0.46, h: 0.36, d: 0.46, ry: -0.24, bc: CFG.pedestalHex, rc: CFG.ribbonHex },
+      ];
+      specs.forEach((sp) => {
+        const bg = new THREE.Group();
+        bg.position.set(sp.x, 0, sp.z); bg.rotation.y = sp.ry;
+        const gsh = new THREE.Mesh(
+          new THREE.PlaneGeometry(sp.w * 2.1, sp.d * 2.1),
+          new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.38 })
+        );
+        gsh.rotation.x = -Math.PI / 2; gsh.position.y = 0.004; bg.add(gsh);
+
+        const bMat = new THREE.MeshPhysicalMaterial({
+          color: sp.bc,
+          roughness: CFG.trend === 'y2k' ? 0.18 : 0.45,
+          metalness: CFG.trend === 'y2k' ? 0.65 : 0.05,
+          clearcoat: CFG.trend === 'y2k' ? 0.8 : 0.12
+        });
+        const rMat = new THREE.MeshStandardMaterial({
+          color: sp.rc, roughness: 0.25,
+          metalness: CFG.trend === 'midnight' || CFG.trend === 'y2k' ? 0.75 : 0.2
+        });
+        const body = new THREE.Mesh(new THREE.BoxGeometry(sp.w, sp.h * 0.84, sp.d), bMat);
+        body.position.y = sp.h * 0.42; body.castShadow = true; body.receiveShadow = true; bg.add(body);
+        const lid = new THREE.Mesh(new THREE.BoxGeometry(sp.w * 1.06, sp.h * 0.22, sp.d * 1.06), bMat);
+        lid.position.y = sp.h * 0.84 + sp.h * 0.075; lid.castShadow = true; bg.add(lid);
+        const b1 = new THREE.Mesh(new THREE.BoxGeometry(sp.w * 1.08, sp.h * 0.97, sp.d * 0.14), rMat);
+        b1.position.y = sp.h * 0.485; bg.add(b1);
+        const b2 = new THREE.Mesh(new THREE.BoxGeometry(sp.w * 0.14, sp.h * 0.97, sp.d * 1.08), rMat);
+        b2.position.y = sp.h * 0.485; bg.add(b2);
+        const bow = createBow(sp.rc, sp.w * 1.15, 0.25, 0.28);
+        bow.position.y = sp.h * 0.96 + 0.04;
+        bow.rotation.x = -Math.PI / 2;
+        bg.add(bow);
+        scene.add(bg);
+      });
+    }
+
+    // Diagonal Stripe Texture for Striped Candles
+    const stripeCanvas = document.createElement('canvas');
+    stripeCanvas.width = 256; stripeCanvas.height = 256;
+    const stCtx = stripeCanvas.getContext('2d');
+    stCtx.fillStyle = CFG.candleHex;
+    stCtx.fillRect(0, 0, 256, 256);
+    stCtx.strokeStyle = CFG.ribbonHex;
+    stCtx.lineWidth = 28;
+    for (let i = -256; i < 512; i += 64) {
+      stCtx.beginPath(); stCtx.moveTo(i, 0); stCtx.lineTo(i + 256, 256); stCtx.stroke();
+    }
+    const stripeTex = new THREE.CanvasTexture(stripeCanvas);
+    stripeTex.colorSpace = THREE.SRGBColorSpace;
+    stripeTex.wrapS = THREE.RepeatWrapping;
+    stripeTex.wrapT = THREE.RepeatWrapping;
+
+    // Multi-ring Candles up to age
+    function candlePositions(count, rTop) {
+      const out = [];
+      if (count <= 8) {
+        const arcR = Math.min(rTop * 0.64, 0.56);
+        for (let i = 0; i < count; i++) {
+          const a = count === 1 ? Math.PI / 2 : THREE.MathUtils.lerp(Math.PI * 0.12, Math.PI * 0.88, i / (count - 1));
+          out.push({ x: Math.cos(a) * arcR, z: Math.sin(a) * arcR * 0.9 + 0.08, scale: 1 });
+        }
+        return out;
+      }
+      const sc = count <= 18 ? 0.82 : count <= 35 ? 0.68 : 0.54;
+      const rings = count <= 20 ? 2 : count <= 45 ? 3 : 4;
+      let rem = count;
+      for (let ri = 0; ri < rings; ri++) {
+        const t = rings === 1 ? 0.5 : ri / (rings - 1);
+        const r = THREE.MathUtils.lerp(rTop * 0.78, rTop * 0.42, t);
+        const share = ri === rings - 1 ? rem : Math.max(4, Math.round((rem / (rings - ri)) * 1.15));
+        const n = Math.min(rem, share); rem -= n;
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2 + ri * 0.35;
+          out.push({ x: Math.cos(a) * r, z: Math.sin(a) * r, scale: sc });
+        }
+      }
+      return out;
+    }
+
+    const candles = [];
+    const posList = candlePositions(CFG.candleCount, topR);
+    const sc0 = posList[0]?.scale ?? 1;
+    const flameOuterGeo = new THREE.SphereGeometry(0.036, 12, 12);
+    flameOuterGeo.scale(0.65, 1.85, 0.65); flameOuterGeo.translate(0, 0.045, 0);
+    const flameInnerGeo = new THREE.SphereGeometry(0.02, 10, 10);
+    flameInnerGeo.scale(0.6, 1.65, 0.6); flameInnerGeo.translate(0, 0.032, 0);
+    const flameOuterMat = new THREE.MeshBasicMaterial({ color: CFG.flameOuterHex, transparent: true, opacity: 0.92 });
+    const flameInnerMat = new THREE.MeshBasicMaterial({ color: '#FFF6D1' });
+    const candleStickMat = CFG.candleColorMode === 'metallic'
+      ? new THREE.MeshPhysicalMaterial({ color: CFG.ribbonHex, metalness: 0.88, roughness: 0.16, clearcoat: 0.7 })
+      : CFG.candleColorMode === 'pastel'
+        ? new THREE.MeshStandardMaterial({ color: CFG.ribbonHex, roughness: 0.35, metalness: 0.04 })
+        : new THREE.MeshStandardMaterial({ map: stripeTex, roughness: 0.32, metalness: 0.05 });
+    const stickGeo = new THREE.CylinderGeometry(0.026 * sc0, 0.028 * sc0, 0.34, 12);
+    const cupGeo = new THREE.CylinderGeometry(0.038 * sc0, 0.03 * sc0, 0.032, 12);
+    const wickGeo = new THREE.CylinderGeometry(0.004 * sc0, 0.004 * sc0, 0.038, 6);
+    const hitGeo = new THREE.CylinderGeometry(0.095 * sc0, 0.095 * sc0, 0.58, 8);
+    const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+    const wickMat = new THREE.MeshBasicMaterial({ color: '#1F1B18' });
+
+    posList.forEach((p, i) => {
+      const hs = 0.92 + (i % 3) * 0.08;
+      const ch = 0.34 * hs;
+      const cg = new THREE.Group();
+      cg.position.set(p.x, topCakeY, p.z);
+      const cup = new THREE.Mesh(cupGeo, stemMat);
+      cup.position.y = 0.016; cg.add(cup);
+      const stick = new THREE.Mesh(stickGeo, candleStickMat);
+      stick.scale.y = hs; stick.position.y = 0.032 + ch / 2; cg.add(stick);
+      const wick = new THREE.Mesh(wickGeo, wickMat);
+      wick.position.y = 0.032 + ch + 0.016; cg.add(wick);
+      const fOut = new THREE.Mesh(flameOuterGeo, flameOuterMat);
+      fOut.position.y = 0.032 + ch + 0.03; fOut.scale.setScalar(p.scale); cg.add(fOut);
+      const fIn = new THREE.Mesh(flameInnerGeo, flameInnerMat);
+      fIn.position.y = 0.032 + ch + 0.03; fIn.scale.setScalar(p.scale); cg.add(fIn);
+      const hit = new THREE.Mesh(hitGeo, hitMat);
+      hit.position.y = 0.28; hit.layers.set(1); hit.userData.idx = i; cg.add(hit);
+      scene.add(cg);
+      candles.push({
+        fOut, fIn, hit, lit: true, scale: 1, baseScale: p.scale,
+        wx: p.x, wy: topCakeY + 0.032 + ch + 0.04, wz: p.z
+      });
+    });
+
+    const candleLight = new THREE.PointLight(CFG.flameLightHex, 1.9, 6.5, 1.6);
+    candleLight.position.set(0, topCakeY + 0.62, 0.15);
+    scene.add(candleLight);
+
+    // Smoke Puff InstancedMesh
+    const smokeCount = 28;
+    const smokeMesh = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.048, 8, 8),
+      new THREE.MeshBasicMaterial({ color: '#e2e8f0', transparent: true, opacity: 0.35, depthWrite: false }),
+      smokeCount
+    );
+    smokeMesh.frustumCulled = false;
+    const smokeP = [];
+    for (let i = 0; i < smokeCount; i++) {
+      dummy.scale.setScalar(0); dummy.updateMatrix();
+      smokeMesh.setMatrixAt(i, dummy.matrix);
+      smokeP.push({ pos: new THREE.Vector3(), vel: new THREE.Vector3(), age: 0, maxAge: 1.5, active: false });
+    }
+    smokeMesh.instanceMatrix.needsUpdate = true;
+    scene.add(smokeMesh);
+
+    function spawnSmoke(x, y, z) {
+      let spawned = 0;
+      for (let i = 0; i < smokeCount && spawned < 3; i++) {
+        const s = smokeP[i];
+        if (!s.active) {
+          s.active = true; s.age = 0; s.maxAge = 1.1 + Math.random() * 0.7;
+          s.pos.set(x + (Math.random() - 0.5) * 0.04, y, z + (Math.random() - 0.5) * 0.04);
+          s.vel.set((Math.random() - 0.5) * 0.16, 0.45 + Math.random() * 0.3, (Math.random() - 0.5) * 0.16);
+          spawned++;
+        }
+      }
+    }
+
+    // Confetti InstancedMesh
+    const confCount = 150;
+    const confMesh = new THREE.InstancedMesh(
+      new THREE.PlaneGeometry(0.085, 0.048),
+      new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.28, metalness: 0.65, side: THREE.DoubleSide }),
+      confCount
+    );
+    confMesh.frustumCulled = false;
+    const confP = [];
+    for (let i = 0; i < confCount; i++) {
+      dummy.scale.setScalar(0); dummy.updateMatrix();
+      confMesh.setMatrixAt(i, dummy.matrix);
+      confMesh.setColorAt(i, col.set(CFG.confettiPalette[i % CFG.confettiPalette.length]));
+      confP.push({ pos: new THREE.Vector3(), vel: new THREE.Vector3(), rot: new THREE.Euler(), rvel: new THREE.Vector3(), scale: 0, active: false });
+    }
+    confMesh.instanceMatrix.needsUpdate = true;
+    if (confMesh.instanceColor) confMesh.instanceColor.needsUpdate = true;
+    scene.add(confMesh);
+
+    function burstConfetti() {
+      for (let i = 0; i < confCount; i++) {
+        const p = confP[i];
+        p.active = true;
+        const a = Math.random() * Math.PI * 2;
+        const sp = 1.4 + Math.random() * 2.8;
+        p.pos.set((Math.random() - 0.5) * 0.4, topCakeY + 0.85, (Math.random() - 0.5) * 0.4);
+        p.vel.set(Math.cos(a) * sp, 2.6 + Math.random() * 3.4, Math.sin(a) * sp);
+        p.rot.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+        p.rvel.set((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10);
+        p.scale = 0.8 + Math.random() * 0.7;
+      }
+    }
+
+    function setCamera(mode) {
+      if (mode === 'hero') {
+        desiredCamPos.set(0, 2.55, 5.4);
+        desiredLookAt.set(0, 1.35, 0);
+        controls.autoRotate = !isSoftwareGl && CFG.autoRotate !== false;
+      } else if (mode === 'close') {
+        desiredCamPos.set(0, topCakeY + 0.58, 2.85);
+        desiredLookAt.set(0, topCakeY - 0.12, 0);
+        controls.autoRotate = false;
+      } else if (mode === 'card') {
+        desiredCamPos.set(1.25, 1.15, 3.05);
+        desiredLookAt.set(1.88, 0.52, 0.88);
+        controls.autoRotate = false;
+      }
+      camAnim = true;
+    }
+
+    let wishTimer = null;
+    function scheduleCardReveal() {
+      if (wishTimer) clearTimeout(wishTimer);
+      wishTimer = setTimeout(() => {
+        wishTimer = null;
+        cardModal.classList.add('open');
+      }, 1000);
+    }
+
+    function syncBlowButton() {
+      const anyLit = candles.some((c) => c.lit);
+      const label = anyLit ? 'Thổi nến' : 'Thắp nến';
+      btnBlow.title = label;
+      btnBlow.setAttribute('aria-label', label);
+      if (blowLabel) blowLabel.textContent = label;
+      iconBlowSvg.innerHTML = anyLit
+        ? '<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>'
+        : '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>';
+    }
+
+    function blowAll(centerFirst = true) {
+      if (centerFirst) setCamera('close');
+      let any = false;
+      candles.forEach((c) => {
+        if (c.lit) {
+          c.lit = false;
+          any = true;
+          spawnSmoke(c.wx, c.wy, c.wz);
+        }
+      });
+      if (any) {
+        playWhoosh();
+        if (CFG.autoConfettiOnBlow) {
+          burstConfetti();
+          playPop();
+        }
+        syncBlowButton();
+        scheduleCardReveal();
+      }
+    }
+
+    function relightAll() {
+      if (wishTimer) { clearTimeout(wishTimer); wishTimer = null; }
+      candles.forEach((c) => { c.lit = true; });
+      controls.autoRotate = !isSoftwareGl && CFG.autoRotate !== false;
+      syncBlowButton();
+    }
+
+    btnBlow.addEventListener('click', () => {
+      if (candles.some((c) => c.lit)) {
+        moreDrawer.classList.remove('open');
+        btnMore.classList.remove('active');
+        btnMore.setAttribute('aria-expanded', 'false');
+        blowAll(true);
+      } else {
+        relightAll();
+      }
+    });
+    btnConfetti.addEventListener('click', () => { playPop(); burstConfetti(); });
+    btnCardConfetti.addEventListener('click', () => { playPop(); burstConfetti(); });
+    btnCardRelight.addEventListener('click', () => {
+      cardModal.classList.remove('open');
+      relightAll();
+    });
+    document.getElementById('cam-hero').addEventListener('click', () => setCamera('hero'));
+    document.getElementById('cam-close').addEventListener('click', () => setCamera('close'));
+    document.getElementById('cam-card').addEventListener('click', () => setCamera('card'));
+
+    const raycaster = new THREE.Raycaster();
+    raycaster.layers.set(1);
+    const ptr = new THREE.Vector2();
+    const interactiveObjs = [...candles.map((c) => c.hit), cakeHit];
+    if (cardHit) interactiveObjs.push(cardHit);
+    let downX = 0, downY = 0, lastMove = 0;
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      downX = e.clientX; downY = e.clientY;
+      if (moreDrawer.classList.contains('open')) {
+        moreDrawer.classList.remove('open');
+        btnMore.classList.remove('active');
+        btnMore.setAttribute('aria-expanded', 'false');
+      }
+    });
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if ((e.clientX - downX) ** 2 + (e.clientY - downY) ** 2 > 36) return;
+      const r = renderer.domElement.getBoundingClientRect();
+      ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+      raycaster.setFromCamera(ptr, camera);
+      const hits = raycaster.intersectObjects(interactiveObjs, false);
+      if (hits.length > 0) {
+        const hitObj = hits[0].object;
+        if (hitObj.userData.isCard) {
+          cardModal.classList.add('open');
+          return;
+        }
+        if (hitObj.userData.isCake) {
+          setCamera('close');
+          if (candles.some((c) => c.lit)) blowAll(false);
+          else relightAll();
+          return;
+        }
+        const c = candles[hitObj.userData.idx];
+        if (c) {
+          const wasLit = c.lit;
+          c.lit = !c.lit;
+          if (!c.lit) spawnSmoke(c.wx, c.wy, c.wz);
+          syncBlowButton();
+          if (wasLit && candles.every((cd) => !cd.lit)) {
+            if (CFG.autoConfettiOnBlow) { burstConfetti(); playPop(); }
+            scheduleCardReveal();
+          }
+        }
+      }
+    });
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      const now = performance.now();
+      if (now - lastMove < 65) return;
+      lastMove = now;
+      const r = renderer.domElement.getBoundingClientRect();
+      ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+      raycaster.setFromCamera(ptr, camera);
+      const hits = raycaster.intersectObjects(interactiveObjs, false);
+      renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+    });
+
+    let micStream = null, micCtx = null, micAnalyser = null, micData = null, micActive = false, blowAcc = 0, blowIntensity = 0, cooldown = 0, lastMicTime = 0;
+    function stopMic() {
+      micActive = false; blowIntensity = 0; blowAcc = 0;
+      if (micStream) { micStream.getTracks().forEach((t) => t.stop()); micStream = null; }
+      if (micCtx) { micCtx.close().catch(() => {}); micCtx = null; }
+      micBar.classList.remove('visible');
+      btnMic.classList.remove('active');
+    }
+
+    btnMic.addEventListener('click', async () => {
+      if (micActive) { stopMic(); return; }
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        micCtx = new Ctx();
+        if (micCtx.state === 'suspended') await micCtx.resume();
+        const src = micCtx.createMediaStreamSource(micStream);
+        micAnalyser = micCtx.createAnalyser();
+        micAnalyser.fftSize = 1024;
+        micAnalyser.smoothingTimeConstant = 0.45;
+        src.connect(micAnalyser);
+        micData = new Uint8Array(micAnalyser.frequencyBinCount);
+        micActive = true; blowAcc = 0; lastMicTime = performance.now();
+        micBar.classList.add('visible');
+        micLabel.textContent = 'Thổi nhẹ vào micro để tắt nến';
+        btnMic.classList.add('active');
+      } catch {
+        micBar.classList.add('visible');
+        micLabel.textContent = 'Không thể truy cập micro trên trình duyệt này.';
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function tick() {
+      const dt = Math.min(clock.getDelta(), 0.08);
+      const elapsed = clock.getElapsedTime();
+
+      if (micActive && micAnalyser && micData) {
+        const now = performance.now();
+        const mdt = Math.min((now - lastMicTime) / 1000, 0.1);
+        lastMicTime = now;
+        micAnalyser.getByteFrequencyData(micData);
+        let low = 0, full = 0;
+        const lowBins = Math.min(24, micData.length);
+        for (let i = 1; i < lowBins; i++) low += micData[i];
+        for (let i = 1; i < micData.length; i++) full += micData[i];
+        const score = ((low / Math.max(1, lowBins - 1)) * 0.72 + (full / Math.max(1, micData.length - 1)) * 0.28) / 255;
+        blowIntensity = Math.min(1, Math.max(0, (score - 0.12) / 0.36));
+        if (now > cooldown) {
+          if (blowIntensity > 0.34) blowAcc = Math.min(1, blowAcc + mdt * (1.4 + blowIntensity * 2.4));
+          else blowAcc = Math.max(0, blowAcc - mdt * 1.9);
+          micFill.style.transform = 'scaleX(' + Math.max(0.02, blowAcc) + ')';
+          if (blowAcc >= 1) { blowAcc = 0; cooldown = now + 1500; blowAll(true); }
+        }
+      }
+
+      if (camAnim) {
+        camera.position.x = THREE.MathUtils.damp(camera.position.x, desiredCamPos.x, 5.5, dt);
+        camera.position.y = THREE.MathUtils.damp(camera.position.y, desiredCamPos.y, 5.5, dt);
+        camera.position.z = THREE.MathUtils.damp(camera.position.z, desiredCamPos.z, 5.5, dt);
+        controls.target.x = THREE.MathUtils.damp(controls.target.x, desiredLookAt.x, 5.5, dt);
+        controls.target.y = THREE.MathUtils.damp(controls.target.y, desiredLookAt.y, 5.5, dt);
+        controls.target.z = THREE.MathUtils.damp(controls.target.z, desiredLookAt.z, 5.5, dt);
+        if (camera.position.distanceTo(desiredCamPos) < 0.025 && controls.target.distanceTo(desiredLookAt) < 0.025) {
+          camAnim = false;
+        }
+      }
+
+      controls.update();
+
+      let lit = 0;
+      candles.forEach((c, i) => {
+        c.scale = THREE.MathUtils.damp(c.scale, c.lit ? 1 : 0, 12, dt);
+        if (c.lit) lit++;
+        const vis = c.scale > 0.02;
+        c.fOut.visible = vis; c.fIn.visible = vis;
+        if (vis) {
+          const s = c.scale * c.baseScale;
+          const fl = 1 + Math.sin(elapsed * (11.5 + blowIntensity * 16) + i * 2) * (0.08 + blowIntensity * 0.22);
+          const sw = Math.sin(elapsed * (6.2 + blowIntensity * 18) + i) * (0.08 + blowIntensity * 0.35) + blowIntensity * 0.42;
+          const sq = 1 - blowIntensity * 0.25;
+          c.fOut.scale.set(s, s * fl * sq, s);
+          c.fIn.scale.set(s, s * fl * sq, s);
+          c.fOut.rotation.z = sw; c.fIn.rotation.z = sw * 0.75;
+        }
+      });
+      candleLight.intensity = THREE.MathUtils.damp(candleLight.intensity, lit > 0 ? 1.8 : 0, 10, dt);
+
+      let confDirty = false;
+      for (let i = 0; i < confCount; i++) {
+        const p = confP[i];
+        if (!p.active) continue;
+        confDirty = true;
+        p.vel.y -= 5.4 * dt;
+        p.pos.addScaledVector(p.vel, dt);
+        p.rot.x += p.rvel.x * dt; p.rot.y += p.rvel.y * dt;
+        if (p.pos.y <= 0.02) {
+          p.pos.y = 0.02; p.vel.set(0,0,0); p.rvel.set(0,0,0);
+          p.scale = Math.max(0, p.scale - dt * 0.35);
+          if (p.scale <= 0.02) p.active = false;
+        }
+        dummy.position.copy(p.pos); dummy.rotation.copy(p.rot);
+        dummy.scale.setScalar(p.active ? p.scale : 0); dummy.updateMatrix();
+        confMesh.setMatrixAt(i, dummy.matrix);
+      }
+      if (confDirty) confMesh.instanceMatrix.needsUpdate = true;
+
+      let smokeDirty = false;
+      for (let i = 0; i < smokeCount; i++) {
+        const s = smokeP[i];
+        if (!s.active) continue;
+        smokeDirty = true;
+        s.age += dt;
+        if (s.age >= s.maxAge) {
+          s.active = false;
+          dummy.scale.setScalar(0); dummy.updateMatrix();
+          smokeMesh.setMatrixAt(i, dummy.matrix);
+          continue;
+        }
+        const t = s.age / s.maxAge;
+        s.pos.addScaledVector(s.vel, dt);
+        s.pos.x += Math.sin(elapsed * 3 + i) * 0.12 * dt;
+        dummy.position.copy(s.pos); dummy.rotation.set(0, 0, 0);
+        dummy.scale.setScalar(Math.sin(t * Math.PI) * (0.7 + t * 1.4));
+        dummy.updateMatrix();
+        smokeMesh.setMatrixAt(i, dummy.matrix);
+      }
+      if (smokeDirty) smokeMesh.instanceMatrix.needsUpdate = true;
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(tick);
+    }
+    tick();
+  </script>
+</body>
+</html>

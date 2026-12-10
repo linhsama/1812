@@ -6,7 +6,7 @@
   <title>Chúc Mừng Sinh Nhật Chúc Ngọc</title>
   <meta name="description" content="Hi emm,
 Chúc em sinh nhật vui vẻ,
-Yêu emm," />
+Yêu emm &lt;3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
@@ -25,14 +25,19 @@ Yêu emm," />
       -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
+    input, textarea, select {
+      user-select: text;
+      -webkit-user-select: text;
+    }
     #canvas-root {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
+      touch-action: none;
     }
 
-    /* Single Floating Trigger Icon */
+    /* Single Floating Trigger Icon (auto-hides in Clean Capture Mode) */
     .icon-dock {
       position: fixed;
       right: max(16px, env(safe-area-inset-right));
@@ -45,6 +50,12 @@ Yêu emm," />
       border: 1px solid rgba(24, 24, 27, 0.12);
       background: rgba(255, 253, 250, 0.96);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+      transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .icon-dock.hidden-clean {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px) scale(0.92);
     }
     .icon-btn {
       width: 40px;
@@ -65,7 +76,7 @@ Yêu emm," />
       color: #ffffff;
     }
 
-    /* Mic Level Floating Indicator */
+    /* Optional Mic Meter Popover (Hidden by default in Clean Capture Mode) */
     .mic-popover {
       position: fixed;
       left: 50%;
@@ -103,24 +114,198 @@ Yêu emm," />
       transition: transform 0.06s linear;
     }
 
-    /* Show More Popover Drawer */
+    /* Pre-Start Permission & Clean Entry Overlay */
+    .prestart-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: rgba(8, 10, 16, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .prestart-overlay.open { display: flex; }
+    .prestart-card {
+      width: min(416px, 100%);
+      max-height: calc(100dvh - 28px);
+      overflow-y: auto;
+      margin: auto;
+      background: rgba(255, 253, 250, 0.96);
+      border: 1px solid rgba(24, 24, 27, 0.12);
+      border-radius: 20px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.36);
+      padding: 22px 20px;
+      color: #0F172A;
+      animation: cardReveal 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .prestart-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 4px;
+    }
+    .prestart-sub {
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.5;
+      margin: 0 0 16px;
+    }
+    .prestart-list {
+      border-top: 1px solid rgba(24, 24, 27, 0.12);
+      margin-bottom: 16px;
+    }
+    .prestart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(24, 24, 27, 0.12);
+    }
+    .prestart-row-col {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .prestart-label {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .prestart-meta {
+      font-size: 11.5px;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .prestart-meta.ok { color: #BE4B6B; font-weight: 600; }
+    .prestart-meta.err { color: #f43f5e; font-weight: 500; }
+    .prestart-footer {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 8px;
+    }
+
+    /* Pro Studio Settings Popover */
     .more-drawer {
       position: fixed;
       right: max(16px, env(safe-area-inset-right));
-      bottom: calc(74px + env(safe-area-inset-bottom));
-      z-index: 26;
-      width: min(336px, calc(100vw - 24px));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 36;
+      width: min(384px, calc(100vw - 24px));
+      max-height: min(82dvh, 620px);
       background: rgba(255, 253, 250, 0.96);
       border: 1px solid rgba(24, 24, 27, 0.12);
-      border-radius: 16px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.24);
-      padding: 12px;
+      border-radius: 18px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.34);
       display: none;
+      flex-direction: column;
+      overflow: hidden;
+      color: #0F172A;
+    }
+    .more-drawer.open { display: flex; }
+    .drawer-handle {
+      display: none;
+      justify-content: center;
+      padding: 10px 0 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .drawer-handle span {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.18);
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(24, 24, 27, 0.12);
+      flex-shrink: 0;
+    }
+    .drawer-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .drawer-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 3px;
+      margin: 10px 14px 0;
+      padding: 3px;
+      border-radius: 10px;
+      background: rgba(15,23,42,0.05);
+      flex-shrink: 0;
+    }
+    .seg-tab {
+      border: 0;
+      background: transparent;
+      color: #475569;
+      border-radius: 8px;
+      padding: 7px 4px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .seg-tab.active {
+      background: #ffffff;
+      color: #0F172A;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+    .drawer-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 12px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tab-panel.active { display: flex; }
+    .sec-group {
+      display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .more-drawer.open { display: flex; }
-    .drawer-row {
+    .sec-group + .sec-group {
+      padding-top: 12px;
+      border-top: 1px solid rgba(24, 24, 27, 0.12);
+    }
+    .sec-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+    }
+    .drawer-row-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .drawer-row-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
@@ -130,13 +315,145 @@ Yêu emm," />
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
     }
+    .ctrl-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .ctrl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .ctrl-val {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: #0F172A;
+    }
+    .range-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 24px;
+      margin: 0;
+      background: transparent;
+      accent-color: #BE4B6B;
+      cursor: pointer;
+    }
+    .range-input::-webkit-slider-runnable-track {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.14);
+    }
+    .range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      margin-top: -6.5px;
+      border-radius: 999px;
+      background: #BE4B6B;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+    }
+    .range-input::-moz-range-track {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.14);
+    }
+    .range-input::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #BE4B6B;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+    }
+    .toggle-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(24, 24, 27, 0.12);
+      background: rgba(15,23,42,0.05);
+      color: #0F172A;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+    }
+    .switch-track {
+      width: 34px;
+      height: 20px;
+      border-radius: 999px;
+      padding: 2px;
+      background: rgba(15,23,42,0.18);
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease;
+    }
+    .switch-track.on {
+      background: #BE4B6B;
+    }
+    .switch-knob {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+      transform: translateX(0);
+      transition: transform 0.16s ease;
+    }
+    .switch-track.on .switch-knob {
+      transform: translateX(14px);
+    }
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .swatch-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid rgba(24, 24, 27, 0.12);
+      cursor: pointer;
+      padding: 0;
+    }
+    .swatch-btn.active {
+      outline: 2px solid #BE4B6B;
+      outline-offset: 2px;
+    }
+    .color-pick {
+      width: 34px;
+      height: 26px;
+      border: 1px solid rgba(24, 24, 27, 0.12);
+      border-radius: 8px;
+      padding: 1px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .quiet-note {
+      font-size: 11px;
+      line-height: 1.5;
+      color: #475569;
+      margin: 0;
+    }
     .btn, .sel {
       appearance: none;
       border: 1px solid rgba(24, 24, 27, 0.12);
       background: rgba(15,23,42,0.05);
       color: #0F172A;
       border-radius: 10px;
-      padding: 8px 8px;
+      min-height: 36px;
+      padding: 7px 10px;
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 600;
@@ -146,14 +463,20 @@ Yêu emm," />
       justify-content: center;
       gap: 5px;
       white-space: nowrap;
-      transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-sm {
+      min-height: 30px;
+      padding: 5px 9px;
+      font-size: 11px;
+      border-radius: 8px;
     }
     .sel {
       width: 100%;
       justify-content: flex-start;
-      padding: 8px 22px 8px 10px;
+      padding: 7px 12px;
     }
-    .btn:hover { opacity: 0.86; }
+    .btn:hover { opacity: 0.88; }
     .btn.active,
     .btn-accent {
       background: #BE4B6B;
@@ -270,10 +593,10 @@ Yêu emm," />
     .card-wish {
       position: relative;
       z-index: 1;
-      font-family: 'Dancing Script', Georgia, cursive;
-      font-size: 24px;
-      font-weight: 500;
-      line-height: 1.65;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 17.5px;
+      font-weight: 400;
+      line-height: 1.9;
       color: #2D2226;
       text-align: center;
       margin: 0;
@@ -284,15 +607,50 @@ Yêu emm," />
     @media (max-width: 720px) {
       .icon-btn { width: 44px; height: 44px; }
       .btn, .sel { min-height: 44px; font-size: 12.5px; padding: 10px 10px; }
+      .btn-sm { min-height: 38px; font-size: 11.5px; padding: 6px 10px; }
+      .toggle-row { min-height: 44px; padding: 9px 10px; font-size: 12.5px; }
+      .seg-tab { min-height: 38px; font-size: 11px; padding: 7px 3px; }
       .sel { font-size: 16px; }
+      .prestart-card { padding: 18px 16px; border-radius: 18px; }
+      .prestart-title { font-size: 19px; }
+      .more-drawer {
+        left: 8px;
+        right: 8px;
+        bottom: max(8px, env(safe-area-inset-bottom));
+        width: auto;
+        max-height: 86dvh;
+        border-radius: 22px;
+      }
+      .drawer-handle { display: flex; }
+      .drawer-head { padding: 8px 14px 10px; }
+      .range-input { height: 28px; }
+      .range-input::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -7.5px; }
+      .range-input::-moz-range-thumb { width: 20px; height: 20px; }
       .card-modal {
         align-items: flex-start;
-        padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+        padding: 16px 14px calc(24px + env(safe-area-inset-bottom));
       }
       .card-stage-wrap { width: 100%; max-width: 404px; }
-      .card-sheet { padding: 92px 32px 76px; min-height: 400px; }
-      .card-wish { font-size: 22px; }
+      .card-sheet { padding: 84px 28px 72px; min-height: 380px; }
+      .card-wish { font-size: 16.5px; }
       .card-close { width: 34px; height: 34px; top: 14px; right: 14px; }
+    }
+    @media (max-width: 390px) {
+      .prestart-footer { grid-template-columns: 1fr; }
+      .drawer-row-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .seg-tab { font-size: 10.5px; }
+      .card-sheet { padding: 76px 22px 64px; min-height: 350px; }
+    }
+    @media (max-height: 520px) and (orientation: landscape) {
+      .prestart-card { padding: 14px 16px; }
+      .more-drawer {
+        left: auto;
+        right: max(12px, env(safe-area-inset-right));
+        bottom: max(10px, env(safe-area-inset-bottom));
+        width: min(400px, calc(100vw - 24px));
+        max-height: 92dvh;
+      }
+      .card-sheet { padding: 66px 28px 54px; min-height: 290px; }
     }
     .fallback-msg {
       position: fixed;
@@ -325,82 +683,302 @@ Yêu emm," />
     <h2 style="font-family: 'Playfair Display', Georgia, serif; margin: 0 0 8px;">Chúc Mừng Sinh Nhật Chúc Ngọc (23)</h2>
     <p style="font-size: 14px; color: #475569; line-height: 1.6; margin: 0;">Hi emm,
 Chúc em sinh nhật vui vẻ,
-Yêu emm,</p>
+Yêu emm &lt;3</p>
   </div>
 
-  <!-- Mic Intensity Meter Popover -->
+  <!-- Pre-Start Permission & Clean Capture Gate -->
+  <div class="prestart-overlay open" id="prestart-overlay" role="dialog" aria-modal="true" aria-label="Chuẩn bị trước khi bắt đầu">
+    <div class="prestart-card">
+      <h1 class="prestart-title">Chúc Mừng Sinh Nhật Chúc Ngọc</h1>
+      <p class="prestart-sub">Thiết lập quyền micro, âm thanh và ẩn giao diện trước khi bắt đầu để chụp ảnh hoặc quay clip gọn đẹp.</p>
+
+      <div class="prestart-list">
+        <div class="prestart-row">
+          <div>
+            <div class="prestart-label">Micro thổi nến</div>
+            <div class="prestart-meta" id="pre-mic-status">Chưa cấp quyền (tùy chọn)</div>
+          </div>
+          <button class="btn btn-sm" id="pre-btn-mic" type="button">Cấp quyền</button>
+        </div>
+
+        <div class="prestart-row prestart-row-col">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <div class="prestart-label">Nhạc chúc mừng &amp; âm thanh</div>
+              <div class="prestart-meta">Tự phát giai điệu khi nhấn Bắt đầu</div>
+            </div>
+            <button class="switch-track on" id="pre-sw-music" type="button" role="switch" aria-checked="true" aria-label="Tự phát nhạc khi bắt đầu">
+              <span class="switch-knob"></span>
+            </button>
+          </div>
+          <select class="sel" id="pre-sel-track" aria-label="Chọn giai điệu chúc mừng">
+            <option value="music-box">Hộp nhạc ấm áp</option>
+            <option value="piano-ballad">Piano Ballad</option>
+            <option value="birthday-pop">Birthday Pop</option>
+            <option value="custom">Nhạc tự chọn (MP3 / WAV)</option>
+          </select>
+        </div>
+
+        <div class="prestart-row prestart-row-col" style="border-bottom:0;padding-bottom:4px;">
+          <div>
+            <div class="prestart-label">Hiển thị khi bắt đầu</div>
+            <div class="prestart-meta">Chế độ sạch ẩn toàn bộ nút và hướng dẫn để quay chụp</div>
+          </div>
+          <div class="drawer-actions">
+            <button class="btn active" id="pre-mode-clean" type="button">Quay / Chụp sạch</button>
+            <button class="btn" id="pre-mode-dock" type="button">Hiện nút cài đặt</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prestart-footer">
+        <button class="btn" id="pre-btn-settings" type="button">Cài đặt chi tiết</button>
+        <button class="btn btn-accent" id="pre-btn-start" type="button">Bắt đầu ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Mic Meter (Only shown when explicitly enabled in Settings) -->
   <div class="mic-popover" id="mic-bar">
-    <span id="mic-label">Thổi nhẹ vào micro để tắt nến</span>
+    <span id="mic-label">Đang lắng nghe micro</span>
     <div class="meter-track"><div class="meter-fill" id="mic-fill"></div></div>
   </div>
 
-  <!-- Single Floating Options Trigger Icon -->
-  <div class="icon-dock" role="toolbar" aria-label="Tùy chọn">
-    <button class="icon-btn" id="btn-more" type="button" aria-label="Mở bảng điều khiển" aria-expanded="false" title="Tùy chọn">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="1"></circle>
-        <circle cx="19" cy="12" r="1"></circle>
-        <circle cx="5" cy="12" r="1"></circle>
+  <!-- Single Floating Studio Settings Trigger (Hidden automatically in Clean Capture Mode) -->
+  <div class="icon-dock hidden-clean" id="icon-dock" role="toolbar" aria-label="Cài đặt">
+    <button class="icon-btn" id="btn-more" type="button" aria-label="Mở cài đặt Studio" aria-expanded="false" title="Cài đặt Studio (Phím S)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/>
+        <line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/>
+        <line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/>
+        <line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>
       </svg>
     </button>
   </div>
 
-  <!-- Show More Popover (All Controls Hidden Inside Until Opened) -->
-  <div class="more-drawer" id="more-drawer" role="region" aria-label="Điều khiển nhanh">
-    <div class="drawer-row">
-      <button class="btn btn-accent" id="btn-blow" type="button" title="Thổi nến" aria-label="Thổi nến">
-        <svg id="icon-blow-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
-          <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
-          <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
-        </svg>
-        <span id="blow-label">Thổi nến</span>
-      </button>
-      <button class="btn" id="btn-mic" type="button" title="Micro thổi nến" aria-label="Micro thổi nến">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-          <line x1="12" x2="12" y1="19" y2="22"/>
-        </svg>
-        <span>Micro</span>
-      </button>
-      <button class="btn" id="btn-music" type="button" title="Phát nhạc" aria-label="Phát nhạc">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M9 18V5l12-2v13"/>
-          <circle cx="6" cy="18" r="3"/>
-          <circle cx="18" cy="16" r="3"/>
-        </svg>
-        <span id="music-label">Nhạc</span>
-      </button>
+  <!-- Pro Multi-Tab Studio Settings Drawer -->
+  <div class="more-drawer" id="more-drawer" role="dialog" aria-label="Cài đặt Studio 3D">
+    <div class="drawer-handle" id="drawer-handle" aria-hidden="true"><span></span></div>
+    <div class="drawer-head">
+      <span class="drawer-title">Cài đặt Studio 3D</span>
+      <div class="drawer-head-actions">
+        <button class="btn btn-sm btn-accent" id="btn-clean-hide" type="button" title="Ẩn toàn bộ UI để quay/chụp">Ẩn UI</button>
+        <button class="btn btn-sm" id="btn-close-settings" type="button" aria-label="Đóng cài đặt">Đóng</button>
+      </div>
     </div>
-    <select class="sel" id="sel-track" aria-label="Chọn bản nhạc">
-      <option value="music-box">Hộp nhạc ấm áp</option>
-      <option value="piano-ballad">Piano Ballad</option>
-      <option value="birthday-pop">Birthday Pop</option>
-    </select>
-    <div class="drawer-row">
-      <button class="btn" id="cam-hero" type="button" title="Toàn cảnh">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>
-        Toàn cảnh
-      </button>
-      <button class="btn" id="cam-close" type="button" title="Cận cảnh nến">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
-        Cận cảnh
-      </button>
-      <button class="btn" id="cam-card" type="button" title="Góc thiệp">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        Góc thiệp
-      </button>
+
+    <div class="seg-tabs" role="tablist">
+      <button class="seg-tab active" type="button" role="tab" data-tab="stage">Trình diễn</button>
+      <button class="seg-tab" type="button" role="tab" data-tab="light">Ánh sáng</button>
+      <button class="seg-tab" type="button" role="tab" data-tab="audio">Âm thanh</button>
+      <button class="seg-tab" type="button" role="tab" data-tab="capture">Quay chụp</button>
     </div>
-    <div class="drawer-actions">
-      <button class="btn" id="btn-confetti" type="button">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11-.11.7-.72 1.22-1.43 1.22H17"/></svg>
-        Pháo giấy
-      </button>
-      <button class="btn btn-accent" id="btn-card" type="button">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        Mở thiệp
-      </button>
+
+    <div class="drawer-scroll">
+      <!-- TAB 1: Stage & Camera -->
+      <div class="tab-panel active" data-panel="stage">
+        <div class="sec-group">
+          <span class="sec-title">Thao tác nhanh</span>
+          <div class="drawer-actions">
+            <button class="btn btn-accent" id="btn-blow" type="button" title="Thổi nến" aria-label="Thổi nến">
+              <svg id="icon-blow-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+                <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+                <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+              </svg>
+              <span id="blow-label">Thổi nến</span>
+            </button>
+            <button class="btn" id="btn-confetti" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11-.11.7-.72 1.22-1.43 1.22H17"/></svg>
+              Pháo giấy
+            </button>
+            <button class="btn" id="btn-card" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              Mở thiệp
+            </button>
+            <button class="btn" id="btn-snap-stage" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              Chụp ảnh
+            </button>
+          </div>
+        </div>
+
+        <div class="sec-group">
+          <span class="sec-title">Góc máy quay 3D</span>
+          <div class="drawer-actions">
+            <button class="btn active" id="cam-hero" type="button">Toàn cảnh</button>
+            <button class="btn" id="cam-close" type="button">Cận cảnh nến</button>
+            <button class="btn" id="cam-top" type="button">Góc từ trên</button>
+            <button class="btn" id="cam-card" type="button">Góc thiệp 3D</button>
+          </div>
+        </div>
+
+        <div class="sec-group">
+          <span class="sec-title">Chuyển động &amp; Ống kính</span>
+          <button class="toggle-row" id="tog-autorotate" type="button">
+            <span>Tự động xoay bàn tiệc</span>
+            <span class="switch-track on" id="sw-autorotate"><span class="switch-knob"></span></span>
+          </button>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Tốc độ xoay</span><span class="ctrl-val" id="val-rotspeed">0.75x</span></div>
+            <input class="range-input" id="rng-rotspeed" type="range" min="0.15" max="2.5" step="0.05" value="0.75" />
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Tách lớp tầng bánh</span><span class="ctrl-val" id="val-explode">0%</span></div>
+            <input class="range-input" id="rng-explode" type="range" min="0" max="1" step="0.02" value="0" />
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Tiêu cự góc nhìn (FOV)</span><span class="ctrl-val" id="val-fov">42°</span></div>
+            <input class="range-input" id="rng-fov" type="range" min="26" max="62" step="1" value="42" />
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Lighting & Atmosphere -->
+      <div class="tab-panel" data-panel="light">
+        <div class="sec-group">
+          <span class="sec-title">Phơi sáng &amp; Cường độ ánh sáng</span>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Độ phơi sáng (Exposure)</span><span class="ctrl-val" id="val-exposure">1.05</span></div>
+            <input class="range-input" id="rng-exposure" type="range" min="0.65" max="1.65" step="0.05" value="1.05" />
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Ánh sáng chính (Key)</span><span class="ctrl-val" id="val-key">1.75</span></div>
+            <input class="range-input" id="rng-key" type="range" min="0.4" max="3.2" step="0.05" value="1.75" />
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Ánh sáng môi trường</span><span class="ctrl-val" id="val-hemi">0.95</span></div>
+            <input class="range-input" id="rng-hemi" type="range" min="0.2" max="1.6" step="0.05" value="0.95" />
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Ánh sáng ngọn nến</span><span class="ctrl-val" id="val-candlelight">1.85</span></div>
+            <input class="range-input" id="rng-candlelight" type="range" min="0" max="3.4" step="0.05" value="1.85" />
+          </div>
+        </div>
+
+        <div class="sec-group">
+          <span class="sec-title">Sắc độ ngọn lửa</span>
+          <div class="drawer-row-3">
+            <button class="btn" id="flame-warm" type="button">Vàng ấm</button>
+            <button class="btn" id="flame-rose" type="button">Hồng phấn</button>
+            <button class="btn" id="flame-cool" type="button">Ngọc trai</button>
+          </div>
+        </div>
+
+        <div class="sec-group">
+          <div class="ctrl-head">
+            <span class="sec-title">Màu nền phòng 3D</span>
+            <button class="btn btn-sm" id="btn-reset-bg" type="button">Mặc định</button>
+          </div>
+          <div class="swatch-row">
+            <button class="swatch-btn" type="button" data-bg="#F7EEF1" style="background:#F7EEF1" title="Kem hồng"></button>
+            <button class="swatch-btn" type="button" data-bg="#EAECE4" style="background:#EAECE4" title="Matcha sáng"></button>
+            <button class="swatch-btn" type="button" data-bg="#FFFDF9" style="background:#FFFDF9" title="Sứ trắng"></button>
+            <button class="swatch-btn" type="button" data-bg="#121324" style="background:#121324" title="Đêm Y2K"></button>
+            <button class="swatch-btn" type="button" data-bg="#0E0F13" style="background:#0E0F13" title="Đêm Midnight"></button>
+            <input class="color-pick" id="pick-bg" type="color" aria-label="Chọn màu nền tùy ý" />
+          </div>
+        </div>
+
+        <div class="sec-group">
+          <span class="sec-title">Đạo cụ &amp; Pháo giấy</span>
+          <button class="toggle-row" id="tog-card3d" type="button">
+            <span>Hiện thiệp 3D trên bàn</span>
+            <span class="switch-track on" id="sw-card3d"><span class="switch-knob"></span></span>
+          </button>
+          <button class="toggle-row" id="tog-gifts" type="button">
+            <span>Hiện hộp quà trang trí</span>
+            <span class="switch-track on" id="sw-gifts"><span class="switch-knob"></span></span>
+          </button>
+          <button class="toggle-row" id="tog-autoconfetti" type="button">
+            <span>Tung pháo giấy khi thổi nến</span>
+            <span class="switch-track on" id="sw-autoconfetti"><span class="switch-knob"></span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 3: Audio & Mic -->
+      <div class="tab-panel" data-panel="audio">
+        <div class="sec-group">
+          <span class="sec-title">Nhạc chúc mừng</span>
+          <div class="drawer-actions">
+            <button class="btn" id="btn-music" type="button" title="Phát nhạc" aria-label="Phát nhạc">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+              </svg>
+              <span id="music-label">Phát nhạc</span>
+            </button>
+            <button class="btn" id="btn-upload-audio" type="button">Chọn file MP3</button>
+            <input id="audio-file-input" type="file" accept="audio/*" hidden />
+          </div>
+          <select class="sel" id="sel-track" aria-label="Chọn bản nhạc">
+            <option value="music-box">Hộp nhạc ấm áp</option>
+            <option value="piano-ballad">Piano Ballad</option>
+            <option value="birthday-pop">Birthday Pop</option>
+            <option value="custom">Nhạc tự chọn (MP3 / WAV)</option>
+          </select>
+          <div class="quiet-note" id="custom-audio-name" style="display:none;"></div>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Âm lượng nhạc</span><span class="ctrl-val" id="val-vol">85%</span></div>
+            <input class="range-input" id="rng-vol" type="range" min="0" max="1" step="0.05" value="0.85" />
+          </div>
+          <button class="toggle-row" id="tog-sfx" type="button">
+            <span>Âm thanh hiệu ứng (gió, pháo giấy)</span>
+            <span class="switch-track on" id="sw-sfx"><span class="switch-knob"></span></span>
+          </button>
+        </div>
+
+        <div class="sec-group">
+          <span class="sec-title">Micro thổi nến</span>
+          <button class="btn" id="btn-mic" type="button" title="Micro thổi nến" aria-label="Micro thổi nến">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" x2="12" y1="19" y2="22"/>
+            </svg>
+            <span id="mic-btn-label">Bật Micro thổi nến</span>
+          </button>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Độ nhạy thổi (nhẹ ↔ mạnh)</span><span class="ctrl-val" id="val-micsens">34%</span></div>
+            <input class="range-input" id="rng-micsens" type="range" min="0.15" max="0.65" step="0.02" value="0.34" />
+          </div>
+          <button class="toggle-row" id="tog-micmeter" type="button">
+            <span>Hiện thanh đo micro trên màn hình</span>
+            <span class="switch-track" id="sw-micmeter"><span class="switch-knob"></span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 4: Clean Capture & Presets -->
+      <div class="tab-panel" data-panel="capture">
+        <div class="sec-group">
+          <span class="sec-title">Quay clip &amp; Chụp ảnh 3D</span>
+          <button class="btn btn-accent" id="btn-clean-now" type="button">Ẩn toàn bộ UI ngay (Quay / Chụp)</button>
+          <button class="btn" id="btn-snap-capture" type="button">Tải ảnh chụp nhanh (PNG)</button>
+          <p class="quiet-note">Khi bật chế độ sạch, toàn bộ nút điều khiển và hướng dẫn sẽ biến mất hoàn toàn. Nhấn đúp vào vùng trống hoặc nhấn phím S để mở lại cài đặt bất kỳ lúc nào.</p>
+        </div>
+
+        <div class="sec-group">
+          <span class="sec-title">Tùy chọn khi quay</span>
+          <button class="toggle-row" id="tog-cleanhide" type="button">
+            <span>Tự ẩn nút cài đặt khi đóng bảng</span>
+            <span class="switch-track on" id="sw-cleanhide"><span class="switch-knob"></span></span>
+          </button>
+          <button class="toggle-row" id="tog-autoreveal" type="button">
+            <span>Tự mở thiệp sau khi thổi tắt nến</span>
+            <span class="switch-track on" id="sw-autoreveal"><span class="switch-knob"></span></span>
+          </button>
+        </div>
+
+        <div class="sec-group">
+          <span class="sec-title">Lưu trữ thiết lập</span>
+          <div class="drawer-actions">
+            <button class="btn" id="btn-save-prefs" type="button">Lưu thiết lập</button>
+            <button class="btn" id="btn-reset-prefs" type="button">Khôi phục gốc</button>
+          </div>
+          <div class="quiet-note" id="prefs-notice" style="display:none;"></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -483,7 +1061,7 @@ Yêu emm,</p>
 
         <p class="card-wish">Hi emm,
 Chúc em sinh nhật vui vẻ,
-Yêu emm,</p>
+Yêu emm &lt;3</p>
       </div>
     </div>
   </div>
@@ -493,38 +1071,133 @@ Yêu emm,</p>
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-    const CFG = {"trend":"coquette","themeName":"Coquette Ribbon","bgHex":"#F7EEF1","tableHex":"#EFE2E6","pedestalHex":"#FFFDF9","pedestalMetalness":0.05,"pedestalRoughness":0.22,"ribbonHex":"#D86C88","candleHex":"#FDE8EE","keyLightHex":"#FFF3E6","hemiSkyHex":"#FFF5F8","hemiGroundHex":"#DEC8D0","uiAccentHex":"#BE4B6B","isDarkScene":false,"confettiPalette":["#D86C88","#F6C2D0","#E8C58E","#FFF8F0","#C98FA1"],"frostingHex":"#FBE5EC","dripHex":"#D86C88","accentHex":"#F5EFE6","tiers":2,"candleCount":5,"recipientName":"Chúc Ngọc","ageText":"23","eventDate":"18/12","greetingTitle":"HAPPY BIRTHDAY","wishText":"Hi emm,\nChúc em sinh nhật vui vẻ,\nYêu emm,","senderName":"Từ những người thương yêu","topperStyle":"digits","decorStyle":"theme","candleColorMode":"striped","cardMotif":"ribbon","cardCanvasFont":"600 37px \"Dancing Script\", Georgia, cursive","cardLineHeight":52,"flameOuterHex":"#FF9F2E","flameLightHex":"#FFAE52","showGifts":true,"showCard":true,"autoConfettiOnBlow":true,"autoRotate":true,"musicTrack":"music-box"};
+    const CFG = {"trend":"coquette","themeName":"Coquette Ribbon","bgHex":"#F7EEF1","tableHex":"#EFE2E6","pedestalHex":"#FFFDF9","pedestalMetalness":0.05,"pedestalRoughness":0.22,"ribbonHex":"#D86C88","candleHex":"#FDE8EE","keyLightHex":"#FFF3E6","hemiSkyHex":"#FFF5F8","hemiGroundHex":"#DEC8D0","uiAccentHex":"#BE4B6B","isDarkScene":false,"confettiPalette":["#D86C88","#F6C2D0","#E8C58E","#FFF8F0","#C98FA1"],"frostingHex":"#FBE5EC","dripHex":"#D86C88","accentHex":"#F5EFE6","tiers":2,"candleCount":5,"recipientName":"Chúc Ngọc","ageText":"23","eventDate":"18/12","greetingTitle":"HAPPY BIRTHDAY","wishText":"Hi emm,\nChúc em sinh nhật vui vẻ,\nYêu emm \u003c3","senderName":"Từ những người thương yêu","topperStyle":"digits","decorStyle":"theme","candleColorMode":"striped","cardMotif":"ribbon","cardCanvasFont":"400 28px \"Lora\", Georgia, serif","cardLineHeight":48,"flameWarmth":"warm","flameOuterHex":"#FF9F2E","flameLightHex":"#FFAE52","showGifts":true,"showCard":true,"autoConfettiOnBlow":true,"autoRotate":true,"explodeAmount":0,"musicTrack":"music-box"};
+    const PREFS_KEY = 'bday3d_prefs_' + encodeURIComponent((CFG.recipientName || 'card') + '_' + CFG.trend);
+    const DEFAULT_PREFS = {
+      cleanHideDock: true,
+      showMicMeter: false,
+      autoStartMusic: true,
+      autoRotate: CFG.autoRotate !== false,
+      rotateSpeed: 0.75,
+      explodeAmount: CFG.explodeAmount || 0,
+      fov: 42,
+      exposure: CFG.isDarkScene ? 1.15 : 1.05,
+      keyIntensity: CFG.isDarkScene ? 2.1 : 1.75,
+      hemiIntensity: CFG.isDarkScene ? 0.68 : 0.95,
+      flameIntensity: 1.85,
+      flameWarmth: CFG.flameWarmth || 'warm',
+      bgHex: CFG.bgHex,
+      showCard: CFG.showCard !== false,
+      showGifts: CFG.showGifts !== false,
+      autoConfettiOnBlow: CFG.autoConfettiOnBlow !== false,
+      autoRevealCard: true,
+      sfxEnabled: true,
+      musicVolume: 0.85,
+      micSensitivity: 0.34,
+      musicTrack: CFG.musicTrack || 'music-box',
+    };
+    const prefs = (() => {
+      try {
+        const raw = localStorage.getItem(PREFS_KEY);
+        return raw ? { ...DEFAULT_PREFS, ...JSON.parse(raw) } : { ...DEFAULT_PREFS };
+      } catch {
+        return { ...DEFAULT_PREFS };
+      }
+    })();
+
     const rootEl = document.getElementById('canvas-root');
+    const preOverlay = document.getElementById('prestart-overlay');
+    const preBtnMic = document.getElementById('pre-btn-mic');
+    const preMicStatus = document.getElementById('pre-mic-status');
+    const preSwMusic = document.getElementById('pre-sw-music');
+    const preSelTrack = document.getElementById('pre-sel-track');
+    const preModeClean = document.getElementById('pre-mode-clean');
+    const preModeDock = document.getElementById('pre-mode-dock');
+    const preBtnSettings = document.getElementById('pre-btn-settings');
+    const preBtnStart = document.getElementById('pre-btn-start');
+
+    const iconDock = document.getElementById('icon-dock');
     const btnMore = document.getElementById('btn-more');
     const moreDrawer = document.getElementById('more-drawer');
+    const btnCleanHide = document.getElementById('btn-clean-hide');
+    const btnCloseSettings = document.getElementById('btn-close-settings');
+    const drawerHandle = document.getElementById('drawer-handle');
+    const btnCleanNow = document.getElementById('btn-clean-now');
     const selTrack = document.getElementById('sel-track');
     const btnMusic = document.getElementById('btn-music');
     const musicLabel = document.getElementById('music-label');
+    const btnUploadAudio = document.getElementById('btn-upload-audio');
+    const audioFileInput = document.getElementById('audio-file-input');
+    const customAudioNameEl = document.getElementById('custom-audio-name');
     const btnMic = document.getElementById('btn-mic');
+    const micBtnLabel = document.getElementById('mic-btn-label');
     const btnBlow = document.getElementById('btn-blow');
     const blowLabel = document.getElementById('blow-label');
     const iconBlowSvg = document.getElementById('icon-blow-svg');
     const btnConfetti = document.getElementById('btn-confetti');
     const btnCard = document.getElementById('btn-card');
+    const btnSnapStage = document.getElementById('btn-snap-stage');
+    const btnSnapCapture = document.getElementById('btn-snap-capture');
     const btnCloseX = document.getElementById('btn-close-x');
     const cardModal = document.getElementById('card-modal');
     const micBar = document.getElementById('mic-bar');
     const micLabel = document.getElementById('mic-label');
     const micFill = document.getElementById('mic-fill');
 
-    selTrack.value = CFG.musicTrack || 'music-box';
+    let experienceStarted = false;
+    let openedFromPrestart = false;
 
-    btnMore.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = moreDrawer.classList.toggle('open');
-      btnMore.classList.toggle('active', open);
-      btnMore.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+    function syncDockVisibility() {
+      if (!experienceStarted && preOverlay.classList.contains('open')) {
+        iconDock.classList.add('hidden-clean');
+        return;
+      }
+      const settingsOpen = moreDrawer.classList.contains('open');
+      if (prefs.cleanHideDock && !settingsOpen) {
+        iconDock.classList.add('hidden-clean');
+      } else {
+        iconDock.classList.remove('hidden-clean');
+      }
+    }
 
-    btnCard.addEventListener('click', () => {
+    function openSettingsDrawer() {
+      moreDrawer.classList.add('open');
+      btnMore.classList.add('active');
+      btnMore.setAttribute('aria-expanded', 'true');
+      syncDockVisibility();
+    }
+
+    function closeSettingsDrawer() {
       moreDrawer.classList.remove('open');
       btnMore.classList.remove('active');
       btnMore.setAttribute('aria-expanded', 'false');
+      if (openedFromPrestart && !experienceStarted) {
+        openedFromPrestart = false;
+        preOverlay.classList.add('open');
+      }
+      syncDockVisibility();
+    }
+
+    btnMore.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (moreDrawer.classList.contains('open')) closeSettingsDrawer();
+      else openSettingsDrawer();
+    });
+    btnCloseSettings.addEventListener('click', closeSettingsDrawer);
+    drawerHandle?.addEventListener('click', closeSettingsDrawer);
+
+    const tabBtns = Array.from(moreDrawer.querySelectorAll('.seg-tab'));
+    const tabPanels = Array.from(moreDrawer.querySelectorAll('.tab-panel'));
+    tabBtns.forEach((tb) => {
+      tb.addEventListener('click', () => {
+        const target = tb.getAttribute('data-tab');
+        tabBtns.forEach((b) => b.classList.toggle('active', b === tb));
+        tabPanels.forEach((p) => p.classList.toggle('active', p.getAttribute('data-panel') === target));
+      });
+    });
+
+    btnCard.addEventListener('click', () => {
+      closeSettingsDrawer();
       cardModal.classList.add('open');
     });
     btnCloseX.addEventListener('click', () => cardModal.classList.remove('open'));
@@ -534,31 +1207,43 @@ Yêu emm,</p>
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         cardModal.classList.remove('open');
-        moreDrawer.classList.remove('open');
-        btnMore.classList.remove('active');
-        btnMore.setAttribute('aria-expanded', 'false');
+        if (moreDrawer.classList.contains('open')) closeSettingsDrawer();
+      } else if ((e.key === 's' || e.key === 'S') && experienceStarted && !cardModal.classList.contains('open')) {
+        if (moreDrawer.classList.contains('open')) closeSettingsDrawer();
+        else openSettingsDrawer();
       }
     });
 
-    // Web Audio Happy Birthday engine
+    // Web Audio Happy Birthday engine + Custom Audio support
     let audioCtx = null;
+    let musicGain = null;
+    let sfxGain = null;
     let musicPlaying = false;
     let musicTimer = null;
     let activeOscs = [];
+    let customAudioEl = null;
+    let customAudioUrl = null;
 
     function ensureAudio() {
       if (!audioCtx) {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return null;
         audioCtx = new Ctx();
+        musicGain = audioCtx.createGain();
+        sfxGain = audioCtx.createGain();
+        musicGain.gain.value = prefs.musicVolume;
+        sfxGain.gain.value = prefs.sfxEnabled ? 1 : 0;
+        musicGain.connect(audioCtx.destination);
+        sfxGain.connect(audioCtx.destination);
       }
       if (audioCtx.state === 'suspended') audioCtx.resume();
       return audioCtx;
     }
 
-    function playNote(freq, start, dur, vol = 0.14, wave = 'sine', withHarmonic = true) {
+    function playNote(freq, start, dur, vol = 0.14, wave = 'sine', withHarmonic = true, dest = 'music') {
       const ctx = ensureAudio();
       if (!ctx) return;
+      const outNode = dest === 'sfx' ? (sfxGain || ctx.destination) : (musicGain || ctx.destination);
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = wave;
@@ -567,7 +1252,7 @@ Yêu emm,</p>
       gain.gain.linearRampToValueAtTime(vol, start + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(outNode);
       osc.start(start);
       osc.stop(start + dur + 0.05);
       activeOscs.push(osc);
@@ -589,21 +1274,22 @@ Yêu emm,</p>
       if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; }
       activeOscs.forEach((o) => { try { o.stop(); } catch {} });
       activeOscs = [];
+      if (customAudioEl) {
+        try { customAudioEl.pause(); customAudioEl.currentTime = 0; } catch {}
+      }
       musicPlaying = false;
       btnMusic.classList.remove('active');
       btnMusic.title = 'Phát nhạc';
-      if (musicLabel) musicLabel.textContent = 'Nhạc';
+      if (musicLabel) musicLabel.textContent = 'Phát nhạc';
     }
 
-    function toggleMusic() {
+    function startBuiltInMusic(track) {
       const ctx = ensureAudio();
       if (!ctx) return;
-      if (musicPlaying) { stopMusic(); return; }
-      const track = selTrack.value;
       musicPlaying = true;
       btnMusic.classList.add('active');
       btnMusic.title = 'Dừng nhạc';
-      if (musicLabel) musicLabel.textContent = 'Dừng';
+      if (musicLabel) musicLabel.textContent = 'Dừng nhạc';
       const now = ctx.currentTime + 0.05;
       const beat = track === 'piano-ballad' ? 0.44 : track === 'birthday-pop' ? 0.30 : 0.37;
       const melody = [
@@ -624,28 +1310,55 @@ Yêu emm,</p>
         d * beat * (track === 'piano-ballad' ? 1.45 : 1.15),
         track === 'birthday-pop' ? 0.14 : 0.16,
         track === 'birthday-pop' ? 'triangle' : 'sine',
-        track !== 'piano-ballad'
+        track !== 'piano-ballad',
+        'music'
       ));
       chords.forEach(([ns,s,d]) => {
         if (track === 'birthday-pop') {
           for (let b = 0; b < d; b += 0.5) {
-            playNote(ns[Math.floor(b * 2) % ns.length], now + (s + b) * beat, 0.35 * beat, 0.055, 'triangle', false);
+            playNote(ns[Math.floor(b * 2) % ns.length], now + (s + b) * beat, 0.35 * beat, 0.055, 'triangle', false, 'music');
           }
         } else {
-          ns.forEach((f,i) => playNote(f, now + s*beat + i*(track === 'piano-ballad' ? 0.07 : 0.03), d*beat, 0.048, 'sine', false));
+          ns.forEach((f,i) => playNote(f, now + s*beat + i*(track === 'piano-ballad' ? 0.07 : 0.03), d*beat, 0.048, 'sine', false, 'music'));
         }
       });
-      musicTimer = setTimeout(stopMusic, 26.2 * beat * 1000);
+      musicTimer = setTimeout(() => {
+        if (musicPlaying && selTrack.value !== 'custom') startBuiltInMusic(selTrack.value);
+      }, 26.5 * beat * 1000);
+    }
+
+    function toggleMusic(forceStart = false) {
+      if (musicPlaying && !forceStart) { stopMusic(); return; }
+      stopMusic();
+      const track = selTrack.value;
+      if (track === 'custom') {
+        if (customAudioEl) {
+          customAudioEl.volume = prefs.musicVolume;
+          customAudioEl.loop = true;
+          customAudioEl.play().then(() => {
+            musicPlaying = true;
+            btnMusic.classList.add('active');
+            btnMusic.title = 'Dừng nhạc';
+            if (musicLabel) musicLabel.textContent = 'Dừng nhạc';
+          }).catch(() => {});
+          return;
+        }
+        startBuiltInMusic('music-box');
+        return;
+      }
+      startBuiltInMusic(track);
     }
 
     function playPop() {
+      if (!prefs.sfxEnabled) return;
       const ctx = ensureAudio();
       if (!ctx) return;
       const now = ctx.currentTime;
-      [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => playNote(n, now + i * 0.055, 0.45, 0.11));
+      [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => playNote(n, now + i * 0.055, 0.45, 0.11, 'sine', true, 'sfx'));
     }
 
     function playWhoosh() {
+      if (!prefs.sfxEnabled) return;
       const ctx = ensureAudio();
       if (!ctx) return;
       const now = ctx.currentTime;
@@ -663,13 +1376,39 @@ Yêu emm,</p>
       gain.gain.setValueAtTime(0.001, now);
       gain.gain.linearRampToValueAtTime(0.18, now + 0.08);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.44);
-      src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+      src.connect(filter); filter.connect(gain); gain.connect(sfxGain || ctx.destination);
       src.start(now); src.stop(now + 0.45);
     }
 
-    btnMusic.addEventListener('click', toggleMusic);
+    btnMusic.addEventListener('click', () => toggleMusic(false));
+    btnUploadAudio.addEventListener('click', () => audioFileInput.click());
+    audioFileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
+      customAudioUrl = URL.createObjectURL(file);
+      customAudioEl = new Audio(customAudioUrl);
+      customAudioEl.loop = true;
+      customAudioEl.volume = prefs.musicVolume;
+      selTrack.value = 'custom';
+      preSelTrack.value = 'custom';
+      prefs.musicTrack = 'custom';
+      customAudioNameEl.textContent = 'File đang chọn: ' + file.name;
+      customAudioNameEl.style.display = 'block';
+      const customPreOpt = preSelTrack.querySelector('option[value="custom"]');
+      if (customPreOpt) customPreOpt.textContent = 'Nhạc tự chọn: ' + file.name;
+      if (experienceStarted || !preOverlay.classList.contains('open')) {
+        toggleMusic(true);
+      }
+    });
     selTrack.addEventListener('change', () => {
-      if (musicPlaying) { stopMusic(); toggleMusic(); }
+      prefs.musicTrack = selTrack.value;
+      preSelTrack.value = selTrack.value;
+      if (selTrack.value === 'custom' && !customAudioEl) {
+        audioFileInput.click();
+        return;
+      }
+      if (musicPlaying) toggleMusic(true);
     });
 
     // Three.js 3D Stage
@@ -693,7 +1432,7 @@ Yêu emm,</p>
     }
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = CFG.isDarkScene ? 1.15 : 1.05;
+    renderer.toneMappingExposure = prefs.exposure;
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = !isSoftwareGl;
@@ -701,56 +1440,61 @@ Yêu emm,</p>
     rootEl.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(CFG.bgHex);
-    scene.fog = new THREE.FogExp2(CFG.bgHex, 0.042);
+    scene.background = new THREE.Color(prefs.bgHex);
+    scene.fog = new THREE.FogExp2(prefs.bgHex, 0.042);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     pmrem.dispose();
 
     function getResponsiveFov(aspect) {
-      if (aspect >= 0.9) return 42;
-      return THREE.MathUtils.clamp(42 + (0.9 - aspect) * 32, 42, 58);
+      const base = Number(prefs.fov) || 42;
+      if (aspect >= 1.2) return base;
+      if (aspect >= 0.85) return THREE.MathUtils.clamp(base + (1.2 - aspect) * 12, 28, 60);
+      return THREE.MathUtils.clamp(base + 4 + (0.85 - aspect) * 23, 32, 62);
     }
     function getHorizontalTan(aspect) {
       return Math.tan(THREE.MathUtils.degToRad(getResponsiveFov(aspect) * 0.5)) * Math.max(aspect, 0.35);
     }
     let activeCamMode = 'hero';
     function syncControlBounds(aspect) {
-      const hTan = getHorizontalTan(aspect);
       if (aspect < 0.85) {
-        if (activeCamMode === 'card') {
-          controls.minDistance = 1.65;
-        } else if (activeCamMode === 'close') {
-          controls.minDistance = THREE.MathUtils.clamp(0.88 / hTan, 2.8, 3.9);
-        } else {
-          controls.minDistance = THREE.MathUtils.clamp(1.32 / hTan, 4.0, 5.6);
-        }
-        controls.maxDistance = 12.5;
+        controls.minDistance = activeCamMode === 'card' ? 1.25 : activeCamMode === 'close' ? 1.7 : 1.95;
+        controls.maxDistance = 11.5;
+      } else if (aspect < 1.25) {
+        controls.minDistance = activeCamMode === 'card' ? 1.25 : 1.7;
+        controls.maxDistance = 10.8;
       } else {
-        controls.minDistance = activeCamMode === 'card' ? 1.6 : 2.4;
-        controls.maxDistance = 11.0;
+        controls.minDistance = activeCamMode === 'card' ? 1.2 : 1.5;
+        controls.maxDistance = 10.5;
       }
     }
 
     const initAspect = window.innerWidth / Math.max(window.innerHeight, 1);
     const initPortrait = initAspect < 0.85;
+    const initCompactSquare = initAspect >= 0.85 && initAspect < 1.25;
     const initHTan = getHorizontalTan(initAspect);
-    const initHeroZ = initPortrait ? THREE.MathUtils.clamp(1.92 / initHTan + 1.38, 7.0, 9.8) : 5.55;
+    const initHeroZ = initPortrait
+      ? THREE.MathUtils.clamp(1.62 / initHTan + 1.32, 6.45, 8.2)
+      : initCompactSquare
+        ? THREE.MathUtils.clamp(1.78 / initHTan + 1.15, 5.45, 6.5)
+        : 5.4;
 
     const camera = new THREE.PerspectiveCamera(getResponsiveFov(initAspect), initAspect, 0.1, 80);
-    camera.position.set(0, initPortrait ? 3.05 : 2.6, initHeroZ);
+    camera.position.set(0, initPortrait ? 2.78 : initCompactSquare ? 2.68 : 2.55, initHeroZ);
 
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.set(0, initPortrait ? 0.82 : 1.25, initPortrait ? 0.28 : 0.08);
+    controls.target.set(0, initPortrait ? 0.92 : initCompactSquare ? 1.15 : 1.25, initPortrait ? 0.22 : initCompactSquare ? 0.14 : 0.08);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.06;
     syncControlBounds(initAspect);
     controls.minPolarAngle = 0.15;
     controls.maxPolarAngle = Math.PI * 0.485;
     controls.enablePan = false;
-    controls.autoRotate = !isSoftwareGl && CFG.autoRotate !== false;
-    controls.autoRotateSpeed = 0.75;
+    controls.zoomSpeed = 0.9;
+    controls.rotateSpeed = 0.85;
+    controls.autoRotate = !isSoftwareGl && prefs.autoRotate;
+    controls.autoRotateSpeed = Number(prefs.rotateSpeed) || 0.75;
 
     let camAnim = false;
     let userOrbited = false;
@@ -758,17 +1502,19 @@ Yêu emm,</p>
     const desiredLookAt = controls.target.clone();
     controls.addEventListener('start', () => { camAnim = false; userOrbited = true; });
 
-    const floorColor = new THREE.Color(CFG.bgHex).lerp(new THREE.Color(CFG.isDarkScene ? '#000000' : '#ffffff'), 0.1);
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(28, 64),
-      new THREE.MeshStandardMaterial({ color: floorColor, roughness: 0.78, metalness: 0.04 })
-    );
+    const floorMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(prefs.bgHex).lerp(new THREE.Color(CFG.isDarkScene ? '#000000' : '#ffffff'), 0.1),
+      roughness: 0.78,
+      metalness: 0.04,
+    });
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(28, 64), floorMat);
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     scene.add(floor);
 
-    scene.add(new THREE.HemisphereLight(CFG.hemiSkyHex, CFG.hemiGroundHex, CFG.isDarkScene ? 0.68 : 0.95));
-    const keyLight = new THREE.DirectionalLight(CFG.keyLightHex, CFG.isDarkScene ? 2.1 : 1.75);
+    const hemiLight = new THREE.HemisphereLight(CFG.hemiSkyHex, CFG.hemiGroundHex, prefs.hemiIntensity);
+    scene.add(hemiLight);
+    const keyLight = new THREE.DirectionalLight(CFG.keyLightHex, prefs.keyIntensity);
     keyLight.position.set(4.5, 7.2, 5.2);
     keyLight.castShadow = !isSoftwareGl;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -780,6 +1526,15 @@ Yêu emm,</p>
     const rimLight = new THREE.DirectionalLight('#dceeff', 0.9);
     rimLight.position.set(-4.8, 4.5, -4.6);
     scene.add(rimLight);
+
+    function applyBackgroundHex(hex) {
+      prefs.bgHex = hex;
+      scene.background.set(hex);
+      scene.fog.color.set(hex);
+      const fc = new THREE.Color(hex);
+      const lum = fc.r * 0.299 + fc.g * 0.587 + fc.b * 0.114;
+      floorMat.color.copy(fc).lerp(new THREE.Color(lum < 0.48 ? '#000000' : '#ffffff'), 0.1);
+    }
 
     const shadowCanvas = document.createElement('canvas');
     shadowCanvas.width = 256; shadowCanvas.height = 256;
@@ -888,14 +1643,21 @@ Yêu emm,</p>
     let curY = plateTopY;
     const dummy = new THREE.Object3D();
     const col = new THREE.Color();
+    const tierGroups = [];
     tierDims.forEach((dim, tierIdx) => {
+      const tg = new THREE.Group();
+      const baseY = curY;
+      tg.position.y = baseY;
+      scene.add(tg);
+      tierGroups.push({ group: tg, baseY });
+
       const bevel = Math.min(0.055, dim.h * 0.14);
       const pts = [
         [0,0],[dim.r*0.97,0],[dim.r,bevel],[dim.r,dim.h-bevel*1.15],[dim.r*1.012,dim.h-bevel*0.45],[dim.r*0.96,dim.h],[0,dim.h]
       ].map(([x,y]) => new THREE.Vector2(x, y));
       const mesh = new THREE.Mesh(new THREE.LatheGeometry(pts, 56), frostingMat);
-      mesh.position.y = curY; mesh.castShadow = true; mesh.receiveShadow = true;
-      scene.add(mesh);
+      mesh.castShadow = true; mesh.receiveShadow = true;
+      tg.add(mesh);
 
       if (CFG.decorStyle !== 'minimal') {
         const beadCount = Math.max(18, Math.round(dim.r * 28));
@@ -905,15 +1667,15 @@ Yêu emm,</p>
         const botBeads = new THREE.InstancedMesh(beadGeo, pearlMat, beadCount);
         for (let i = 0; i < beadCount; i++) {
           const a = (i / beadCount) * Math.PI * 2;
-          dummy.position.set(Math.cos(a) * dim.r * 0.93, curY + dim.h + 0.025, Math.sin(a) * dim.r * 0.93);
+          dummy.position.set(Math.cos(a) * dim.r * 0.93, dim.h + 0.025, Math.sin(a) * dim.r * 0.93);
           dummy.scale.setScalar(0.95); dummy.updateMatrix();
           topBeads.setMatrixAt(i, dummy.matrix);
-          dummy.position.set(Math.cos(a) * (dim.r + 0.025), curY + 0.036, Math.sin(a) * (dim.r + 0.025));
+          dummy.position.set(Math.cos(a) * (dim.r + 0.025), 0.036, Math.sin(a) * (dim.r + 0.025));
           dummy.scale.setScalar(0.76); dummy.updateMatrix();
           botBeads.setMatrixAt(i, dummy.matrix);
         }
         topBeads.instanceMatrix.needsUpdate = true; botBeads.instanceMatrix.needsUpdate = true;
-        scene.add(topBeads); scene.add(botBeads);
+        tg.add(topBeads); tg.add(botBeads);
       }
 
       if (CFG.decorStyle === 'pearls') {
@@ -925,13 +1687,13 @@ Yêu emm,</p>
           for (let k = 0; k < perSwag; k++) {
             const t = k / (perSwag - 1), a = THREE.MathUtils.lerp(a0, a1, t);
             const sag = Math.sin(t * Math.PI) * (dim.h * 0.34);
-            dummy.position.set(Math.cos(a) * (dim.r + 0.015), curY + dim.h * 0.72 - sag, Math.sin(a) * (dim.r + 0.015));
+            dummy.position.set(Math.cos(a) * (dim.r + 0.015), dim.h * 0.72 - sag, Math.sin(a) * (dim.r + 0.015));
             dummy.scale.setScalar(0.85 + Math.sin(t * Math.PI) * 0.35); dummy.updateMatrix();
             garland.setMatrixAt(pIdx++, dummy.matrix);
           }
         }
         garland.instanceMatrix.needsUpdate = true;
-        scene.add(garland);
+        tg.add(garland);
       } else if (CFG.decorStyle === 'sprinkles') {
         const spCount = Math.round(dim.r * 70);
         const sprinkles = new THREE.InstancedMesh(
@@ -942,7 +1704,7 @@ Yêu emm,</p>
         for (let i = 0; i < spCount; i++) {
           const seed = (i * 1.6180339 + tierIdx * 0.37) % 1;
           const a = (i * 2.39996) % (Math.PI * 2);
-          dummy.position.set(Math.cos(a) * (dim.r + 0.008), curY + 0.08 + seed * (dim.h - 0.16), Math.sin(a) * (dim.r + 0.008));
+          dummy.position.set(Math.cos(a) * (dim.r + 0.008), 0.08 + seed * (dim.h - 0.16), Math.sin(a) * (dim.r + 0.008));
           dummy.rotation.set(seed * 3.1, a, (i % 7) * 0.45);
           dummy.scale.setScalar(0.9); dummy.updateMatrix();
           sprinkles.setMatrixAt(i, dummy.matrix);
@@ -950,64 +1712,64 @@ Yêu emm,</p>
         }
         sprinkles.instanceMatrix.needsUpdate = true;
         if (sprinkles.instanceColor) sprinkles.instanceColor.needsUpdate = true;
-        scene.add(sprinkles);
+        tg.add(sprinkles);
       } else if (CFG.decorStyle === 'theme') {
         if (CFG.trend === 'coquette') {
           const bc = tierIdx === 0 ? 4 : 3;
           for (let b = 0; b < bc; b++) {
             const a = (b / bc) * Math.PI * 2 + tierIdx * 0.5;
             const bow = createBow(CFG.ribbonHex, 0.62, 0.12, 0.25);
-            bow.position.set(Math.cos(a) * (dim.r + 0.03), curY + dim.h * 0.56, Math.sin(a) * (dim.r + 0.03));
+            bow.position.set(Math.cos(a) * (dim.r + 0.03), dim.h * 0.56, Math.sin(a) * (dim.r + 0.03));
             bow.rotation.y = -a + Math.PI / 2;
-            scene.add(bow);
+            tg.add(bow);
           }
         } else if (CFG.trend === 'y2k') {
           const rMat = new THREE.MeshStandardMaterial({ color: CFG.accentHex, metalness: 0.92, roughness: 0.12 });
           const ring = new THREE.Mesh(new THREE.TorusGeometry(dim.r + 0.06, 0.016, 10, 64), rMat);
           ring.rotation.x = Math.PI / 2 + (tierIdx % 2 === 0 ? 0.08 : -0.08);
-          ring.position.y = curY + dim.h * 0.5;
-          scene.add(ring);
+          ring.position.y = dim.h * 0.5;
+          tg.add(ring);
           const sGeo = new THREE.ExtrudeGeometry(starShape(0.11, 0.048), { depth: 0.03, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2 });
           sGeo.center();
           for (let s = 0; s < 4; s++) {
             const a = (s / 4) * Math.PI * 2 + tierIdx * 0.4;
             const sm = new THREE.Mesh(sGeo, rMat);
-            sm.position.set(Math.cos(a) * (dim.r + 0.04), curY + dim.h * 0.55, Math.sin(a) * (dim.r + 0.04));
+            sm.position.set(Math.cos(a) * (dim.r + 0.04), dim.h * 0.55, Math.sin(a) * (dim.r + 0.04));
             sm.rotation.y = -a + Math.PI / 2;
-            scene.add(sm);
+            tg.add(sm);
           }
         } else if (CFG.trend === 'matcha') {
           const wPts = [];
           for (let i = 0; i <= 48; i++) {
             const t = (i / 48) * Math.PI * 2;
             const rr = dim.r + 0.018;
-            wPts.push(new THREE.Vector3(Math.cos(t) * rr, curY + dim.h * 0.48 + Math.sin(t * 6) * 0.065, Math.sin(t) * rr));
+            wPts.push(new THREE.Vector3(Math.cos(t) * rr, dim.h * 0.48 + Math.sin(t * 6) * 0.065, Math.sin(t) * rr));
           }
           const wMesh = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(wPts, true), 64, 0.018, 8, true), pipingMat);
-          scene.add(wMesh);
+          tg.add(wMesh);
           const chGeo = new THREE.SphereGeometry(0.056, 14, 12);
           const chMat = new THREE.MeshPhysicalMaterial({ color: '#9F2B34', roughness: 0.14, clearcoat: 1.0 });
           const chCount = 4 + (tierDims.length - tierIdx);
           for (let c = 0; c < chCount; c++) {
             const a = (c / chCount) * Math.PI * 2 + 0.35;
             const ch = new THREE.Mesh(chGeo, chMat);
-            ch.position.set(Math.cos(a) * (dim.r * 0.72), curY + dim.h + 0.048, Math.sin(a) * (dim.r * 0.72));
+            ch.position.set(Math.cos(a) * (dim.r * 0.72), dim.h + 0.048, Math.sin(a) * (dim.r * 0.72));
             ch.castShadow = true;
-            scene.add(ch);
+            tg.add(ch);
           }
         } else if (CFG.trend === 'midnight') {
           const gMat = new THREE.MeshPhysicalMaterial({ color: CFG.accentHex || '#D4AF37', metalness: 0.94, roughness: 0.2, side: THREE.DoubleSide });
           const gb = new THREE.Mesh(new THREE.CylinderGeometry(dim.r + 0.008, dim.r + 0.008, dim.h * 0.18, 56, 1, true), gMat);
-          gb.position.y = curY + dim.h * 0.22;
-          scene.add(gb);
+          gb.position.y = dim.h * 0.22;
+          tg.add(gb);
           const gemGeo = new THREE.OctahedronGeometry(0.065, 0);
           const gemMat = new THREE.MeshPhysicalMaterial({ color: '#FFF8E7', metalness: 0.15, roughness: 0.05, clearcoat: 1 });
           for (let g = 0; g < 6; g++) {
             const a = (g / 6) * Math.PI * 2 + tierIdx * 0.3;
             const gm = new THREE.Mesh(gemGeo, gemMat);
-            gm.position.set(Math.cos(a) * (dim.r * 0.78), curY + dim.h + 0.06, Math.sin(a) * (dim.r * 0.78));
+            gm.position.set(Math.cos(a) * (dim.r * 0.78), dim.h + 0.06, Math.sin(a) * (dim.r * 0.78));
             gm.rotation.set(0.4, a, 0.2);
-            scene.add(gm);
+            tg.add(gm);
           }
         }
       }
@@ -1026,6 +1788,10 @@ Yêu emm,</p>
     cakeHit.layers.set(1);
     cakeHit.userData.isCake = true;
     scene.add(cakeHit);
+
+    const topGroup = new THREE.Group();
+    topGroup.position.y = topCakeY;
+    scene.add(topGroup);
 
     // 3D Sculpted Digit Toppers + Personalized Ornament
     function ptsShape(outer, holes = []) {
@@ -1069,17 +1835,17 @@ Yêu emm,</p>
     chars.forEach((ch, idx) => {
       const cx = startX + idx * (dWidth + dGap);
       const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, stemH + 0.06, 10), stemMat);
-      pin.position.set(cx, (stemH + 0.04) / 2 + topCakeY, zDigit);
-      scene.add(pin);
+      pin.position.set(cx, (stemH + 0.04) / 2, zDigit);
+      topGroup.add(pin);
       const geo = new THREE.ExtrudeGeometry(digitShape(ch), { depth: 0.16, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.032, bevelSegments: 3 });
       geo.computeBoundingBox();
       const b = geo.boundingBox;
       geo.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2);
       geo.scale(dScale, dScale, dScale);
       const m = new THREE.Mesh(geo, digitMat);
-      m.position.set(cx, topCakeY + stemH, zDigit);
+      m.position.set(cx, stemH, zDigit);
       m.castShadow = true;
-      scene.add(m);
+      topGroup.add(m);
     });
 
     const sideOff = Math.min(0.14, topR * 0.18);
@@ -1087,17 +1853,17 @@ Yêu emm,</p>
     if (CFG.topperStyle === 'digits') {
       if (CFG.trend === 'coquette') {
         const cb = createBow(CFG.ribbonHex, 0.72, 0.15, 0.25);
-        cb.position.set(0, topCakeY + 0.12, -topR * 0.42);
-        scene.add(cb);
+        cb.position.set(0, 0.12, -topR * 0.42);
+        topGroup.add(cb);
       } else if (CFG.trend === 'y2k') {
         const bs = new THREE.Mesh(
           new THREE.ExtrudeGeometry(starShape(0.14, 0.06), { depth: 0.035, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2 }),
           new THREE.MeshPhysicalMaterial({ color: CFG.accentHex, metalness: 0.92, roughness: 0.1, iridescence: 1 })
         );
         bs.geometry.center();
-        bs.position.set(topR * 0.46, topCakeY + 0.36, -topR * 0.28);
+        bs.position.set(topR * 0.46, 0.36, -topR * 0.28);
         bs.rotation.z = -0.22;
-        scene.add(bs);
+        topGroup.add(bs);
       }
     } else if (CFG.topperStyle === 'heart') {
       const hs = 0.13;
@@ -1110,16 +1876,16 @@ Yêu emm,</p>
       const hGeo = new THREE.ExtrudeGeometry(heart, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.02, bevelSegments: 3 });
       hGeo.center();
       const hp = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.48, 8), stemMat);
-      hp.position.set(totW / 2 + sideOff, topCakeY + 0.24, zDigit - 0.04); scene.add(hp);
+      hp.position.set(totW / 2 + sideOff, 0.24, zDigit - 0.04); topGroup.add(hp);
       const hm = new THREE.Mesh(hGeo, digitMat);
-      hm.position.set(totW / 2 + sideOff, topCakeY + 0.52, zDigit - 0.04); hm.rotation.z = -0.18; scene.add(hm);
+      hm.position.set(totW / 2 + sideOff, 0.52, zDigit - 0.04); hm.rotation.z = -0.18; topGroup.add(hm);
     } else if (CFG.topperStyle === 'star') {
       const sGeo = new THREE.ExtrudeGeometry(starShape(0.14, 0.06), { depth: 0.045, bevelEnabled: true, bevelThickness: 0.016, bevelSize: 0.015, bevelSegments: 2 });
       sGeo.center();
       const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.5, 8), stemMat);
-      sp.position.set(-totW / 2 - sideOff, topCakeY + 0.25, zDigit - 0.04); scene.add(sp);
+      sp.position.set(-totW / 2 - sideOff, 0.25, zDigit - 0.04); topGroup.add(sp);
       const sm = new THREE.Mesh(sGeo, digitMat);
-      sm.position.set(-totW / 2 - sideOff, topCakeY + 0.54, zDigit - 0.04); sm.rotation.z = 0.22; scene.add(sm);
+      sm.position.set(-totW / 2 - sideOff, 0.54, zDigit - 0.04); sm.rotation.z = 0.22; topGroup.add(sm);
     } else if (CFG.topperStyle === 'crown') {
       const cMat = new THREE.MeshPhysicalMaterial({ color: '#E2BD6B', metalness: 0.92, roughness: 0.16, side: THREE.DoubleSide });
       const cg = new THREE.Group();
@@ -1130,17 +1896,18 @@ Yêu emm,</p>
         const sp = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.11, 6), cMat);
         sp.position.set(Math.cos(a) * 0.155, 0.13, Math.sin(a) * 0.155); cg.add(sp);
       }
-      cg.position.set(totW / 2 - 0.02, topCakeY + stemH + 0.43, zDigit + 0.02);
+      cg.position.set(totW / 2 - 0.02, stemH + 0.43, zDigit + 0.02);
       cg.rotation.z = -0.24; cg.scale.setScalar(0.72);
-      scene.add(cg);
+      topGroup.add(cg);
     }
 
-    // Optional 3D Single-Sided Standing Greeting Card
+    // 3D Single-Sided Standing Greeting Card (visibility toggled via Settings)
     let cardHit = null;
-    if (CFG.showCard) {
-      const cardGroup = new THREE.Group();
-      cardGroup.position.set(1.44, 0, 1.24);
-      cardGroup.rotation.y = -0.38;
+    const cardGroup = new THREE.Group();
+    cardGroup.position.set(1.26, 0, 1.32);
+    cardGroup.rotation.y = -0.38;
+    cardGroup.visible = prefs.showCard;
+    {
       const cShadow = new THREE.Mesh(
         new THREE.PlaneGeometry(1.34, 1.02),
         new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.38 })
@@ -1194,11 +1961,15 @@ Yêu emm,</p>
       }
 
       const cardCanvas = document.createElement('canvas');
-      cardCanvas.width = 768; cardCanvas.height = 1024;
-      const cctx = cardCanvas.getContext('2d');
       const cw = 768, ch = 1024;
+      const cardHiDpi = isSoftwareGl ? 1.5 : 2;
+      cardCanvas.width = cw * cardHiDpi;
+      cardCanvas.height = ch * cardHiDpi;
+      const cctx = cardCanvas.getContext('2d');
 
       function paintExportCardCanvas() {
+        cctx.save();
+        cctx.setTransform(cardHiDpi, 0, 0, cardHiDpi, 0, 0);
         cctx.clearRect(0, 0, cw, ch);
 
         // Clean single-piece cotton stationery paper
@@ -1395,10 +2166,15 @@ Yêu emm,</p>
         visLines.forEach((ln, idx) => {
           if (ln) cctx.fillText(ln, textX, startY + idx * lh);
         });
+        cctx.restore();
       }
 
       paintExportCardCanvas();
-      const cardTex = new THREE.CanvasTexture(cardCanvas); cardTex.colorSpace = THREE.SRGBColorSpace;
+      const cardTex = new THREE.CanvasTexture(cardCanvas);
+      cardTex.colorSpace = THREE.SRGBColorSpace;
+      cardTex.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
+      cardTex.minFilter = THREE.LinearMipmapLinearFilter;
+      cardTex.magFilter = THREE.LinearFilter;
       if (document.fonts && document.fonts.ready) {
         Promise.all([
           document.fonts.ready,
@@ -1415,7 +2191,18 @@ Yêu emm,</p>
       const paperMat = new THREE.MeshStandardMaterial({ color: CFG.isDarkScene ? '#161822' : '#FCF7F0', roughness: 0.72, metalness: 0.04 });
       const cardBody = new THREE.Mesh(new THREE.BoxGeometry(cardW, cardH, 0.016), paperMat);
       cardBody.position.set(0, cardH / 2, 0); cardBody.castShadow = true; cardPivot.add(cardBody);
-      const cardFace = new THREE.Mesh(new THREE.PlaneGeometry(cardW - 0.014, cardH - 0.014), new THREE.MeshStandardMaterial({ map: cardTex, roughness: 0.44 }));
+      const cardFace = new THREE.Mesh(
+        new THREE.PlaneGeometry(cardW - 0.014, cardH - 0.014),
+        new THREE.MeshStandardMaterial({
+          map: cardTex,
+          roughness: 0.72,
+          metalness: 0.02,
+          envMapIntensity: 0.35,
+          polygonOffset: true,
+          polygonOffsetFactor: -1,
+          polygonOffsetUnits: -1
+        })
+      );
       cardFace.position.set(0, cardH / 2, 0.009); cardPivot.add(cardFace);
 
       cardHit = new THREE.Mesh(new THREE.BoxGeometry(cardW + 0.14, cardH + 0.14, 0.28), new THREE.MeshBasicMaterial({ visible: false }));
@@ -1425,11 +2212,14 @@ Yêu emm,</p>
       scene.add(cardGroup);
     }
 
-    // Optional Gift Boxes with Contact Shadows + Ribbon Bows (outside pedestal rim)
-    if (CFG.showGifts) {
+    // Optional Gift Boxes with Contact Shadows + Ribbon Bows
+    const giftsGroup = new THREE.Group();
+    giftsGroup.visible = prefs.showGifts;
+    scene.add(giftsGroup);
+    {
       const specs = [
-        { x: -1.32, z: 1.3, w: 0.56, h: 0.44, d: 0.56, ry: 0.34, bc: CFG.dripHex, rc: CFG.accentHex },
-        { x: -0.66, z: 1.64, w: 0.4, h: 0.32, d: 0.4, ry: -0.24, bc: CFG.pedestalHex, rc: CFG.ribbonHex },
+        { x: -1.18, z: 1.36, w: 0.54, h: 0.42, d: 0.54, ry: 0.34, bc: CFG.dripHex, rc: CFG.accentHex },
+        { x: -0.56, z: 1.66, w: 0.38, h: 0.3, d: 0.38, ry: -0.24, bc: CFG.pedestalHex, rc: CFG.ribbonHex },
       ];
       specs.forEach((sp) => {
         const bg = new THREE.Group();
@@ -1462,7 +2252,7 @@ Yêu emm,</p>
         bow.position.y = sp.h * 0.96 + 0.04;
         bow.rotation.x = -Math.PI / 2;
         bg.add(bow);
-        scene.add(bg);
+        giftsGroup.add(bg);
       });
     }
 
@@ -1534,7 +2324,7 @@ Yêu emm,</p>
       const hs = 0.92 + (i % 3) * 0.08;
       const ch = 0.34 * hs;
       const cg = new THREE.Group();
-      cg.position.set(p.x, topCakeY, p.z);
+      cg.position.set(p.x, 0, p.z);
       const cup = new THREE.Mesh(cupGeo, stemMat);
       cup.position.y = 0.016; cg.add(cup);
       const stick = new THREE.Mesh(stickGeo, candleStickMat);
@@ -1547,16 +2337,29 @@ Yêu emm,</p>
       fIn.position.y = 0.032 + ch + 0.03; fIn.scale.setScalar(p.scale); cg.add(fIn);
       const hit = new THREE.Mesh(hitGeo, hitMat);
       hit.position.y = 0.28; hit.layers.set(1); hit.userData.idx = i; cg.add(hit);
-      scene.add(cg);
+      topGroup.add(cg);
       candles.push({
         fOut, fIn, hit, lit: true, scale: 1, baseScale: p.scale,
-        wx: p.x, wy: topCakeY + 0.032 + ch + 0.04, wz: p.z
+        wx: p.x, wy: 0.032 + ch + 0.04, wz: p.z
       });
     });
 
-    const candleLight = new THREE.PointLight(CFG.flameLightHex, 1.9, 6.5, 1.6);
-    candleLight.position.set(0, topCakeY + 0.62, 0.15);
-    scene.add(candleLight);
+    const candleLight = new THREE.PointLight(CFG.flameLightHex, prefs.flameIntensity, 6.5, 1.6);
+    candleLight.position.set(0, 0.62, 0.15);
+    topGroup.add(candleLight);
+
+    const FLAME_COLORS = {
+      warm: { outer: '#FF9F2E', light: '#FFAE52' },
+      rose: { outer: '#FF7EB6', light: '#FF9ECB' },
+      cool: { outer: '#FFE4A3', light: '#FFF0C7' },
+    };
+    function applyFlameWarmth(id) {
+      const f = FLAME_COLORS[id] || FLAME_COLORS.warm;
+      prefs.flameWarmth = id;
+      flameOuterMat.color.set(f.outer);
+      candleLight.color.set(f.light);
+    }
+    applyFlameWarmth(prefs.flameWarmth);
 
     // Smoke Puff InstancedMesh
     const smokeCount = 28;
@@ -1613,7 +2416,7 @@ Yêu emm,</p>
         p.active = true;
         const a = Math.random() * Math.PI * 2;
         const sp = 1.4 + Math.random() * 2.8;
-        p.pos.set((Math.random() - 0.5) * 0.4, topCakeY + 0.85, (Math.random() - 0.5) * 0.4);
+        p.pos.set((Math.random() - 0.5) * 0.4, topGroup.position.y + 0.85, (Math.random() - 0.5) * 0.4);
         p.vel.set(Math.cos(a) * sp, 2.6 + Math.random() * 3.4, Math.sin(a) * sp);
         p.rot.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
         p.rvel.set((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10);
@@ -1623,40 +2426,72 @@ Yêu emm,</p>
 
     function applyCameraMode(mode, aspect) {
       const isPortrait = aspect < 0.85;
+      const isCompactSquare = aspect >= 0.85 && aspect < 1.25;
       const hTan = getHorizontalTan(aspect);
       if (mode === 'hero') {
         if (isPortrait) {
-          const camZ = THREE.MathUtils.clamp(1.92 / hTan + 1.38, 7.0, 9.8);
-          desiredCamPos.set(0, 3.05, camZ);
-          desiredLookAt.set(0, 0.82, 0.28);
+          const camZ = THREE.MathUtils.clamp(1.62 / hTan + 1.32, 6.45, 8.2);
+          desiredCamPos.set(0, 2.78, camZ);
+          desiredLookAt.set(0, 0.92, 0.22);
+        } else if (isCompactSquare) {
+          const camZ = THREE.MathUtils.clamp(1.78 / hTan + 1.15, 5.45, 6.5);
+          desiredCamPos.set(0, 2.68, camZ);
+          desiredLookAt.set(0, 1.15, 0.14);
         } else {
-          desiredCamPos.set(0, 2.6, 5.55);
+          desiredCamPos.set(0, 2.55, 5.4);
           desiredLookAt.set(0, 1.25, 0.08);
         }
       } else if (mode === 'close') {
         if (isPortrait) {
-          const camZ = THREE.MathUtils.clamp(1.16 / hTan, 3.5, 5.0);
-          desiredCamPos.set(0, topCakeY + 0.64, camZ);
-          desiredLookAt.set(0, topCakeY - 0.22, 0);
+          const camZ = THREE.MathUtils.clamp(1.06 / hTan, 3.25, 4.55);
+          desiredCamPos.set(0.24, topCakeY + 0.62, camZ);
+          desiredLookAt.set(0, topCakeY - 0.18, 0);
+        } else if (isCompactSquare) {
+          const camZ = THREE.MathUtils.clamp(0.98 / hTan, 2.65, 3.35);
+          desiredCamPos.set(0.34, topCakeY + 0.62, camZ);
+          desiredLookAt.set(0, topCakeY - 0.12, 0);
         } else {
-          desiredCamPos.set(0, topCakeY + 0.58, 2.85);
-          desiredLookAt.set(0, topCakeY - 0.14, 0);
+          desiredCamPos.set(0.42, topCakeY + 0.62, 2.48);
+          desiredLookAt.set(0, topCakeY - 0.1, 0);
+        }
+      } else if (mode === 'top') {
+        if (isPortrait) {
+          const camZ = THREE.MathUtils.clamp(1.05 / hTan, 1.5, 2.45);
+          desiredCamPos.set(0, topCakeY + 4.05, camZ);
+          desiredLookAt.set(0, topCakeY * 0.68, 0);
+        } else if (isCompactSquare) {
+          desiredCamPos.set(0, topCakeY + 3.6, 1.2);
+          desiredLookAt.set(0, topCakeY * 0.68, 0);
+        } else {
+          desiredCamPos.set(0, topCakeY + 3.3, 1.2);
+          desiredLookAt.set(0, topCakeY * 0.68, 0);
         }
       } else if (mode === 'card') {
-        const d = isPortrait ? THREE.MathUtils.clamp(0.46 / hTan, 1.85, 2.55) : 2.05;
-        desiredCamPos.set(1.44 - 0.371 * d, 0.56 + 0.24 * d, 1.24 + 0.929 * d);
-        desiredLookAt.set(1.44, 0.48, 1.24);
+        const d = isPortrait
+          ? THREE.MathUtils.clamp(0.42 / hTan, 1.48, 1.92)
+          : isCompactSquare
+            ? THREE.MathUtils.clamp(0.39 / hTan, 1.52, 1.88)
+            : 1.58;
+        desiredCamPos.set(1.286 - 0.367 * d, 0.488 + 0.15 * d, 1.255 + 0.918 * d);
+        desiredLookAt.set(1.286, 0.488, 1.255);
       }
     }
 
+    const camBtns = {
+      hero: document.getElementById('cam-hero'),
+      close: document.getElementById('cam-close'),
+      top: document.getElementById('cam-top'),
+      card: document.getElementById('cam-card'),
+    };
     function setCamera(mode) {
       activeCamMode = mode;
       userOrbited = false;
+      Object.entries(camBtns).forEach(([k, el]) => el?.classList.toggle('active', k === mode));
       const aspect = camera.aspect || 1;
       syncControlBounds(aspect);
       applyCameraMode(mode, aspect);
       if (mode === 'hero') {
-        controls.autoRotate = !isSoftwareGl && CFG.autoRotate !== false;
+        controls.autoRotate = !isSoftwareGl && prefs.autoRotate;
       } else {
         controls.autoRotate = false;
       }
@@ -1665,6 +2500,7 @@ Yêu emm,</p>
 
     let wishTimer = null;
     function scheduleCardReveal() {
+      if (!prefs.autoRevealCard) return;
       if (wishTimer) clearTimeout(wishTimer);
       wishTimer = setTimeout(() => {
         wishTimer = null;
@@ -1690,12 +2526,12 @@ Yêu emm,</p>
         if (c.lit) {
           c.lit = false;
           any = true;
-          spawnSmoke(c.wx, c.wy, c.wz);
+          spawnSmoke(c.wx, topGroup.position.y + c.wy, c.wz);
         }
       });
       if (any) {
         playWhoosh();
-        if (CFG.autoConfettiOnBlow) {
+        if (prefs.autoConfettiOnBlow) {
           burstConfetti();
           playPop();
         }
@@ -1707,39 +2543,43 @@ Yêu emm,</p>
     function relightAll() {
       if (wishTimer) { clearTimeout(wishTimer); wishTimer = null; }
       candles.forEach((c) => { c.lit = true; });
-      controls.autoRotate = !isSoftwareGl && CFG.autoRotate !== false;
+      controls.autoRotate = !isSoftwareGl && prefs.autoRotate;
       syncBlowButton();
     }
 
     btnBlow.addEventListener('click', () => {
       if (candles.some((c) => c.lit)) {
-        moreDrawer.classList.remove('open');
-        btnMore.classList.remove('active');
-        btnMore.setAttribute('aria-expanded', 'false');
+        closeSettingsDrawer();
         blowAll(true);
       } else {
         relightAll();
       }
     });
     btnConfetti.addEventListener('click', () => { playPop(); burstConfetti(); });
-    document.getElementById('cam-hero').addEventListener('click', () => setCamera('hero'));
-    document.getElementById('cam-close').addEventListener('click', () => setCamera('close'));
-    document.getElementById('cam-card').addEventListener('click', () => setCamera('card'));
+    camBtns.hero.addEventListener('click', () => setCamera('hero'));
+    camBtns.close.addEventListener('click', () => setCamera('close'));
+    camBtns.top.addEventListener('click', () => setCamera('top'));
+    camBtns.card.addEventListener('click', () => setCamera('card'));
 
     const raycaster = new THREE.Raycaster();
     raycaster.layers.set(1);
     const ptr = new THREE.Vector2();
     const interactiveObjs = [...candles.map((c) => c.hit), cakeHit];
     if (cardHit) interactiveObjs.push(cardHit);
-    let downX = 0, downY = 0, lastMove = 0;
+    let downX = 0, downY = 0, lastMove = 0, lastEmptyTapTime = 0, lastEmptyTapX = 0, lastEmptyTapY = 0;
 
     renderer.domElement.addEventListener('pointerdown', (e) => {
       downX = e.clientX; downY = e.clientY;
-      if (moreDrawer.classList.contains('open')) {
-        moreDrawer.classList.remove('open');
-        btnMore.classList.remove('active');
-        btnMore.setAttribute('aria-expanded', 'false');
-      }
+      if (moreDrawer.classList.contains('open')) closeSettingsDrawer();
+    });
+    renderer.domElement.addEventListener('dblclick', (e) => {
+      if (!experienceStarted) return;
+      const r = renderer.domElement.getBoundingClientRect();
+      ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+      raycaster.setFromCamera(ptr, camera);
+      const hits = raycaster.intersectObjects(interactiveObjs, false).filter((h) => !h.object.userData.isCard || cardGroup.visible);
+      if (hits.length === 0) openSettingsDrawer();
     });
     renderer.domElement.addEventListener('pointerup', (e) => {
       if ((e.clientX - downX) ** 2 + (e.clientY - downY) ** 2 > 36) return;
@@ -1747,8 +2587,9 @@ Yêu emm,</p>
       ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
       ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
       raycaster.setFromCamera(ptr, camera);
-      const hits = raycaster.intersectObjects(interactiveObjs, false);
+      const hits = raycaster.intersectObjects(interactiveObjs, false).filter((h) => !h.object.userData.isCard || cardGroup.visible);
       if (hits.length > 0) {
+        lastEmptyTapTime = 0;
         const hitObj = hits[0].object;
         if (hitObj.userData.isCard) {
           cardModal.classList.add('open');
@@ -1764,12 +2605,22 @@ Yêu emm,</p>
         if (c) {
           const wasLit = c.lit;
           c.lit = !c.lit;
-          if (!c.lit) spawnSmoke(c.wx, c.wy, c.wz);
+          if (!c.lit) spawnSmoke(c.wx, topGroup.position.y + c.wy, c.wz);
           syncBlowButton();
           if (wasLit && candles.every((cd) => !cd.lit)) {
-            if (CFG.autoConfettiOnBlow) { burstConfetti(); playPop(); }
+            if (prefs.autoConfettiOnBlow) { burstConfetti(); playPop(); }
             scheduleCardReveal();
           }
+        }
+      } else if (experienceStarted && e.pointerType === 'touch') {
+        const nowTap = performance.now();
+        if (nowTap - lastEmptyTapTime < 340 && (e.clientX - lastEmptyTapX) ** 2 + (e.clientY - lastEmptyTapY) ** 2 < 900) {
+          lastEmptyTapTime = 0;
+          openSettingsDrawer();
+        } else {
+          lastEmptyTapTime = nowTap;
+          lastEmptyTapX = e.clientX;
+          lastEmptyTapY = e.clientY;
         }
       }
     });
@@ -1781,21 +2632,28 @@ Yêu emm,</p>
       ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
       ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
       raycaster.setFromCamera(ptr, camera);
-      const hits = raycaster.intersectObjects(interactiveObjs, false);
+      const hits = raycaster.intersectObjects(interactiveObjs, false).filter((h) => !h.object.userData.isCard || cardGroup.visible);
       renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
     });
 
     let micStream = null, micCtx = null, micAnalyser = null, micData = null, micActive = false, blowAcc = 0, blowIntensity = 0, cooldown = 0, lastMicTime = 0;
+    function syncMicMeterVisibility() {
+      if (micActive && prefs.showMicMeter) micBar.classList.add('visible');
+      else micBar.classList.remove('visible');
+    }
     function stopMic() {
       micActive = false; blowIntensity = 0; blowAcc = 0;
       if (micStream) { micStream.getTracks().forEach((t) => t.stop()); micStream = null; }
       if (micCtx) { micCtx.close().catch(() => {}); micCtx = null; }
       micBar.classList.remove('visible');
       btnMic.classList.remove('active');
+      if (micBtnLabel) micBtnLabel.textContent = 'Bật Micro thổi nến';
+      preBtnMic.textContent = 'Cấp quyền';
+      preBtnMic.classList.remove('active');
     }
 
-    btnMic.addEventListener('click', async () => {
-      if (micActive) { stopMic(); return; }
+    async function enableMic() {
+      if (micActive) return true;
       try {
         micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
         const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1808,13 +2666,315 @@ Yêu emm,</p>
         src.connect(micAnalyser);
         micData = new Uint8Array(micAnalyser.frequencyBinCount);
         micActive = true; blowAcc = 0; lastMicTime = performance.now();
-        micBar.classList.add('visible');
-        micLabel.textContent = 'Thổi nhẹ vào micro để tắt nến';
         btnMic.classList.add('active');
+        if (micBtnLabel) micBtnLabel.textContent = 'Tắt Micro thổi nến';
+        preBtnMic.textContent = 'Đã bật';
+        preBtnMic.classList.add('active');
+        preMicStatus.textContent = 'Đã sẵn sàng thổi nến';
+        preMicStatus.className = 'prestart-meta ok';
+        syncMicMeterVisibility();
+        return true;
       } catch {
-        micBar.classList.add('visible');
-        micLabel.textContent = 'Không thể truy cập micro trên trình duyệt này.';
+        preMicStatus.textContent = 'Không thể truy cập micro (có thể chạm bánh để thổi)';
+        preMicStatus.className = 'prestart-meta err';
+        return false;
       }
+    }
+
+    btnMic.addEventListener('click', () => {
+      if (micActive) stopMic();
+      else enableMic();
+    });
+    preBtnMic.addEventListener('click', () => {
+      if (micActive) {
+        stopMic();
+        preMicStatus.textContent = 'Đã tắt micro (chỉ dùng chạm nến)';
+        preMicStatus.className = 'prestart-meta';
+      } else {
+        enableMic();
+      }
+    });
+
+    // Pro Settings Control Bindings
+    const swAutoRotate = document.getElementById('sw-autorotate');
+    const rngRotSpeed = document.getElementById('rng-rotspeed');
+    const valRotSpeed = document.getElementById('val-rotspeed');
+    const rngExplode = document.getElementById('rng-explode');
+    const valExplode = document.getElementById('val-explode');
+    const rngFov = document.getElementById('rng-fov');
+    const valFov = document.getElementById('val-fov');
+    const rngExposure = document.getElementById('rng-exposure');
+    const valExposure = document.getElementById('val-exposure');
+    const rngKey = document.getElementById('rng-key');
+    const valKey = document.getElementById('val-key');
+    const rngHemi = document.getElementById('rng-hemi');
+    const valHemi = document.getElementById('val-hemi');
+    const rngCandleLight = document.getElementById('rng-candlelight');
+    const valCandleLight = document.getElementById('val-candlelight');
+    const pickBg = document.getElementById('pick-bg');
+    const swCard3d = document.getElementById('sw-card3d');
+    const swGifts = document.getElementById('sw-gifts');
+    const swAutoConfetti = document.getElementById('sw-autoconfetti');
+    const rngVol = document.getElementById('rng-vol');
+    const valVol = document.getElementById('val-vol');
+    const swSfx = document.getElementById('sw-sfx');
+    const rngMicSens = document.getElementById('rng-micsens');
+    const valMicSens = document.getElementById('val-micsens');
+    const swMicMeter = document.getElementById('sw-micmeter');
+    const swCleanHide = document.getElementById('sw-cleanhide');
+    const swAutoReveal = document.getElementById('sw-autoreveal');
+    const prefsNotice = document.getElementById('prefs-notice');
+
+    const flameBtns = {
+      warm: document.getElementById('flame-warm'),
+      rose: document.getElementById('flame-rose'),
+      cool: document.getElementById('flame-cool'),
+    };
+    const swatchBtns = Array.from(moreDrawer.querySelectorAll('.swatch-btn'));
+
+    function syncAllControlsUi() {
+      selTrack.value = prefs.musicTrack;
+      preSelTrack.value = prefs.musicTrack;
+      preSwMusic.classList.toggle('on', !!prefs.autoStartMusic);
+      preSwMusic.setAttribute('aria-checked', prefs.autoStartMusic ? 'true' : 'false');
+      preModeClean.classList.toggle('active', !!prefs.cleanHideDock);
+      preModeDock.classList.toggle('active', !prefs.cleanHideDock);
+
+      swAutoRotate.classList.toggle('on', !!prefs.autoRotate);
+      rngRotSpeed.value = String(prefs.rotateSpeed);
+      valRotSpeed.textContent = Number(prefs.rotateSpeed).toFixed(2) + 'x';
+      rngExplode.value = String(prefs.explodeAmount);
+      valExplode.textContent = Math.round(prefs.explodeAmount * 100) + '%';
+      rngFov.value = String(prefs.fov);
+      valFov.textContent = Math.round(prefs.fov) + '°';
+
+      rngExposure.value = String(prefs.exposure);
+      valExposure.textContent = Number(prefs.exposure).toFixed(2);
+      rngKey.value = String(prefs.keyIntensity);
+      valKey.textContent = Number(prefs.keyIntensity).toFixed(2);
+      rngHemi.value = String(prefs.hemiIntensity);
+      valHemi.textContent = Number(prefs.hemiIntensity).toFixed(2);
+      rngCandleLight.value = String(prefs.flameIntensity);
+      valCandleLight.textContent = Number(prefs.flameIntensity).toFixed(2);
+
+      Object.entries(flameBtns).forEach(([k, b]) => b.classList.toggle('active', k === prefs.flameWarmth));
+      pickBg.value = prefs.bgHex;
+      swatchBtns.forEach((sb) => sb.classList.toggle('active', sb.getAttribute('data-bg')?.toLowerCase() === String(prefs.bgHex).toLowerCase()));
+
+      swCard3d.classList.toggle('on', !!prefs.showCard);
+      swGifts.classList.toggle('on', !!prefs.showGifts);
+      swAutoConfetti.classList.toggle('on', !!prefs.autoConfettiOnBlow);
+
+      rngVol.value = String(prefs.musicVolume);
+      valVol.textContent = Math.round(prefs.musicVolume * 100) + '%';
+      swSfx.classList.toggle('on', !!prefs.sfxEnabled);
+      rngMicSens.value = String(prefs.micSensitivity);
+      valMicSens.textContent = Math.round(prefs.micSensitivity * 100) + '%';
+      swMicMeter.classList.toggle('on', !!prefs.showMicMeter);
+      swCleanHide.classList.toggle('on', !!prefs.cleanHideDock);
+      swAutoReveal.classList.toggle('on', !!prefs.autoRevealCard);
+    }
+    syncAllControlsUi();
+
+    document.getElementById('tog-autorotate').addEventListener('click', () => {
+      prefs.autoRotate = !prefs.autoRotate;
+      controls.autoRotate = !isSoftwareGl && prefs.autoRotate;
+      syncAllControlsUi();
+    });
+    rngRotSpeed.addEventListener('input', () => {
+      prefs.rotateSpeed = Number(rngRotSpeed.value);
+      controls.autoRotateSpeed = prefs.rotateSpeed;
+      valRotSpeed.textContent = prefs.rotateSpeed.toFixed(2) + 'x';
+    });
+    rngExplode.addEventListener('input', () => {
+      prefs.explodeAmount = Number(rngExplode.value);
+      valExplode.textContent = Math.round(prefs.explodeAmount * 100) + '%';
+    });
+    rngFov.addEventListener('input', () => {
+      prefs.fov = Number(rngFov.value);
+      valFov.textContent = Math.round(prefs.fov) + '°';
+      const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
+      camera.fov = getResponsiveFov(aspect);
+      camera.updateProjectionMatrix();
+      syncControlBounds(aspect);
+    });
+    rngExposure.addEventListener('input', () => {
+      prefs.exposure = Number(rngExposure.value);
+      renderer.toneMappingExposure = prefs.exposure;
+      valExposure.textContent = prefs.exposure.toFixed(2);
+    });
+    rngKey.addEventListener('input', () => {
+      prefs.keyIntensity = Number(rngKey.value);
+      keyLight.intensity = prefs.keyIntensity;
+      valKey.textContent = prefs.keyIntensity.toFixed(2);
+    });
+    rngHemi.addEventListener('input', () => {
+      prefs.hemiIntensity = Number(rngHemi.value);
+      hemiLight.intensity = prefs.hemiIntensity;
+      valHemi.textContent = prefs.hemiIntensity.toFixed(2);
+    });
+    rngCandleLight.addEventListener('input', () => {
+      prefs.flameIntensity = Number(rngCandleLight.value);
+      valCandleLight.textContent = prefs.flameIntensity.toFixed(2);
+    });
+    Object.entries(flameBtns).forEach(([id, btn]) => {
+      btn.addEventListener('click', () => {
+        applyFlameWarmth(id);
+        syncAllControlsUi();
+      });
+    });
+    swatchBtns.forEach((sb) => {
+      sb.addEventListener('click', () => {
+        const bg = sb.getAttribute('data-bg');
+        if (bg) { applyBackgroundHex(bg); syncAllControlsUi(); }
+      });
+    });
+    pickBg.addEventListener('input', () => {
+      applyBackgroundHex(pickBg.value);
+      syncAllControlsUi();
+    });
+    document.getElementById('btn-reset-bg').addEventListener('click', () => {
+      applyBackgroundHex(CFG.bgHex);
+      syncAllControlsUi();
+    });
+    document.getElementById('tog-card3d').addEventListener('click', () => {
+      prefs.showCard = !prefs.showCard;
+      cardGroup.visible = prefs.showCard;
+      syncAllControlsUi();
+    });
+    document.getElementById('tog-gifts').addEventListener('click', () => {
+      prefs.showGifts = !prefs.showGifts;
+      giftsGroup.visible = prefs.showGifts;
+      syncAllControlsUi();
+    });
+    document.getElementById('tog-autoconfetti').addEventListener('click', () => {
+      prefs.autoConfettiOnBlow = !prefs.autoConfettiOnBlow;
+      syncAllControlsUi();
+    });
+    rngVol.addEventListener('input', () => {
+      prefs.musicVolume = Number(rngVol.value);
+      valVol.textContent = Math.round(prefs.musicVolume * 100) + '%';
+      if (musicGain && audioCtx) musicGain.gain.setValueAtTime(prefs.musicVolume, audioCtx.currentTime);
+      if (customAudioEl) customAudioEl.volume = prefs.musicVolume;
+    });
+    document.getElementById('tog-sfx').addEventListener('click', () => {
+      prefs.sfxEnabled = !prefs.sfxEnabled;
+      if (sfxGain && audioCtx) sfxGain.gain.setValueAtTime(prefs.sfxEnabled ? 1 : 0, audioCtx.currentTime);
+      syncAllControlsUi();
+    });
+    rngMicSens.addEventListener('input', () => {
+      prefs.micSensitivity = Number(rngMicSens.value);
+      valMicSens.textContent = Math.round(prefs.micSensitivity * 100) + '%';
+    });
+    document.getElementById('tog-micmeter').addEventListener('click', () => {
+      prefs.showMicMeter = !prefs.showMicMeter;
+      syncMicMeterVisibility();
+      syncAllControlsUi();
+    });
+    document.getElementById('tog-cleanhide').addEventListener('click', () => {
+      prefs.cleanHideDock = !prefs.cleanHideDock;
+      syncAllControlsUi();
+      syncDockVisibility();
+    });
+    document.getElementById('tog-autoreveal').addEventListener('click', () => {
+      prefs.autoRevealCard = !prefs.autoRevealCard;
+      syncAllControlsUi();
+    });
+
+    function capturePngSnapshot() {
+      const wasOpen = moreDrawer.classList.contains('open');
+      if (wasOpen) {
+        moreDrawer.classList.remove('open');
+        iconDock.classList.add('hidden-clean');
+      }
+      renderer.render(scene, camera);
+      const url = renderer.domElement.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.download = 'sinh-nhat-3d-' + (CFG.recipientName || 'photo').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png';
+      a.href = url;
+      a.click();
+      if (wasOpen) {
+        moreDrawer.classList.add('open');
+        syncDockVisibility();
+      }
+    }
+    btnSnapStage.addEventListener('click', capturePngSnapshot);
+    btnSnapCapture.addEventListener('click', capturePngSnapshot);
+
+    function enterCleanCaptureNow() {
+      experienceStarted = true;
+      openedFromPrestart = false;
+      preOverlay.classList.remove('open');
+      prefs.cleanHideDock = true;
+      syncAllControlsUi();
+      closeSettingsDrawer();
+    }
+    btnCleanHide.addEventListener('click', enterCleanCaptureNow);
+    btnCleanNow.addEventListener('click', enterCleanCaptureNow);
+
+    document.getElementById('btn-save-prefs').addEventListener('click', () => {
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+        prefsNotice.textContent = 'Đã lưu cấu hình vào trình duyệt.';
+        prefsNotice.style.display = 'block';
+        setTimeout(() => { prefsNotice.style.display = 'none'; }, 2400);
+      } catch {}
+    });
+    document.getElementById('btn-reset-prefs').addEventListener('click', () => {
+      Object.assign(prefs, DEFAULT_PREFS);
+      try { localStorage.removeItem(PREFS_KEY); } catch {}
+      renderer.toneMappingExposure = prefs.exposure;
+      keyLight.intensity = prefs.keyIntensity;
+      hemiLight.intensity = prefs.hemiIntensity;
+      controls.autoRotate = !isSoftwareGl && prefs.autoRotate;
+      controls.autoRotateSpeed = prefs.rotateSpeed;
+      cardGroup.visible = prefs.showCard;
+      giftsGroup.visible = prefs.showGifts;
+      applyFlameWarmth(prefs.flameWarmth);
+      applyBackgroundHex(prefs.bgHex);
+      const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
+      camera.fov = getResponsiveFov(aspect);
+      camera.updateProjectionMatrix();
+      syncControlBounds(aspect);
+      syncMicMeterVisibility();
+      syncAllControlsUi();
+      syncDockVisibility();
+      prefsNotice.textContent = 'Đã khôi phục toàn bộ thiết lập mặc định.';
+      prefsNotice.style.display = 'block';
+      setTimeout(() => { prefsNotice.style.display = 'none'; }, 2400);
+    });
+
+    // Pre-Start Permission Gate Event Handlers
+    preSwMusic.addEventListener('click', () => {
+      prefs.autoStartMusic = !prefs.autoStartMusic;
+      syncAllControlsUi();
+    });
+    preSelTrack.addEventListener('change', () => {
+      prefs.musicTrack = preSelTrack.value;
+      selTrack.value = preSelTrack.value;
+      if (preSelTrack.value === 'custom' && !customAudioEl) audioFileInput.click();
+    });
+    preModeClean.addEventListener('click', () => {
+      prefs.cleanHideDock = true;
+      syncAllControlsUi();
+    });
+    preModeDock.addEventListener('click', () => {
+      prefs.cleanHideDock = false;
+      syncAllControlsUi();
+    });
+    preBtnSettings.addEventListener('click', () => {
+      openedFromPrestart = true;
+      preOverlay.classList.remove('open');
+      openSettingsDrawer();
+    });
+    preBtnStart.addEventListener('click', () => {
+      experienceStarted = true;
+      openedFromPrestart = false;
+      ensureAudio();
+      if (prefs.autoStartMusic && !musicPlaying) toggleMusic(true);
+      preOverlay.classList.remove('open');
+      syncMicMeterVisibility();
+      syncDockVisibility();
     });
 
     window.addEventListener('resize', () => {
@@ -1835,6 +2995,12 @@ Yêu emm,</p>
       const dt = Math.min(clock.getDelta(), 0.08);
       const elapsed = clock.getElapsedTime();
 
+      const explodeGap = prefs.explodeAmount * 0.42;
+      tierGroups.forEach((tg, idx) => {
+        tg.group.position.y = THREE.MathUtils.damp(tg.group.position.y, tg.baseY + idx * explodeGap, 10, dt);
+      });
+      topGroup.position.y = THREE.MathUtils.damp(topGroup.position.y, topCakeY + tierGroups.length * explodeGap, 10, dt);
+
       if (micActive && micAnalyser && micData) {
         const now = performance.now();
         const mdt = Math.min((now - lastMicTime) / 1000, 0.1);
@@ -1847,7 +3013,7 @@ Yêu emm,</p>
         const score = ((low / Math.max(1, lowBins - 1)) * 0.72 + (full / Math.max(1, micData.length - 1)) * 0.28) / 255;
         blowIntensity = Math.min(1, Math.max(0, (score - 0.12) / 0.36));
         if (now > cooldown) {
-          if (blowIntensity > 0.34) blowAcc = Math.min(1, blowAcc + mdt * (1.4 + blowIntensity * 2.4));
+          if (blowIntensity > prefs.micSensitivity) blowAcc = Math.min(1, blowAcc + mdt * (1.4 + blowIntensity * 2.4));
           else blowAcc = Math.max(0, blowAcc - mdt * 1.9);
           micFill.style.transform = 'scaleX(' + Math.max(0.02, blowAcc) + ')';
           if (blowAcc >= 1) { blowAcc = 0; cooldown = now + 1500; blowAll(true); }
@@ -1884,7 +3050,7 @@ Yêu emm,</p>
           c.fOut.rotation.z = sw; c.fIn.rotation.z = sw * 0.75;
         }
       });
-      candleLight.intensity = THREE.MathUtils.damp(candleLight.intensity, lit > 0 ? 1.8 : 0, 10, dt);
+      candleLight.intensity = THREE.MathUtils.damp(candleLight.intensity, lit > 0 ? prefs.flameIntensity : 0, 10, dt);
 
       let confDirty = false;
       for (let i = 0; i < confCount; i++) {

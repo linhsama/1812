@@ -131,7 +131,7 @@ Yêu emm &lt;3" />
     }
     .prestart-overlay.open { display: flex; }
     .prestart-card {
-      width: min(416px, 100%);
+      width: min(352px, 100%);
       max-height: calc(100dvh - 28px);
       overflow-y: auto;
       margin: auto;
@@ -139,56 +139,29 @@ Yêu emm &lt;3" />
       border: 1px solid rgba(24, 24, 27, 0.12);
       border-radius: 20px;
       box-shadow: 0 28px 64px rgba(0, 0, 0, 0.36);
-      padding: 22px 20px;
+      padding: 24px 22px 20px;
       color: #0F172A;
+      text-align: center;
       animation: cardReveal 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .prestart-title {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 600;
       line-height: 1.3;
-      margin: 0 0 4px;
+      margin: 0 0 8px;
     }
     .prestart-sub {
-      font-size: 12.5px;
+      font-size: 13px;
       color: #475569;
       line-height: 1.5;
-      margin: 0 0 16px;
+      margin: 0 0 18px;
     }
-    .prestart-list {
-      border-top: 1px solid rgba(24, 24, 27, 0.12);
-      margin-bottom: 16px;
-    }
-    .prestart-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(24, 24, 27, 0.12);
-    }
-    .prestart-row-col {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 8px;
-    }
-    .prestart-label {
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.35;
-    }
-    .prestart-meta {
-      font-size: 11.5px;
-      color: #475569;
-      margin-top: 2px;
-    }
-    .prestart-meta.ok { color: #BE4B6B; font-weight: 600; }
-    .prestart-meta.err { color: #f43f5e; font-weight: 500; }
-    .prestart-footer {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 8px;
+    .prestart-start-btn {
+      width: 100%;
+      min-height: 44px;
+      font-size: 13.5px;
+      border-radius: 12px;
     }
 
     /* Pro Studio Settings Popover */
@@ -611,8 +584,8 @@ Yêu emm &lt;3" />
       .toggle-row { min-height: 44px; padding: 9px 10px; font-size: 12.5px; }
       .seg-tab { min-height: 38px; font-size: 11px; padding: 7px 3px; }
       .sel { font-size: 16px; }
-      .prestart-card { padding: 18px 16px; border-radius: 18px; }
-      .prestart-title { font-size: 19px; }
+      .prestart-card { padding: 20px 18px 18px; border-radius: 18px; }
+      .prestart-title { font-size: 18.5px; }
       .more-drawer {
         left: 8px;
         right: 8px;
@@ -636,7 +609,6 @@ Yêu emm &lt;3" />
       .card-close { width: 34px; height: 34px; top: 14px; right: 14px; }
     }
     @media (max-width: 390px) {
-      .prestart-footer { grid-template-columns: 1fr; }
       .drawer-row-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .seg-tab { font-size: 10.5px; }
       .card-sheet { padding: 76px 22px 64px; min-height: 350px; }
@@ -686,55 +658,12 @@ Chúc em sinh nhật vui vẻ,
 Yêu emm &lt;3</p>
   </div>
 
-  <!-- Pre-Start Permission & Clean Capture Gate -->
-  <div class="prestart-overlay open" id="prestart-overlay" role="dialog" aria-modal="true" aria-label="Chuẩn bị trước khi bắt đầu">
+  <!-- Pre-Start Permission Gate -->
+  <div class="prestart-overlay open" id="prestart-overlay" role="dialog" aria-modal="true" aria-label="Xin quyền trước khi bắt đầu">
     <div class="prestart-card">
       <h1 class="prestart-title">Chúc Mừng Sinh Nhật Chúc Ngọc</h1>
-      <p class="prestart-sub">Thiết lập quyền micro, âm thanh và ẩn giao diện trước khi bắt đầu để chụp ảnh hoặc quay clip gọn đẹp.</p>
-
-      <div class="prestart-list">
-        <div class="prestart-row">
-          <div>
-            <div class="prestart-label">Micro thổi nến</div>
-            <div class="prestart-meta" id="pre-mic-status">Chưa cấp quyền (tùy chọn)</div>
-          </div>
-          <button class="btn btn-sm" id="pre-btn-mic" type="button">Cấp quyền</button>
-        </div>
-
-        <div class="prestart-row prestart-row-col">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-            <div>
-              <div class="prestart-label">Nhạc chúc mừng &amp; âm thanh</div>
-              <div class="prestart-meta">Tự phát giai điệu khi nhấn Bắt đầu</div>
-            </div>
-            <button class="switch-track on" id="pre-sw-music" type="button" role="switch" aria-checked="true" aria-label="Tự phát nhạc khi bắt đầu">
-              <span class="switch-knob"></span>
-            </button>
-          </div>
-          <select class="sel" id="pre-sel-track" aria-label="Chọn giai điệu chúc mừng">
-            <option value="music-box">Hộp nhạc ấm áp</option>
-            <option value="piano-ballad">Piano Ballad</option>
-            <option value="birthday-pop">Birthday Pop</option>
-            <option value="custom">Nhạc tự chọn (MP3 / WAV)</option>
-          </select>
-        </div>
-
-        <div class="prestart-row prestart-row-col" style="border-bottom:0;padding-bottom:4px;">
-          <div>
-            <div class="prestart-label">Hiển thị khi bắt đầu</div>
-            <div class="prestart-meta">Chế độ sạch ẩn toàn bộ nút và hướng dẫn để quay chụp</div>
-          </div>
-          <div class="drawer-actions">
-            <button class="btn active" id="pre-mode-clean" type="button">Quay / Chụp sạch</button>
-            <button class="btn" id="pre-mode-dock" type="button">Hiện nút cài đặt</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="prestart-footer">
-        <button class="btn" id="pre-btn-settings" type="button">Cài đặt chi tiết</button>
-        <button class="btn btn-accent" id="pre-btn-start" type="button">Bắt đầu ngay</button>
-      </div>
+      <p class="prestart-sub">Cho phép dùng micro để thổi nến và phát nhạc chúc mừng.</p>
+      <button class="btn btn-accent prestart-start-btn" id="pre-btn-start" type="button">Bật micro &amp; Bắt đầu</button>
     </div>
   </div>
 
@@ -1107,13 +1036,6 @@ Yêu emm &lt;3</p>
 
     const rootEl = document.getElementById('canvas-root');
     const preOverlay = document.getElementById('prestart-overlay');
-    const preBtnMic = document.getElementById('pre-btn-mic');
-    const preMicStatus = document.getElementById('pre-mic-status');
-    const preSwMusic = document.getElementById('pre-sw-music');
-    const preSelTrack = document.getElementById('pre-sel-track');
-    const preModeClean = document.getElementById('pre-mode-clean');
-    const preModeDock = document.getElementById('pre-mode-dock');
-    const preBtnSettings = document.getElementById('pre-btn-settings');
     const preBtnStart = document.getElementById('pre-btn-start');
 
     const iconDock = document.getElementById('icon-dock');
@@ -1145,7 +1067,6 @@ Yêu emm &lt;3</p>
     const micFill = document.getElementById('mic-fill');
 
     let experienceStarted = false;
-    let openedFromPrestart = false;
 
     function syncDockVisibility() {
       if (!experienceStarted && preOverlay.classList.contains('open')) {
@@ -1171,10 +1092,6 @@ Yêu emm &lt;3</p>
       moreDrawer.classList.remove('open');
       btnMore.classList.remove('active');
       btnMore.setAttribute('aria-expanded', 'false');
-      if (openedFromPrestart && !experienceStarted) {
-        openedFromPrestart = false;
-        preOverlay.classList.add('open');
-      }
       syncDockVisibility();
     }
 
@@ -1391,19 +1308,15 @@ Yêu emm &lt;3</p>
       customAudioEl.loop = true;
       customAudioEl.volume = prefs.musicVolume;
       selTrack.value = 'custom';
-      preSelTrack.value = 'custom';
       prefs.musicTrack = 'custom';
       customAudioNameEl.textContent = 'File đang chọn: ' + file.name;
       customAudioNameEl.style.display = 'block';
-      const customPreOpt = preSelTrack.querySelector('option[value="custom"]');
-      if (customPreOpt) customPreOpt.textContent = 'Nhạc tự chọn: ' + file.name;
       if (experienceStarted || !preOverlay.classList.contains('open')) {
         toggleMusic(true);
       }
     });
     selTrack.addEventListener('change', () => {
       prefs.musicTrack = selTrack.value;
-      preSelTrack.value = selTrack.value;
       if (selTrack.value === 'custom' && !customAudioEl) {
         audioFileInput.click();
         return;
@@ -2648,12 +2561,11 @@ Yêu emm &lt;3</p>
       micBar.classList.remove('visible');
       btnMic.classList.remove('active');
       if (micBtnLabel) micBtnLabel.textContent = 'Bật Micro thổi nến';
-      preBtnMic.textContent = 'Cấp quyền';
-      preBtnMic.classList.remove('active');
     }
 
     async function enableMic() {
       if (micActive) return true;
+      if (!navigator.mediaDevices?.getUserMedia) return false;
       try {
         micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
         const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -2668,15 +2580,9 @@ Yêu emm &lt;3</p>
         micActive = true; blowAcc = 0; lastMicTime = performance.now();
         btnMic.classList.add('active');
         if (micBtnLabel) micBtnLabel.textContent = 'Tắt Micro thổi nến';
-        preBtnMic.textContent = 'Đã bật';
-        preBtnMic.classList.add('active');
-        preMicStatus.textContent = 'Đã sẵn sàng thổi nến';
-        preMicStatus.className = 'prestart-meta ok';
         syncMicMeterVisibility();
         return true;
       } catch {
-        preMicStatus.textContent = 'Không thể truy cập micro (có thể chạm bánh để thổi)';
-        preMicStatus.className = 'prestart-meta err';
         return false;
       }
     }
@@ -2684,15 +2590,6 @@ Yêu emm &lt;3</p>
     btnMic.addEventListener('click', () => {
       if (micActive) stopMic();
       else enableMic();
-    });
-    preBtnMic.addEventListener('click', () => {
-      if (micActive) {
-        stopMic();
-        preMicStatus.textContent = 'Đã tắt micro (chỉ dùng chạm nến)';
-        preMicStatus.className = 'prestart-meta';
-      } else {
-        enableMic();
-      }
     });
 
     // Pro Settings Control Bindings
@@ -2734,11 +2631,6 @@ Yêu emm &lt;3</p>
 
     function syncAllControlsUi() {
       selTrack.value = prefs.musicTrack;
-      preSelTrack.value = prefs.musicTrack;
-      preSwMusic.classList.toggle('on', !!prefs.autoStartMusic);
-      preSwMusic.setAttribute('aria-checked', prefs.autoStartMusic ? 'true' : 'false');
-      preModeClean.classList.toggle('active', !!prefs.cleanHideDock);
-      preModeDock.classList.toggle('active', !prefs.cleanHideDock);
 
       swAutoRotate.classList.toggle('on', !!prefs.autoRotate);
       rngRotSpeed.value = String(prefs.rotateSpeed);
@@ -2903,7 +2795,6 @@ Yêu emm &lt;3</p>
 
     function enterCleanCaptureNow() {
       experienceStarted = true;
-      openedFromPrestart = false;
       preOverlay.classList.remove('open');
       prefs.cleanHideDock = true;
       syncAllControlsUi();
@@ -2944,34 +2835,15 @@ Yêu emm &lt;3</p>
       setTimeout(() => { prefsNotice.style.display = 'none'; }, 2400);
     });
 
-    // Pre-Start Permission Gate Event Handlers
-    preSwMusic.addEventListener('click', () => {
-      prefs.autoStartMusic = !prefs.autoStartMusic;
-      syncAllControlsUi();
-    });
-    preSelTrack.addEventListener('change', () => {
-      prefs.musicTrack = preSelTrack.value;
-      selTrack.value = preSelTrack.value;
-      if (preSelTrack.value === 'custom' && !customAudioEl) audioFileInput.click();
-    });
-    preModeClean.addEventListener('click', () => {
-      prefs.cleanHideDock = true;
-      syncAllControlsUi();
-    });
-    preModeDock.addEventListener('click', () => {
-      prefs.cleanHideDock = false;
-      syncAllControlsUi();
-    });
-    preBtnSettings.addEventListener('click', () => {
-      openedFromPrestart = true;
-      preOverlay.classList.remove('open');
-      openSettingsDrawer();
-    });
-    preBtnStart.addEventListener('click', () => {
-      experienceStarted = true;
-      openedFromPrestart = false;
+    // Pre-Start Permission Gate Event Handler
+    preBtnStart.addEventListener('click', async () => {
+      if (preBtnStart.disabled) return;
+      preBtnStart.disabled = true;
+      preBtnStart.textContent = 'Đang chuẩn bị...';
       ensureAudio();
       if (prefs.autoStartMusic && !musicPlaying) toggleMusic(true);
+      await enableMic();
+      experienceStarted = true;
       preOverlay.classList.remove('open');
       syncMicMeterVisibility();
       syncDockVisibility();
